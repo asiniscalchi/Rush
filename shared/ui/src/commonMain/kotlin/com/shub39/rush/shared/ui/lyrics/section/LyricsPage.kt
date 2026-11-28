@@ -173,9 +173,9 @@ fun LyricsPageContent(
 
         var controlsVisible by remember { mutableStateOf(true) }
         var interactionCount by remember { mutableIntStateOf(0) }
-        var actionsMenuExpanded by remember { mutableStateOf(false) }
+        var openActionsMenus by remember { mutableIntStateOf(0) }
         val onActionsMenuExpandedChange: (Boolean) -> Unit = { expanded ->
-            actionsMenuExpanded = expanded
+            openActionsMenus = (openActionsMenus + if (expanded) 1 else -1).coerceAtLeast(0)
             if (expanded) controlsVisible = true
         }
 
@@ -231,8 +231,8 @@ fun LyricsPageContent(
             action(LyricsPageAction.OnSetPosition(0))
         }
 
-        LaunchedEffect(controlsVisible, state.hideUI, interactionCount, actionsMenuExpanded) {
-            if (controlsVisible && state.hideUI && !actionsMenuExpanded) {
+        LaunchedEffect(controlsVisible, state.hideUI, interactionCount, openActionsMenus) {
+            if (controlsVisible && state.hideUI && openActionsMenus == 0) {
                 delay(5000.milliseconds)
                 controlsVisible = false
             }
