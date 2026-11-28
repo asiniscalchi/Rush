@@ -60,7 +60,10 @@ data class ActionsState(
     val sync: Boolean,
     val rushEnabled: Boolean,
     val fitToScreen: Boolean,
-)
+) {
+    val canCompact: Boolean
+        get() = fitToScreen && !sync && selectedLines.isEmpty()
+}
 
 @Composable
 fun Actions(
@@ -72,6 +75,7 @@ fun Actions(
     onShare: () -> Unit,
     onEdit: () -> Unit,
     isCustomisationsOpened: Boolean,
+    allowCompact: Boolean = false,
     onMenuExpandedChange: (Boolean) -> Unit = {},
 ) {
     val clipboardManager = LocalClipboard.current
@@ -132,7 +136,7 @@ fun Actions(
             state.selectedLines.isEmpty() &&
             state.source == Sources.LRCLIB &&
             notificationAccess
-    val compact = state.fitToScreen && !state.sync && state.selectedLines.isEmpty()
+    val compact = allowCompact && state.canCompact
 
     if (compact) {
         FitToScreenButton(
