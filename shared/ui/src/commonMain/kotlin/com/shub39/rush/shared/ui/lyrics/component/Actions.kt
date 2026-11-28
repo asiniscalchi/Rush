@@ -25,24 +25,25 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import com.shub39.rush.shared.core.dataclasses.SongUi
 import com.shub39.rush.shared.core.enums.Sources
-import com.shub39.rush.shared.ui.RushPreviewWrapper
 import com.shub39.rush.shared.ui.copyToClipboard
 import com.shub39.rush.shared.ui.lyrics.LyricsPageAction
 import com.shub39.rush.shared.ui.sortMapByKeys
@@ -71,6 +72,7 @@ fun Actions(
     onShare: () -> Unit,
     onEdit: () -> Unit,
     isCustomisationsOpened: Boolean,
+    onMenuExpandedChange: (Boolean) -> Unit = {},
 ) {
     val clipboardManager = LocalClipboard.current
     val coroutineScope = rememberCoroutineScope()
@@ -140,7 +142,12 @@ fun Actions(
             cardContent = cardContent,
         )
 
-        var menuExpanded by remember { mutableStateOf(false) }
+        var menuExpanded by remember(state.song?.id) { mutableStateOf(false) }
+        val currentOnMenuExpandedChange by rememberUpdatedState(onMenuExpandedChange)
+        DisposableEffect(menuExpanded) {
+            currentOnMenuExpandedChange(menuExpanded)
+            onDispose { currentOnMenuExpandedChange(false) }
+        }
 
         Box {
             IconButton(onClick = { menuExpanded = true }) {
@@ -225,7 +232,7 @@ fun Actions(
 
                 if (showSync) {
                     DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.synced_lyrics)) },
+                        text = { Text(stringResource(Res.string.show_synced_lyrics)) },
                         onClick = {
                             menuExpanded = false
                             onSyncToggle()
@@ -247,6 +254,10 @@ fun Actions(
                             menuExpanded = false
                             onRushToggle()
                         },
+                        modifier =
+                            Modifier.semantics {
+                                toggleableState = ToggleableState(state.rushEnabled)
+                            },
                         leadingIcon = {
                             Icon(
                                 painter = painterResource(Res.drawable.meteor),
@@ -385,33 +396,6 @@ private fun FitToScreenButton(
         Icon(
             painter = painterResource(Res.drawable.fit_screen),
             contentDescription = stringResource(Res.string.fit_to_screen),
-        )
-    }
-}
-
-@PreviewWrapper(RushPreviewWrapper::class)
-@Preview
-@Composable
-private fun ActionsCompactPreview() {
-    Row {
-        Actions(
-            state =
-                ActionsState(
-                    song = null,
-                    selectedLines = emptyMap(),
-                    source = Sources.LRCLIB,
-                    syncedAvailable = true,
-                    sync = false,
-                    rushEnabled = true,
-                    fitToScreen = true,
-                ),
-            action = {},
-            notificationAccess = true,
-            cardBackground = MaterialTheme.colorScheme.surface,
-            cardContent = MaterialTheme.colorScheme.onSurface,
-            onShare = {},
-            onEdit = {},
-            isCustomisationsOpened = false,
         )
     }
 }

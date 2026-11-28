@@ -126,4 +126,5 @@
     <string name="lrclib">LRCLIB</string>
     <string name="genius">Genius</string>
     <string name="rush_mode">Rush Mode</string>
+    <string name="show_synced_lyrics">Show synced lyrics</string>
 </resources>
