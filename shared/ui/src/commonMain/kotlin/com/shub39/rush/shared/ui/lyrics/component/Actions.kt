@@ -27,12 +27,10 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -79,7 +77,6 @@ fun Actions(
     onEdit: () -> Unit,
     isCustomisationsOpened: Boolean,
     allowCompact: Boolean = false,
-    onMenuExpandedChange: (Boolean) -> Unit = {},
 ) {
     val clipboardManager = LocalClipboard.current
     val coroutineScope = rememberCoroutineScope()
@@ -150,12 +147,6 @@ fun Actions(
         )
 
         var menuExpanded by remember(state.song?.id) { mutableStateOf(false) }
-        val currentOnMenuExpandedChange by rememberUpdatedState(onMenuExpandedChange)
-        DisposableEffect(menuExpanded) {
-            val expanded = menuExpanded
-            if (expanded) currentOnMenuExpandedChange(true)
-            onDispose { if (expanded) currentOnMenuExpandedChange(false) }
-        }
 
         Box {
             IconButton(onClick = { menuExpanded = true }) {

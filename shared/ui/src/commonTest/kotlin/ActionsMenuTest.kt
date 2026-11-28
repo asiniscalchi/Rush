@@ -18,9 +18,6 @@ package com.shub39.rush.shared.ui.lyrics.component
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.state.ToggleableState
@@ -48,7 +45,6 @@ import rush.shared.ui.generated.resources.*
 @OptIn(ExperimentalTestApi::class)
 class ActionsMenuTest {
     private val actions = mutableListOf<LyricsPageAction>()
-    private val menuExpandedChanges = mutableListOf<Boolean>()
     private var editClicks = 0
 
     private fun state(
@@ -88,7 +84,6 @@ class ActionsMenuTest {
                         onEdit = { editClicks++ },
                         isCustomisationsOpened = isCustomisationsOpened,
                         allowCompact = allowCompact,
-                        onMenuExpandedChange = { menuExpandedChanges += it },
                     )
                 }
             }
@@ -118,7 +113,6 @@ class ActionsMenuTest {
 
     private suspend fun ComposeUiTest.assertMenuClosed() {
         onAllNodesWithText(getString(Res.string.customisations)).assertCountEquals(0)
-        assertEquals(listOf(true, false), menuExpandedChanges)
     }
 
     private fun ComposeUiTest.assertDisplayed(vararg descriptions: String) {
@@ -340,48 +334,5 @@ class ActionsMenuTest {
 
         assertEquals(listOf<LyricsPageAction>(LyricsPageAction.OnToggleRushMode), actions)
         assertMenuClosed()
-    }
-
-    @Test
-    fun openingMenuReportsExpandedOnce() = runComposeUiTest {
-        setActions()
-        assertEquals(emptyList(), menuExpandedChanges)
-
-        openMenu()
-
-        assertEquals(listOf(true), menuExpandedChanges)
-    }
-
-    @Test
-    fun removingActionsWhileMenuIsOpenReportsCollapsed() = runComposeUiTest {
-        var show by mutableStateOf(true)
-        setContent {
-            MaterialTheme {
-                if (show) {
-                    Row {
-                        Actions(
-                            state = state(),
-                            action = { actions += it },
-                            notificationAccess = true,
-                            cardBackground = Color.Black,
-                            cardContent = Color.White,
-                            onShare = {},
-                            onEdit = {},
-                            isCustomisationsOpened = false,
-                            allowCompact = true,
-                            onMenuExpandedChange = { menuExpandedChanges += it },
-                        )
-                    }
-                }
-            }
-        }
-        openMenu()
-        onNodeWithText(getString(Res.string.customisations)).assertIsDisplayed()
-        assertEquals(listOf(true), menuExpandedChanges)
-
-        show = false
-        waitForIdle()
-
-        assertEquals(listOf(true, false), menuExpandedChanges)
     }
 }
