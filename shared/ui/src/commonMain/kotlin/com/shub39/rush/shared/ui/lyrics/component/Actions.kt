@@ -16,21 +16,33 @@
  */
 package com.shub39.rush.shared.ui.lyrics.component
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import com.shub39.rush.shared.core.dataclasses.SongUi
 import com.shub39.rush.shared.core.enums.Sources
+import com.shub39.rush.shared.ui.RushPreviewWrapper
 import com.shub39.rush.shared.ui.copyToClipboard
 import com.shub39.rush.shared.ui.lyrics.LyricsPageAction
 import com.shub39.rush.shared.ui.sortMapByKeys
@@ -63,57 +75,214 @@ fun Actions(
     val clipboardManager = LocalClipboard.current
     val coroutineScope = rememberCoroutineScope()
 
-    IconButton(onClick = onEdit, enabled = !isCustomisationsOpened) {
-        Icon(painter = painterResource(Res.drawable.palette), contentDescription = "Open Palette")
+    val onCopy: () -> Unit = {
+        if (state.song != null) {
+            coroutineScope.launch {
+                clipboardManager.copyToClipboard(
+                    if (state.selectedLines.isEmpty()) {
+                            buildAnnotatedString {
+                                append(
+                                    if (state.source == Sources.LRCLIB) {
+                                        state.song.lyrics.joinToString("\n") { it.value }
+                                    } else {
+                                        state.song.geniusLyrics?.joinToString("\n") { it.value }
+                                            ?: ""
+                                    }
+                                )
+                            }
+                        } else {
+                            buildAnnotatedString {
+                                append(
+                                    state.selectedLines.sortMapByKeys().values.joinToString("\n")
+                                )
+                            }
+                        }
+                        .toString()
+                )
+            }
+        }
     }
 
-    IconButton(
-        onClick = {
-            if (state.song != null) {
-                coroutineScope.launch {
-                    clipboardManager.copyToClipboard(
-                        if (state.selectedLines.isEmpty()) {
-                                buildAnnotatedString {
-                                    append(
-                                        if (state.source == Sources.LRCLIB) {
-                                            state.song.lyrics.joinToString("\n") { it.value }
-                                        } else {
-                                            state.song.geniusLyrics?.joinToString("\n") { it.value }
-                                                ?: ""
-                                        }
+    val onSourceSwitch: () -> Unit = {
+        action(
+            LyricsPageAction.OnSourceChange(
+                if (state.source == Sources.LRCLIB) Sources.GENIUS else Sources.LRCLIB
+            )
+        )
+
+        action(LyricsPageAction.OnSync(false))
+    }
+
+    val onCorrectLyrics: () -> Unit = {
+        action(LyricsPageAction.OnLyricsCorrect(true))
+        action(LyricsPageAction.OnSync(false))
+        if (state.rushEnabled) action(LyricsPageAction.OnDisableRushMode)
+    }
+
+    val onSyncToggle: () -> Unit = { action(LyricsPageAction.OnSync(!state.sync)) }
+    val onFitToggle: (Boolean) -> Unit = { action(LyricsPageAction.OnFitToScreenToggle(it)) }
+    val onRushToggle: () -> Unit = { action(LyricsPageAction.OnToggleRushMode) }
+
+    val showSourceSwitch = state.selectedLines.isEmpty()
+    val showCorrectLyrics = state.source == Sources.LRCLIB && state.selectedLines.isEmpty()
+    val showSync =
+        state.syncedAvailable &&
+            state.selectedLines.isEmpty() &&
+            state.source == Sources.LRCLIB &&
+            notificationAccess
+    val compact = state.fitToScreen && !state.sync && state.selectedLines.isEmpty()
+
+    if (compact) {
+        FitToScreenButton(
+            checked = state.fitToScreen,
+            onCheckedChange = onFitToggle,
+            cardBackground = cardBackground,
+            cardContent = cardContent,
+        )
+
+        var menuExpanded by remember { mutableStateOf(false) }
+
+        Box {
+            IconButton(onClick = { menuExpanded = true }) {
+                Icon(
+                    painter = painterResource(Res.drawable.more_vert),
+                    contentDescription = stringResource(Res.string.more_options),
+                )
+            }
+
+            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(Res.string.customisations)) },
+                    onClick = {
+                        menuExpanded = false
+                        onEdit()
+                    },
+                    enabled = !isCustomisationsOpened,
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(Res.drawable.palette),
+                            contentDescription = null,
+                        )
+                    },
+                )
+
+                DropdownMenuItem(
+                    text = { Text(stringResource(Res.string.copy)) },
+                    onClick = {
+                        menuExpanded = false
+                        onCopy()
+                    },
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(Res.drawable.copy),
+                            contentDescription = null,
+                        )
+                    },
+                )
+
+                if (showSourceSwitch) {
+                    val switchToLrcLib = state.source == Sources.GENIUS
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                stringResource(
+                                    if (switchToLrcLib) Res.string.lrclib else Res.string.genius
+                                )
+                            )
+                        },
+                        onClick = {
+                            menuExpanded = false
+                            onSourceSwitch()
+                        },
+                        leadingIcon = {
+                            Icon(
+                                painter =
+                                    painterResource(
+                                        if (switchToLrcLib) Res.drawable.quote
+                                        else Res.drawable.genius
+                                    ),
+                                contentDescription = null,
+                            )
+                        },
+                    )
+                }
+
+                if (showCorrectLyrics) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(Res.string.correct_lyrics)) },
+                        onClick = {
+                            menuExpanded = false
+                            onCorrectLyrics()
+                        },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(Res.drawable.edit),
+                                contentDescription = null,
+                            )
+                        },
+                    )
+                }
+
+                if (showSync) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(Res.string.synced_lyrics)) },
+                        onClick = {
+                            menuExpanded = false
+                            onSyncToggle()
+                        },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(Res.drawable.sync),
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        },
+                    )
+                }
+
+                if (notificationAccess) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(Res.string.rush_mode)) },
+                        onClick = {
+                            menuExpanded = false
+                            onRushToggle()
+                        },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(Res.drawable.meteor),
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        },
+                        trailingIcon =
+                            if (state.rushEnabled) {
+                                {
+                                    Icon(
+                                        painter = painterResource(Res.drawable.check),
+                                        contentDescription = null,
                                     )
                                 }
                             } else {
-                                buildAnnotatedString {
-                                    append(
-                                        state.selectedLines
-                                            .sortMapByKeys()
-                                            .values
-                                            .joinToString("\n")
-                                    )
-                                }
-                            }
-                            .toString()
+                                null
+                            },
                     )
                 }
             }
         }
-    ) {
+
+        return
+    }
+
+    IconButton(onClick = onEdit, enabled = !isCustomisationsOpened) {
+        Icon(painter = painterResource(Res.drawable.palette), contentDescription = "Open Palette")
+    }
+
+    IconButton(onClick = onCopy) {
         Icon(painter = painterResource(Res.drawable.copy), contentDescription = "Copy")
     }
 
-    if (state.selectedLines.isEmpty()) {
-        IconButton(
-            onClick = {
-                action(
-                    LyricsPageAction.OnSourceChange(
-                        if (state.source == Sources.LRCLIB) Sources.GENIUS else Sources.LRCLIB
-                    )
-                )
-
-                action(LyricsPageAction.OnSync(false))
-            }
-        ) {
+    if (showSourceSwitch) {
+        IconButton(onClick = onSourceSwitch) {
             if (state.source == Sources.GENIUS) {
                 Icon(painter = painterResource(Res.drawable.quote), contentDescription = "LrcLib")
             } else {
@@ -122,14 +291,8 @@ fun Actions(
         }
     }
 
-    if (state.source == Sources.LRCLIB && state.selectedLines.isEmpty()) {
-        IconButton(
-            onClick = {
-                action(LyricsPageAction.OnLyricsCorrect(true))
-                action(LyricsPageAction.OnSync(false))
-                if (state.rushEnabled) action(LyricsPageAction.OnDisableRushMode)
-            }
-        ) {
+    if (showCorrectLyrics) {
+        IconButton(onClick = onCorrectLyrics) {
             Icon(
                 painter = painterResource(Res.drawable.edit),
                 contentDescription = "Correct Lyrics",
@@ -137,15 +300,10 @@ fun Actions(
         }
     }
 
-    if (
-        state.syncedAvailable &&
-            state.selectedLines.isEmpty() &&
-            state.source == Sources.LRCLIB &&
-            notificationAccess
-    ) {
+    if (showSync) {
         Row {
             IconButton(
-                onClick = { action(LyricsPageAction.OnSync(!state.sync)) },
+                onClick = onSyncToggle,
                 colors =
                     if (state.sync) {
                         IconButtonDefaults.iconButtonColors(
@@ -166,25 +324,17 @@ fun Actions(
     }
 
     if (!state.sync && state.selectedLines.isEmpty()) {
-        IconToggleButton(
+        FitToScreenButton(
             checked = state.fitToScreen,
-            onCheckedChange = { action(LyricsPageAction.OnFitToScreenToggle(it)) },
-            colors =
-                IconButtonDefaults.iconToggleButtonColors(
-                    checkedContentColor = cardBackground,
-                    checkedContainerColor = cardContent,
-                ),
-        ) {
-            Icon(
-                painter = painterResource(Res.drawable.fit_screen),
-                contentDescription = stringResource(Res.string.fit_to_screen),
-            )
-        }
+            onCheckedChange = onFitToggle,
+            cardBackground = cardBackground,
+            cardContent = cardContent,
+        )
     }
 
     if (notificationAccess) {
         IconButton(
-            onClick = { action(LyricsPageAction.OnToggleRushMode) },
+            onClick = onRushToggle,
             colors =
                 if (state.rushEnabled) {
                     IconButtonDefaults.iconButtonColors(
@@ -213,5 +363,55 @@ fun Actions(
         IconButton(onClick = { action(LyricsPageAction.OnChangeSelectedLines(emptyMap())) }) {
             Icon(painter = painterResource(Res.drawable.close), contentDescription = null)
         }
+    }
+}
+
+@Composable
+private fun FitToScreenButton(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    cardBackground: Color,
+    cardContent: Color,
+) {
+    IconToggleButton(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        colors =
+            IconButtonDefaults.iconToggleButtonColors(
+                checkedContentColor = cardBackground,
+                checkedContainerColor = cardContent,
+            ),
+    ) {
+        Icon(
+            painter = painterResource(Res.drawable.fit_screen),
+            contentDescription = stringResource(Res.string.fit_to_screen),
+        )
+    }
+}
+
+@PreviewWrapper(RushPreviewWrapper::class)
+@Preview
+@Composable
+private fun ActionsCompactPreview() {
+    Row {
+        Actions(
+            state =
+                ActionsState(
+                    song = null,
+                    selectedLines = emptyMap(),
+                    source = Sources.LRCLIB,
+                    syncedAvailable = true,
+                    sync = false,
+                    rushEnabled = true,
+                    fitToScreen = true,
+                ),
+            action = {},
+            notificationAccess = true,
+            cardBackground = MaterialTheme.colorScheme.surface,
+            cardContent = MaterialTheme.colorScheme.onSurface,
+            onShare = {},
+            onEdit = {},
+            isCustomisationsOpened = false,
+        )
     }
 }
