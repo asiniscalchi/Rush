@@ -173,6 +173,11 @@ fun LyricsPageContent(
 
         var controlsVisible by remember { mutableStateOf(true) }
         var interactionCount by remember { mutableIntStateOf(0) }
+        var actionsMenuExpanded by remember { mutableStateOf(false) }
+        val onActionsMenuExpandedChange: (Boolean) -> Unit = { expanded ->
+            actionsMenuExpanded = expanded
+            if (expanded) controlsVisible = true
+        }
 
         val glowMultiplier by
             animateFloatAsState(
@@ -226,8 +231,8 @@ fun LyricsPageContent(
             action(LyricsPageAction.OnSetPosition(0))
         }
 
-        LaunchedEffect(controlsVisible, state.hideUI, interactionCount) {
-            if (controlsVisible && state.hideUI) {
+        LaunchedEffect(controlsVisible, state.hideUI, interactionCount, actionsMenuExpanded) {
+            if (controlsVisible && state.hideUI && !actionsMenuExpanded) {
                 delay(5000.milliseconds)
                 controlsVisible = false
             }
@@ -401,6 +406,8 @@ fun LyricsPageContent(
                                                             onEdit = onNavigateToCustomisations,
                                                             isCustomisationsOpened =
                                                                 isCustomisationsOpened,
+                                                            onMenuExpandedChange =
+                                                                onActionsMenuExpandedChange,
                                                         )
                                                     }
                                                 }
@@ -473,6 +480,8 @@ fun LyricsPageContent(
                                                     onShare = onShare,
                                                     onEdit = onNavigateToCustomisations,
                                                     isCustomisationsOpened = isCustomisationsOpened,
+                                                    onMenuExpandedChange =
+                                                        onActionsMenuExpandedChange,
                                                 )
                                             }
 
