@@ -32,9 +32,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -59,12 +57,13 @@ class ActionsMenuTest {
         sync: Boolean = false,
         selectedLines: Map<Int, String> = emptyMap(),
         rushEnabled: Boolean = false,
+        syncedAvailable: Boolean = true,
     ) =
         ActionsState(
             song = null,
             selectedLines = selectedLines,
             source = source,
-            syncedAvailable = true,
+            syncedAvailable = syncedAvailable,
             sync = sync,
             rushEnabled = rushEnabled,
             fitToScreen = fitToScreen,
@@ -161,12 +160,10 @@ class ActionsMenuTest {
     fun notCompactWithSelectedLines() = runComposeUiTest {
         setActions(state(selectedLines = mapOf(0 to "line")), notificationAccess = false)
 
-        assertDisplayed("Open Palette", "Copy", "Share")
+        assertDisplayed("Open Palette", "Copy", "Share", getString(Res.string.clear_selection))
         assertDoesNotExist(getString(Res.string.more_options), getString(Res.string.fit_to_screen))
-        // palette, copy, share and the content-description-less close button
-        onAllNodes(hasClickAction()).assertCountEquals(4)
 
-        onAllNodes(hasClickAction()).onLast().performClick()
+        onNodeWithContentDescription(getString(Res.string.clear_selection)).performClick()
         assertEquals(
             listOf<LyricsPageAction>(LyricsPageAction.OnChangeSelectedLines(emptyMap())),
             actions,
@@ -176,6 +173,7 @@ class ActionsMenuTest {
     @Test
     fun fitToggleWorksInCompactMode() = runComposeUiTest {
         setActions()
+        assertDisplayed(getString(Res.string.more_options))
 
         onNodeWithContentDescription(getString(Res.string.fit_to_screen)).performClick()
 
@@ -225,6 +223,20 @@ class ActionsMenuTest {
     }
 
     @Test
+    fun menuHidesSyncedItemWhenSyncedLyricsUnavailable() = runComposeUiTest {
+        setActions(state(syncedAvailable = false), notificationAccess = true)
+        openMenu()
+
+        assertMenuItems(
+            Res.string.customisations,
+            Res.string.copy,
+            Res.string.genius,
+            Res.string.correct_lyrics,
+            Res.string.rush_mode,
+        )
+    }
+
+    @Test
     fun menuHidesNotificationItemsWithoutAccess() = runComposeUiTest {
         setActions(notificationAccess = false)
         openMenu()
@@ -260,6 +272,8 @@ class ActionsMenuTest {
 
     @Test
     fun copyClosesMenuWithoutActions() = runComposeUiTest {
+        // Only checks that the menu closes without dispatching actions; with song = null the
+        // clipboard is not exercised.
         setActions()
         openMenu()
 
@@ -362,6 +376,8 @@ class ActionsMenuTest {
             }
         }
         openMenu()
+        onNodeWithText(getString(Res.string.customisations)).assertIsDisplayed()
+        assertEquals(listOf(true), menuExpandedChanges)
 
         show = false
         waitForIdle()

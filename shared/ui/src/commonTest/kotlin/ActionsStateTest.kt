@@ -19,8 +19,6 @@ package com.shub39.rush.shared.ui.lyrics.component
 import com.shub39.rush.shared.core.enums.Sources
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 
 class ActionsStateTest {
     private fun state(
@@ -37,26 +35,6 @@ class ActionsStateTest {
             rushEnabled = false,
             fitToScreen = fitToScreen,
         )
-
-    @Test
-    fun canCompactOnlyWhenFitIsOnWithoutSyncOrSelection() {
-        assertTrue(state().canCompact)
-    }
-
-    @Test
-    fun cannotCompactWhenFitIsOff() {
-        assertFalse(state(fitToScreen = false).canCompact)
-    }
-
-    @Test
-    fun cannotCompactWhenSynced() {
-        assertFalse(state(sync = true).canCompact)
-    }
-
-    @Test
-    fun cannotCompactWithSelectedLines() {
-        assertFalse(state(selectedLines = mapOf(0 to "line")).canCompact)
-    }
 
     @Test
     fun canCompactMatchesEveryCombination() {

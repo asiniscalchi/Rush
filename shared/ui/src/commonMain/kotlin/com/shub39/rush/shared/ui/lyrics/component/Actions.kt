@@ -377,7 +377,10 @@ fun Actions(
 
     if (state.selectedLines.isNotEmpty()) {
         IconButton(onClick = { action(LyricsPageAction.OnChangeSelectedLines(emptyMap())) }) {
-            Icon(painter = painterResource(Res.drawable.close), contentDescription = null)
+            Icon(
+                painter = painterResource(Res.drawable.close),
+                contentDescription = stringResource(Res.string.clear_selection),
+            )
         }
     }
 }
