@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.shub39.rush.shared.core.dataclasses.SongUi
 import com.shub39.rush.shared.core.enums.Sources
@@ -48,6 +49,8 @@ import com.shub39.rush.shared.ui.copyToClipboard
 import com.shub39.rush.shared.ui.lyrics.LyricsPageAction
 import com.shub39.rush.shared.ui.sortMapByKeys
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import rush.shared.ui.generated.resources.*
@@ -162,125 +165,65 @@ fun Actions(
                 )
             }
 
-            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                DropdownMenuItem(
-                    text = { Text(stringResource(Res.string.customisations)) },
-                    onClick = {
-                        menuExpanded = false
-                        onEdit()
-                    },
+            val dismissMenu = { menuExpanded = false }
+
+            DropdownMenu(expanded = menuExpanded, onDismissRequest = dismissMenu) {
+                ActionMenuItem(
+                    text = Res.string.customisations,
+                    icon = Res.drawable.palette,
+                    onDismiss = dismissMenu,
+                    onClick = onEdit,
                     enabled = !isCustomisationsOpened,
-                    leadingIcon = {
-                        Icon(
-                            painter = painterResource(Res.drawable.palette),
-                            contentDescription = null,
-                        )
-                    },
                 )
 
-                DropdownMenuItem(
-                    text = { Text(stringResource(Res.string.copy)) },
-                    onClick = {
-                        menuExpanded = false
-                        onCopy()
-                    },
-                    leadingIcon = {
-                        Icon(
-                            painter = painterResource(Res.drawable.copy),
-                            contentDescription = null,
-                        )
-                    },
+                ActionMenuItem(
+                    text = Res.string.copy,
+                    icon = Res.drawable.copy,
+                    onDismiss = dismissMenu,
+                    onClick = onCopy,
                 )
 
                 if (showSourceSwitch) {
                     val switchToLrcLib = state.source == Sources.GENIUS
-                    DropdownMenuItem(
-                        text = {
-                            Text(
-                                stringResource(
-                                    if (switchToLrcLib) Res.string.lrclib else Res.string.genius
-                                )
-                            )
-                        },
-                        onClick = {
-                            menuExpanded = false
-                            onSourceSwitch()
-                        },
-                        leadingIcon = {
-                            Icon(
-                                painter =
-                                    painterResource(
-                                        if (switchToLrcLib) Res.drawable.quote
-                                        else Res.drawable.genius
-                                    ),
-                                contentDescription = null,
-                            )
-                        },
+                    ActionMenuItem(
+                        text = if (switchToLrcLib) Res.string.lrclib else Res.string.genius,
+                        icon = if (switchToLrcLib) Res.drawable.quote else Res.drawable.genius,
+                        onDismiss = dismissMenu,
+                        onClick = onSourceSwitch,
                     )
                 }
 
                 if (showCorrectLyrics) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.correct_lyrics)) },
-                        onClick = {
-                            menuExpanded = false
-                            onCorrectLyrics()
-                        },
-                        leadingIcon = {
-                            Icon(
-                                painter = painterResource(Res.drawable.edit),
-                                contentDescription = null,
-                            )
-                        },
+                    ActionMenuItem(
+                        text = Res.string.correct_lyrics,
+                        icon = Res.drawable.edit,
+                        onDismiss = dismissMenu,
+                        onClick = onCorrectLyrics,
                     )
                 }
 
                 if (showSync) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.show_synced_lyrics)) },
-                        onClick = {
-                            menuExpanded = false
-                            onSyncToggle()
-                        },
-                        leadingIcon = {
-                            Icon(
-                                painter = painterResource(Res.drawable.sync),
-                                contentDescription = null,
-                                modifier = Modifier.size(20.dp),
-                            )
-                        },
+                    ActionMenuItem(
+                        text = Res.string.show_synced_lyrics,
+                        icon = Res.drawable.sync,
+                        onDismiss = dismissMenu,
+                        onClick = onSyncToggle,
+                        iconSize = 20.dp,
                     )
                 }
 
                 if (notificationAccess) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.rush_mode)) },
-                        onClick = {
-                            menuExpanded = false
-                            onRushToggle()
-                        },
+                    ActionMenuItem(
+                        text = Res.string.rush_mode,
+                        icon = Res.drawable.meteor,
+                        onDismiss = dismissMenu,
+                        onClick = onRushToggle,
                         modifier =
                             Modifier.semantics {
                                 toggleableState = ToggleableState(state.rushEnabled)
                             },
-                        leadingIcon = {
-                            Icon(
-                                painter = painterResource(Res.drawable.meteor),
-                                contentDescription = null,
-                                modifier = Modifier.size(20.dp),
-                            )
-                        },
-                        trailingIcon =
-                            if (state.rushEnabled) {
-                                {
-                                    Icon(
-                                        painter = painterResource(Res.drawable.check),
-                                        contentDescription = null,
-                                    )
-                                }
-                            } else {
-                                null
-                            },
+                        iconSize = 20.dp,
+                        trailingIcon = if (state.rushEnabled) Res.drawable.check else null,
                     )
                 }
             }
@@ -383,6 +326,37 @@ fun Actions(
             )
         }
     }
+}
+
+@Composable
+private fun ActionMenuItem(
+    text: StringResource,
+    icon: DrawableResource,
+    onDismiss: () -> Unit,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    iconSize: Dp? = null,
+    trailingIcon: DrawableResource? = null,
+) {
+    DropdownMenuItem(
+        text = { Text(stringResource(text)) },
+        onClick = {
+            onDismiss()
+            onClick()
+        },
+        modifier = modifier,
+        enabled = enabled,
+        leadingIcon = {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = null,
+                modifier = if (iconSize != null) Modifier.size(iconSize) else Modifier,
+            )
+        },
+        trailingIcon =
+            trailingIcon?.let { { Icon(painter = painterResource(it), contentDescription = null) } },
+    )
 }
 
 @Composable
