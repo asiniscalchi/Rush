@@ -145,8 +145,9 @@ fun Actions(
         var menuExpanded by remember(state.song?.id) { mutableStateOf(false) }
         val currentOnMenuExpandedChange by rememberUpdatedState(onMenuExpandedChange)
         DisposableEffect(menuExpanded) {
-            if (menuExpanded) currentOnMenuExpandedChange(true)
-            onDispose { if (menuExpanded) currentOnMenuExpandedChange(false) }
+            val expanded = menuExpanded
+            if (expanded) currentOnMenuExpandedChange(true)
+            onDispose { if (expanded) currentOnMenuExpandedChange(false) }
         }
 
         Box {
