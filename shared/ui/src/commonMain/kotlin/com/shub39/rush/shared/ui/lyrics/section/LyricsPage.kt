@@ -173,11 +173,6 @@ fun LyricsPageContent(
 
         var controlsVisible by remember { mutableStateOf(true) }
         var interactionCount by remember { mutableIntStateOf(0) }
-        var openActionsMenus by remember { mutableIntStateOf(0) }
-        val onActionsMenuExpandedChange: (Boolean) -> Unit = { expanded ->
-            openActionsMenus = (openActionsMenus + if (expanded) 1 else -1).coerceAtLeast(0)
-            if (expanded) controlsVisible = true
-        }
 
         val glowMultiplier by
             animateFloatAsState(
@@ -231,8 +226,8 @@ fun LyricsPageContent(
             action(LyricsPageAction.OnSetPosition(0))
         }
 
-        LaunchedEffect(controlsVisible, state.hideUI, interactionCount, openActionsMenus) {
-            if (controlsVisible && state.hideUI && openActionsMenus == 0) {
+        LaunchedEffect(controlsVisible, state.hideUI, interactionCount) {
+            if (controlsVisible && state.hideUI) {
                 delay(5000.milliseconds)
                 controlsVisible = false
             }
@@ -402,8 +397,6 @@ fun LyricsPageContent(
                                                         isCustomisationsOpened =
                                                             isCustomisationsOpened,
                                                         allowCompact = true,
-                                                        onMenuExpandedChange =
-                                                            onActionsMenuExpandedChange,
                                                     )
                                                 }
 
@@ -420,11 +413,7 @@ fun LyricsPageContent(
                                                             titleAndArtist()
                                                         }
 
-                                                        AnimatedVisibility(
-                                                            visible = controlsVisible
-                                                        ) {
-                                                            Row { portraitActions() }
-                                                        }
+                                                        Row { portraitActions() }
                                                     }
                                                 } else {
                                                     titleAndArtist()
@@ -512,8 +501,6 @@ fun LyricsPageContent(
                                                     onShare = onShare,
                                                     onEdit = onNavigateToCustomisations,
                                                     isCustomisationsOpened = isCustomisationsOpened,
-                                                    onMenuExpandedChange =
-                                                        onActionsMenuExpandedChange,
                                                 )
                                             }
 
