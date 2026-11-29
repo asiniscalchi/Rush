@@ -18,7 +18,6 @@
 package com.shub39.rush.shared.ui.lyrics
 
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.max
 
 /** Smallest size fit to screen goes down to, below this the lyrics scroll instead. */
 const val FIT_MIN_FONT_SIZE = 14f

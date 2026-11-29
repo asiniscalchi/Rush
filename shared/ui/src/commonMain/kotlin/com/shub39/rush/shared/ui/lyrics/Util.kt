@@ -119,12 +119,28 @@ fun BoxScope.ApplyLyricsBackground(
     }
 }
 
-private val lrcTimestamp = Regex("""\[\d+:\d{2}(?:[.:]\d+)?\]""")
+private val lrcTimestamp = Regex("""\[(\d+):(\d{2})(?:[.:](\d+))?\]""")
+private val lrcWordTimestamp = Regex("""<\d+:\d{2}(?:[.:]\d+)?>""")
+private val repeatedSpaces = Regex(" {2,}")
 
 private fun String.toPlainLyrics(): String =
     lineSequence()
-        .filter { lrcTimestamp.containsMatchIn(it) }
-        .joinToString("\n") { it.replace(lrcTimestamp, "").trim() }
+        .flatMap { line ->
+            val text = line.replace(lrcTimestamp, "").trim()
+            val plainText =
+                if (lrcWordTimestamp.containsMatchIn(text)) {
+                    text.replace(lrcWordTimestamp, "").replace(repeatedSpaces, " ").trim()
+                } else {
+                    text
+                }
+            lrcTimestamp.findAll(line).map { match ->
+                val (minutes, seconds, fraction) = match.destructured
+                val time = minutes.toDouble() * 60 + "$seconds.$fraction".toDouble()
+                time to plainText
+            }
+        }
+        .sortedBy { it.first }
+        .joinToString("\n") { it.second }
         .trim()
 
 internal fun CorrectionSearchResult.readerLyrics(): String =

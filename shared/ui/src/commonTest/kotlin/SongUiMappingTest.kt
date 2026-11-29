@@ -33,7 +33,19 @@ class SongUiMappingTest {
             artUrl = null,
             geniusLyrics = null,
             syncedLyrics =
-                "[ar:Artist]\n[00:01.00] First line\n[00:02.00]\n[00:03.00][00:06.00] Second [line]",
+                """
+                [ar:Artist]
+                [offset:0]
+                [00:00.00]
+                [00:01.00] First line
+                [00:02.00]
+                [00:03.00][00:06.00] Chorus [line]
+                [00:04] Middle line
+                [00:05.00]<00:05.00>Enhanced <00:05.25> line
+                [00:06] Last line
+                [00:07.00]
+                """
+                    .trimIndent(),
             ttmlLyrics = null,
             dateAdded = 0,
         )
@@ -48,7 +60,18 @@ class SongUiMappingTest {
     fun readsTimestampedLyricsWhenPlainLyricsAreMissing() {
         for (plain in listOf("", "  \n ")) {
             val mapped = song.copy(lyrics = plain).toSongUi()
-            assertEquals(listOf("First line", "", "Second [line]"), mapped.lyrics.map { it.value })
+            assertEquals(
+                listOf(
+                    "First line",
+                    "",
+                    "Chorus [line]",
+                    "Middle line",
+                    "Enhanced line",
+                    "Chorus [line]",
+                    "Last line",
+                ),
+                mapped.lyrics.map { it.value },
+            )
         }
     }
 }
