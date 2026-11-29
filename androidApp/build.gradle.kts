@@ -179,7 +179,6 @@ dependencies {
     implementation(projects.shared.ui)
     implementation(projects.shared.logic)
 
-    implementation(projects.androidLibs.visualizerHelper)
     implementation(projects.androidLibs.romanization)
 
     "playImplementation"(libs.purchases.ui)

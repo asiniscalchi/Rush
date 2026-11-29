@@ -27,8 +27,6 @@ import com.shub39.rush.shared.core.enums.LyricsBackground
  * at once, so this snapshot exists to collapse those flows into a single emission source of truth.
  */
 data class LyricsPrefs(
-    val expressiveSyllables: Boolean = false,
-    val blurSyncedLyrics: Boolean = true,
     val fontSize: Float = 28f,
     val lineHeight: Float = 32f,
     val letterSpacing: Float = 0f,

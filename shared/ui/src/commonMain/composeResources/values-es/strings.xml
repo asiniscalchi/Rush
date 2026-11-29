@@ -10,8 +10,6 @@
     <string name="delete_all">Eliminar todas las letras</string>
     <string name="track">pista</string>
     <string name="artist">artista</string>
-    <string name="grant_permission">Conceder permiso</string>
-    <string name="notification_permission">Se requiere el acceso a las notificaciones para obtener las letras automáticamente.</string>
     <string name="max_lines">Máximo de líneas para compartir</string>
     <string name="sort_title_asc">Título (A-Z)</string>
     <string name="sort_title_desc">Título (Z-A)</string>
@@ -85,18 +83,7 @@
     <string name="blurred_art">Carátula borrosa</string>
     <string name="solid_color">Sólido</string>
     <string name="lyrics_background">Fondo de letra</string>
-    <string name="plain_lyrics">Plano</string>
-    <string name="synced_lyrics">Sincronizado</string>
-    <string name="blur_synced">Desenfocar Letra Sincronizada</string>
-    <string name="wave">Onda</string>
-    <string name="gradient">Gradiente</string>
-    <string name="audio_permission">Permisos de Grabar Audio requeridos</string>
-    <string name="audio_permission_info">Este fondo visualiza la canción que se está reproduciendo actualmente</string>
-    <string name="curve">Curva</string>
     <string name="copy_error">Copiar error</string>
-    <string name="not_found">No encontrado</string>
-    <string name="line_synced_lyrics">Línea Sincronizada</string>
-    <string name="syllable_synced_lyrics">Sílaba Sincronizada</string>
     <string name="changelog">Registro de Cambios</string>
     <string name="whats_changed">¿Qué cambió?</string>
     <string name="looks">Apariencia</string>
@@ -105,11 +92,8 @@
     <string name="full_screen_share">Compartición a pantalla completa</string>
     <string name="romanization">Romanización</string>
     <string name="romanization_desc">Mostrar romanización para letra japonesa, coreana, china, hindi, punjabi y idiomas cirílicos</string>
-    <string name="open_search">Abrir búsqueda</string>
     <string name="system_default">Por defecto del sistema</string>
     <string name="language">Idioma</string>
     <string name="bmc_desc">Apoyame con una pequeña donación</string>
     <string name="translate_desc">Traduce Rush a tu idioma</string>
-    <string name="expressive_syllables">Sílabas expresivas</string>
-    <string name="expressive_syllables_desc">El estilo de la tipografía cambia según la duración de la palabra</string>
 </resources>

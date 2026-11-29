@@ -10,8 +10,6 @@
     <string name="delete_all">Elimina totes les lletres</string>
     <string name="track">cançó</string>
     <string name="artist">artista</string>
-    <string name="grant_permission">Concedeix permís</string>
-    <string name="notification_permission">Cal accés a les notificacions per obtenir les lletres automàticament.</string>
     <string name="max_lines">Màxim de línies per compartir</string>
     <string name="sort_title_asc">Títol (A-Z)</string>
     <string name="sort_title_desc">Títol (Z-A)</string>
@@ -87,18 +85,7 @@
     <string name="blurred_art">Portada difuminada</string>
     <string name="solid_color">Sòlid</string>
     <string name="lyrics_background">Fons de les lletres</string>
-    <string name="plain_lyrics">Sense format</string>
-    <string name="synced_lyrics">Sincronitzades</string>
-    <string name="blur_synced">Difumina les lletres sincronitzades</string>
-    <string name="wave">Ona</string>
-    <string name="gradient">Degradat</string>
-    <string name="audio_permission">Cal permís per gravar àudio</string>
-    <string name="audio_permission_info">Aquest fons visualitza la cançó que s\'està reproduint actualment</string>
-    <string name="curve">Corba</string>
     <string name="copy_error">Error en copiar</string>
-    <string name="not_found">No s\'ha trobat</string>
-    <string name="line_synced_lyrics">Sincronitzades per línia</string>
-    <string name="syllable_synced_lyrics">Sincronitzades per síl·laba</string>
     <string name="changelog">Registre de canvis</string>
     <string name="whats_changed">Què ha canviat</string>
     <string name="looks">Aspecte</string>
@@ -107,9 +94,6 @@
     <string name="full_screen_share">Compartició a pantalla completa</string>
     <string name="romanization">Romanització</string>
     <string name="romanization_desc">Mostra les lletres romanitzades per a japonès, coreà, xinès, hindi, panjabi i llengües ciríl·liques</string>
-    <string name="open_search">Obre la cerca</string>
     <string name="system_default">Predeterminat del sistema</string>
     <string name="language">Idioma</string>
-    <string name="expressive_syllables">Síl·labes expressives</string>
-    <string name="expressive_syllables_desc">L\'estil de la font canvia segons la durada de la paraula</string>
 </resources>

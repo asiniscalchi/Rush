@@ -42,8 +42,6 @@ data class SessionState(
     val geniusLoading: Boolean = false,
     val geniusError: SessionError? = null,
     val source: Sources = Sources.LRCLIB,
-    val sync: Boolean = false,
-    val syncedAvailable: Boolean = false,
     val selectedLines: Map<Int, String> = emptyMap(),
     val extractedColors: ExtractedColors = ExtractedColors(),
 )

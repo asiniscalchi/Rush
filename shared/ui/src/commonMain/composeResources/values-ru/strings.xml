@@ -13,7 +13,6 @@
     <string name="rounded">Скругленный</string>
     <string name="seed_color_desc">Выбрать цвет для создания палитры</string>
     <string name="search">Поиск</string>
-    <string name="notification_permission">Необходимо для автоматического получения текстов песен.</string>
     <string name="sort_title_desc">Название (Я-А)</string>
     <string name="suggestion">Видите значок поиска ниже?</string>
     <string name="empty">Здесь пусто</string>
@@ -22,7 +21,6 @@
     <string name="delete_all">Удалить все тексты песен</string>
     <string name="track">трек</string>
     <string name="artist">исполнитель</string>
-    <string name="grant_permission">Предоставить доступ</string>
     <string name="sort_title_asc">Название (А-Я)</string>
     <string name="done">Готово</string>
     <string name="correct_lyrics">Исправить текст</string>
@@ -85,30 +83,16 @@
     <string name="blurred_art">Размытая Обложка</string>
     <string name="solid_color">Сплошной</string>
     <string name="lyrics_background">Фон Текста</string>
-    <string name="plain_lyrics">Простой</string>
-    <string name="synced_lyrics">Синхронизированный</string>
-    <string name="blur_synced">Размыть Синхронизированный Текст</string>
-    <string name="wave">Волна</string>
-    <string name="gradient">Градиент</string>
-    <string name="audio_permission">Требуется разрешение на запись аудио</string>
     <string name="bmc_desc">Поддержите меня, сделав небольшое пожертвование</string>
     <string name="translate_desc">Перевести Rush на ваш язык</string>
-    <string name="audio_permission_info">Этот фон визуализирует вашу текущую воспроизводимую песню</string>
-    <string name="curve">Кривая</string>
     <string name="copy_error">Копировать ошибку</string>
-    <string name="not_found">Не найдено</string>
-    <string name="line_synced_lyrics">Синхронизированная линия</string>
-    <string name="syllable_synced_lyrics">Синхронизированный слог</string>
     <string name="changelog">Журнал изменений</string>
     <string name="whats_changed">Что изменилось</string>
     <string name="looks">Выглядит</string>
     <string name="text">Текст</string>
     <string name="others">Остальные</string>
     <string name="romanization_desc">Показывать латинизированные тексты песен на японском, корейском, китайском, хинди, пенджабском и кириллическом языках</string>
-    <string name="open_search">Открыть поиск</string>
     <string name="system_default">По умолчанию системы</string>
     <string name="language">Язык</string>
-    <string name="expressive_syllables">Выразительные слоги</string>
-    <string name="expressive_syllables_desc">Стиль шрифта меняется в зависимости от длительности слова</string>
     <string name="romanization">Латинизация</string>
 </resources>

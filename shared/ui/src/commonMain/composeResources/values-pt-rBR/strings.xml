@@ -10,8 +10,6 @@
     <string name="delete_all">Excluir todas as letras</string>
     <string name="track">faixa</string>
     <string name="artist">artista</string>
-    <string name="grant_permission">Conceder permissões</string>
-    <string name="notification_permission">O Acesso à Notificação é necessário para obter letras automaticamente. Limpe e reinicie o aplicativo após conceder permissão.</string>
     <string name="max_lines">Máximo de linhas para compartilhar</string>
     <string name="sort_title_asc">Título (A-Z)</string>
     <string name="sort_title_desc">Título (Z-A)</string>
@@ -85,18 +83,7 @@
     <string name="blurred_art">Capa borrada</string>
     <string name="solid_color">Sólida</string>
     <string name="lyrics_background">Fundo das letras</string>
-    <string name="plain_lyrics">Simples</string>
-    <string name="synced_lyrics">Sincronizado</string>
-    <string name="blur_synced">Letras borradas e sincronizadas</string>
-    <string name="wave">Onda</string>
-    <string name="gradient">Gradiente</string>
-    <string name="audio_permission">Requer permissão para gravação de áudio</string>
-    <string name="audio_permission_info">Este plano de fundo visualiza a música sendo reproduzida atualmente</string>
-    <string name="curve">Curva</string>
     <string name="copy_error">Erro ao copiar</string>
-    <string name="not_found">Não encontrado</string>
-    <string name="line_synced_lyrics">Linha sincronizada</string>
-    <string name="syllable_synced_lyrics">Sílaba sincronizada</string>
     <string name="changelog">Histórico de alterações</string>
     <string name="whats_changed">O que há de novo</string>
     <string name="looks">Aparência</string>
@@ -104,14 +91,11 @@
     <string name="others">Outros</string>
     <string name="full_screen_share">Compartilhamento em tela cheia</string>
     <string name="hide_ui">Ocultar controles</string>
-    <string name="expressive_syllables_desc">Mudanças de estilo de fonte com base em duração de palavra</string>
     <string name="romanization_desc">Mostrar letras romanizadas para o japonês, coreano, hindi, punjabi e línguas de alfabeto cirílico</string>
     <string name="romanization">Romanização</string>
     <string name="language">Língua</string>
     <string name="translate_desc">Traduza o Rush para a sua língua</string>
     <string name="hide_ui_desc">Ocultar controles de letras após 5 segundos</string>
-    <string name="expressive_syllables">Sílabas expressivas</string>
     <string name="bmc_desc">Me apoie com uma pequena doação</string>
-    <string name="open_search">Abrir busca</string>
     <string name="system_default">Padrão do sistema</string>
 </resources>

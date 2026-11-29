@@ -10,8 +10,6 @@
     <string name="delete_all">Видалити всі тексти</string>
     <string name="track">трек</string>
     <string name="artist">виконавець</string>
-    <string name="grant_permission">Надати дозвіл</string>
-    <string name="notification_permission">Доступ до сповіщень необхідний для автоматичного отримання текстів.</string>
     <string name="max_lines">Максимальна кількість рядків при поширенні</string>
     <string name="sort_title_asc">Назва (А-Я)</string>
     <string name="sort_title_desc">Назва (Я-А)</string>
@@ -87,16 +85,7 @@
     <string name="blurred_art">Розмита обкладинка</string>
     <string name="solid_color">Суцільний</string>
     <string name="lyrics_background">Фон тексту</string>
-    <string name="plain_lyrics">Статичний</string>
-    <string name="synced_lyrics">Синхронізований</string>
-    <string name="blur_synced">Розмити поточний рядок</string>
-    <string name="wave">Хвиля</string>
-    <string name="gradient">Градієнт</string>
-    <string name="audio_permission">Необхідний дозвіл записувати аудіо</string>
-    <string name="audio_permission_info">Цей фон візуалізує пісню, що зараз грає</string>
-    <string name="curve">Криві лінії</string>
     <string name="copy_error">Помилка копіювання</string>
-    <string name="not_found">Не знайдено</string>
     <string name="changelog">Перелік змін</string>
     <string name="whats_changed">Що змінилося</string>
     <string name="looks">Вигляд</string>

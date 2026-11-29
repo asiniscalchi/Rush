@@ -71,14 +71,6 @@ interface LyricsPagePreferences {
 
     suspend fun updateLyricsBackground(background: LyricsBackground)
 
-    fun getBlurSynced(): Flow<Boolean>
-
-    suspend fun updateBlurSynced(pref: Boolean)
-
-    fun getExpressiveSyllablesPref(): Flow<Boolean>
-
-    suspend fun updateExpressiveSyllablesPref(pref: Boolean)
-
     fun getRomanizationEnabledFlow(): Flow<Boolean>
 
     suspend fun updateRomanizationEnabled(enabled: Boolean)

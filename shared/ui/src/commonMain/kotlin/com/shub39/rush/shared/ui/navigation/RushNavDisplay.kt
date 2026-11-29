@@ -24,7 +24,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.retain.retain
@@ -41,11 +40,7 @@ import com.shub39.rush.shared.ui.component.PageFill
 import com.shub39.rush.shared.ui.lyrics.ManageSystemBars
 import com.shub39.rush.shared.ui.lyrics.section.LyricsCustomisationsPage
 import com.shub39.rush.shared.ui.lyrics.section.LyricsPage
-import com.shub39.rush.shared.ui.rushmode.RushAction
-import com.shub39.rush.shared.ui.rushmode.RushController
-import com.shub39.rush.shared.ui.rushmode.RushNavEvent
 import com.shub39.rush.shared.ui.saved.SavedPage
-import com.shub39.rush.shared.ui.saved.SavedPageAction
 import com.shub39.rush.shared.ui.searchsheet.SearchSheet
 import com.shub39.rush.shared.ui.setting.section.About
 import com.shub39.rush.shared.ui.setting.section.BackupPage
@@ -62,7 +57,6 @@ import com.shub39.rush.shared.ui.viewmodels.SearchVM
 import com.shub39.rush.shared.ui.viewmodels.SettingsVM
 import com.shub39.rush.shared.ui.viewmodels.ShareVM
 import kotlin.time.TimeSource
-import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -72,9 +66,6 @@ fun RushNavDisplay(
 ) {
     val globalVM: GlobalVM = koinViewModel()
     val globalState by globalVM.state.collectAsStateWithLifecycle()
-
-    val rushController: RushController = koinInject()
-    val rushState by rushController.state.collectAsStateWithLifecycle()
 
     val windowSizeClass = LocalWindowSizeClass.current
 
@@ -87,19 +78,6 @@ fun RushNavDisplay(
         remember(windowSizeClass) { ListDetailSceneStrategy<NavKey>(windowSizeClass) }
     val editSheetStrategy =
         remember(windowSizeClass) { EditScreenSceneStrategy<NavKey>(windowSizeClass) }
-
-    LaunchedEffect(Unit) {
-        rushController.onAction(RushAction.RefreshMediaAccess)
-
-        rushController.navEvents.collect { event ->
-            when (event) {
-                RushNavEvent.OpenLyrics ->
-                    if (!topLevelBackStack.isRouteOnTop(Routes.Lyrics.LyricsRoot)) {
-                        topLevelBackStack.addTopLevel(Routes.Lyrics.LyricsRoot)
-                    }
-            }
-        }
-    }
 
     RushTheme(theme = globalState.theme) {
         SharedTransitionLayout(modifier = modifier.background(MaterialTheme.colorScheme.surface)) {
@@ -158,8 +136,6 @@ fun RushNavDisplay(
                                 ) {
                                     val viewModel = koinViewModel<LyricsVM>()
                                     val state by viewModel.state.collectAsStateWithLifecycle()
-                                    val playbackInfo by
-                                        viewModel.playbackInfo.collectAsStateWithLifecycle()
 
                                     ManageSystemBars(state.fullscreen)
 
@@ -172,8 +148,6 @@ fun RushNavDisplay(
                                         onShare = { topLevelBackStack.add(Routes.Share.ShareRoot) },
                                         action = viewModel::onAction,
                                         state = state,
-                                        playbackInfo = playbackInfo,
-                                        notificationAccess = rushState.mediaAccess,
                                         isCustomisationsOpened =
                                             topLevelBackStack.isRouteOnTop(
                                                 Routes.Lyrics.LyricsCustomisations
@@ -261,7 +235,6 @@ fun RushNavDisplay(
                                         onNavigateBack = { topLevelBackStack.removeLast() },
                                         state = state,
                                         onAction = viewModel::onAction,
-                                        notificationAccess = rushState.mediaAccess,
                                     )
                                 }
                             }
@@ -280,17 +253,7 @@ fun RushNavDisplay(
                                     PageFill {
                                         SavedPage(
                                             state = state,
-                                            onAction = { action ->
-                                                if (
-                                                    action is SavedPageAction.OnRequestMediaAccess
-                                                ) {
-                                                    rushController.onAction(
-                                                        RushAction.OnRequestMediaAccess
-                                                    )
-                                                } else {
-                                                    viewModel.onAction(action)
-                                                }
-                                            },
+                                            onAction = viewModel::onAction,
                                             onNavigateToLyrics = {
                                                 topLevelBackStack.addTopLevel(
                                                     Routes.Lyrics.LyricsRoot
@@ -308,7 +271,6 @@ fun RushNavDisplay(
                                             onOpenSearchSheet = {
                                                 topLevelBackStack.addTopLevel(Search)
                                             },
-                                            notificationAccess = rushState.mediaAccess,
                                             isSettingsOpen = isLastRouteSettings,
                                         )
                                     }
@@ -348,7 +310,6 @@ fun RushNavDisplay(
                                     val state by viewModel.state.collectAsStateWithLifecycle()
 
                                     SettingRootPage(
-                                        notificationAccess = rushState.mediaAccess,
                                         state = state,
                                         onShowPaywall = {
                                             globalVM.onAction(
@@ -379,9 +340,6 @@ fun RushNavDisplay(
                                             topLevelBackStack.addTopLevel(
                                                 Routes.Settings.SettingsAppInfo
                                             )
-                                        },
-                                        onUpdateNotificationAccess = {
-                                            rushController.onAction(RushAction.RefreshMediaAccess)
                                         },
                                         lastRoute = topLevelBackStack.backStack.last(),
                                     )

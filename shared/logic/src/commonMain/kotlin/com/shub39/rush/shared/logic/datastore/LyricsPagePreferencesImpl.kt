@@ -51,8 +51,6 @@ class LyricsPagePreferencesImpl(private val dataStore: DataStore<Preferences>) :
         private val maxLines = intPreferencesKey("max_lines")
         private val fullscreen = booleanPreferencesKey("fullscreen")
         private val lyricsBackground = stringPreferencesKey("lyrics_background")
-        private val blurSynced = booleanPreferencesKey("blur_synced")
-        private val expressiveSyllables = booleanPreferencesKey("expressive_syllables")
         private val romanizationEnabled = booleanPreferencesKey("romanization_enabled")
         private val hideUI = booleanPreferencesKey("hide_ui")
         private val fitToScreen = booleanPreferencesKey("fit_to_screen")
@@ -67,8 +65,6 @@ class LyricsPagePreferencesImpl(private val dataStore: DataStore<Preferences>) :
             .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
             .map { prefs ->
                 LyricsPrefs(
-                    expressiveSyllables = prefs[expressiveSyllables] == true,
-                    blurSyncedLyrics = prefs[blurSynced] ?: true,
                     fontSize = prefs[fontSize] ?: 28f,
                     lineHeight = prefs[lineHeight] ?: 32f,
                     letterSpacing = prefs[letterSpacing] ?: 0f,
@@ -107,19 +103,6 @@ class LyricsPagePreferencesImpl(private val dataStore: DataStore<Preferences>) :
 
     override suspend fun updateLyricsBackground(background: LyricsBackground) {
         dataStore.edit { it[lyricsBackground] = background.name }
-    }
-
-    override fun getBlurSynced(): Flow<Boolean> = dataStore.data.map { it[blurSynced] ?: true }
-
-    override suspend fun updateBlurSynced(pref: Boolean) {
-        dataStore.edit { it[blurSynced] = pref }
-    }
-
-    override fun getExpressiveSyllablesPref(): Flow<Boolean> =
-        dataStore.data.map { prefs -> prefs[expressiveSyllables] == true }
-
-    override suspend fun updateExpressiveSyllablesPref(pref: Boolean) {
-        dataStore.edit { prefs -> prefs[expressiveSyllables] = pref }
     }
 
     override fun getRomanizationEnabledFlow(): Flow<Boolean> =

@@ -25,10 +25,8 @@ package com.shub39.rush.shared.core.dataclasses
  * @property album The name of the album the song belongs to, if available.
  * @property sourceUrl The URL to the audio source of the song.
  * @property artUrl The URL to the album art or song cover image, if available.
- * @property lyrics A list of un synchronized lyric lines, represented as a map entry of line number
- *   to text.
- * @property syncedLyrics A list of synchronized lyric objects, each containing a timestamp and
- *   text, if available.
+ * @property lyrics Plain lyrics from LRCLIB or stored timed lyrics reduced to text, indexed by
+ *   line.
  * @property geniusLyrics A list of lyric lines sourced from Genius, represented as a map entry of
  *   line number to text, if available.
  */
@@ -40,11 +38,7 @@ data class SongUi(
     val sourceUrl: String,
     val artUrl: String?,
     val lyrics: List<Map.Entry<Int, String>>,
-    val syncedLyrics: List<Lyric>?,
     val geniusLyrics: List<Map.Entry<Int, String>>?,
-    val ttmlLyrics: List<ParsedLine>?,
     val romanizedLyrics: Map<Int, String> = emptyMap(),
-    val romanizedTtmlLyrics: Map<Double, String> = emptyMap(),
     val romanizedGeniusLyrics: Map<Int, String> = emptyMap(),
-    val romanizedSyncedLyrics: Map<Long, String> = emptyMap(),
 )

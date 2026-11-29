@@ -26,15 +26,12 @@ import com.shub39.rush.shared.core.enums.LyricsAlignment
 import com.shub39.rush.shared.core.enums.LyricsBackground
 import com.shub39.rush.shared.core.enums.Sources
 import com.shub39.rush.shared.core.interfaces.CorrectionSearchResult
-import com.shub39.rush.shared.ui.rushmode.RushPhase
-import com.shub39.rush.shared.ui.rushmode.RushState
 import com.shub39.rush.shared.ui.session.SessionState
 import org.jetbrains.compose.resources.StringResource
 
 /**
  * Read only projection of the lyrics screen, assembled by `LyricsVM` from the flows it owns:
- * [SessionState] (the loaded song), [RushState] (rush mode) and [LyricsPrefs] (persisted
- * preferences).
+ * [SessionState] (the loaded song) and [LyricsPrefs] (persisted preferences).
  *
  * Nothing writes into this object, which is why the same values are never copied around between
  * view models any more.
@@ -43,24 +40,11 @@ import org.jetbrains.compose.resources.StringResource
 @Immutable
 data class LyricsPageState(
     val session: SessionState = SessionState(),
-    val rush: RushState = RushState(),
     val prefs: LyricsPrefs = LyricsPrefs(),
     val lyricsState: LyricsState = LyricsState.Idle,
     val lrcCorrect: LrcCorrect = LrcCorrect(),
     val lyricsCorrect: Boolean = false,
 ) {
-    val rushEnabled: Boolean
-        get() = rush.enabled
-
-    /** Rush mode progress, translated to the chip that the page already knows how to render. */
-    val searchState: SearchState
-        get() =
-            when (val phase = rush.phase) {
-                is RushPhase.Searching -> SearchState.Searching(phase.query)
-                RushPhase.NotFound -> SearchState.UserPrompt
-                else -> SearchState.Idle
-            }
-
     val fetchingGenius: Pair<Boolean, LyricsState.LyricsError?>
         get() {
             val error = session.geniusError
@@ -75,20 +59,8 @@ data class LyricsPageState(
     val source: Sources
         get() = session.source
 
-    val sync: Boolean
-        get() = session.sync
-
-    val syncedAvailable: Boolean
-        get() = session.syncedAvailable
-
     val extractedColors: ExtractedColors
         get() = session.extractedColors
-
-    val expressiveSyllables: Boolean
-        get() = prefs.expressiveSyllables
-
-    val blurSyncedLyrics: Boolean
-        get() = prefs.blurSyncedLyrics
 
     val textPrefs: TextPrefs
         get() =
@@ -138,14 +110,6 @@ sealed interface LyricsState {
         LyricsState
 }
 
-sealed interface SearchState {
-    data object Idle : SearchState
-
-    data class Searching(val query: String) : SearchState
-
-    data object UserPrompt : SearchState
-}
-
 @Stable
 @Immutable
 data class TextPrefs(
@@ -154,8 +118,6 @@ data class TextPrefs(
     val letterSpacing: Float = 0f,
     val lyricsAlignment: LyricsAlignment = LyricsAlignment.CENTER,
 )
-
-@Stable @Immutable data class PlaybackInfo(val position: Long = 0, val speed: Float = 0f)
 
 @Stable
 @Immutable

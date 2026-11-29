@@ -10,8 +10,6 @@
     <string name="delete_all">حذف جميع كلمات الأغاني</string>
     <string name="track">مسار</string>
     <string name="artist">فنان</string>
-    <string name="grant_permission">منح الإذن</string>
-    <string name="notification_permission">يجب الوصول إلى الإشعارات للحصول على كلمات الأغاني تلقائيًا.</string>
     <string name="max_lines">الحد الأقصى للخطوط للمشاركة</string>
     <string name="sort_title_asc">العنوان (أ-ي)</string>
     <string name="sort_title_desc">العنوان (ي-أ)</string>
@@ -85,20 +83,9 @@
     <string name="blurred_art">فن ضبابي</string>
     <string name="solid_color">حاد</string>
     <string name="lyrics_background">خلفية كلمات الأغاني</string>
-    <string name="plain_lyrics">كلمات الأغاني فقط</string>
-    <string name="synced_lyrics">كلمات الأغاني متزامنة</string>
-    <string name="blur_synced">كلمات أغاني متزامنة ضبابية</string>
-    <string name="wave">‪‮موجة</string>
-    <string name="gradient">تدرج</string>
-    <string name="audio_permission">مطلوب الإذن بتسجيل الصوت</string>
-    <string name="audio_permission_info">تُظهر هذه الخلفية الأغنية التي تعزفها حاليًا</string>
-    <string name="curve">منحنى</string>
     <string name="copy_error">خطأ في النسخ</string>
-    <string name="not_found">لا يوجد</string>
     <string name="bmc_desc">ادعمني بتبرع صغير</string>
     <string name="translate_desc">ترجم Rush الى لغتك</string>
-    <string name="line_synced_lyrics">متزامن مع الخط</string>
-    <string name="syllable_synced_lyrics">متزامن مع المقطع الصوتي</string>
     <string name="changelog">التغيرات</string>
     <string name="whats_changed">ما الذي تغير؟</string>
     <string name="looks">المظهر</string>
@@ -107,17 +94,11 @@
     <string name="full_screen_share">مشاركة الشاشة الكاملة</string>
     <string name="romanization">تحويل الى نظام كتابة اخر</string>
     <string name="romanization_desc">اعرض كلمات الأغاني المكتوبة بالأحرف اللاتينية للغات اليابانية والكورية والصينية والهندية والبنجابية واللغات التي تستخدم الأبجدية السيريلية</string>
-    <string name="open_search">فتح البحث</string>
     <string name="system_default">الإعداد الافتراضي للنظام</string>
     <string name="language">اللغة</string>
-    <string name="expressive_syllables">مقاطع تعبيرية</string>
-    <string name="expressive_syllables_desc">يتغير نمط الخط بناءً على مدة الكلمة</string>
     <string name="hide_ui">إخفاء عناصر التحكم</string>
     <string name="hide_ui_desc">إخفاء عناصر التحكم في كلمات الأغنية بعد 5 ثوانٍ</string>
     <string name="save">حفظ</string>
     <string name="share_card_limit">يمكن اختيار 6 خطوط كحد أقصى ل \"مشاركة البطاقات\" (Share Cards)</string>
-    <string name="no_thanks">لا شكرا</string>
-    <string name="notification_access_needed">يلزم الوصول إلى الإشعارات</string>
-    <string name="notification_access_needed_info">يلزم منح إذن الوصول إلى الإشعارات لتمكين (Rush Mode) من تغيير الأغاني تلقائياً ولتفعيل ميزة الكلمات المتزامنة.</string>
     <string name="brat">شقية</string>
 </resources>

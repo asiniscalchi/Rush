@@ -21,13 +21,9 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
 import java.awt.datatransfer.StringSelection
 
-actual fun hypnoticAvailable(): Boolean = true
-
 actual fun blurAvailable(): Boolean = true
 
 @OptIn(ExperimentalComposeUiApi::class)
 actual suspend fun Clipboard.copyToClipboard(text: String) {
     setClipEntry(ClipEntry(StringSelection(text)))
 }
-
-actual fun agslAvailable(): Boolean = true

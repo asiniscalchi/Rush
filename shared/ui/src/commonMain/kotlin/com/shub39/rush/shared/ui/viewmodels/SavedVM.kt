@@ -22,8 +22,6 @@ import com.shub39.rush.shared.core.AnalyticsEvent
 import com.shub39.rush.shared.core.interfaces.AnalyticsWrapper
 import com.shub39.rush.shared.core.interfaces.OtherPreferences
 import com.shub39.rush.shared.core.interfaces.SongRepository
-import com.shub39.rush.shared.ui.rushmode.RushAction
-import com.shub39.rush.shared.ui.rushmode.RushController
 import com.shub39.rush.shared.ui.saved.SavedPageAction
 import com.shub39.rush.shared.ui.saved.SavedPageState
 import com.shub39.rush.shared.ui.session.SessionController
@@ -43,7 +41,6 @@ import org.koin.core.annotation.Provided
 @KoinViewModel
 class SavedVM(
     private val sessionController: SessionController,
-    private val rushController: RushController,
     @Provided private val repo: SongRepository,
     @Provided private val datastore: OtherPreferences,
     @Provided private val analytics: AnalyticsWrapper,
@@ -52,12 +49,8 @@ class SavedVM(
     private val library = MutableStateFlow(SavedPageState())
 
     val state =
-        combine(library, sessionController.state, rushController.state) { saved, session, rush ->
-                saved.copy(
-                    nowPlaying = session.song,
-                    rush = rush,
-                    extractedColors = session.extractedColors,
-                )
+        combine(library, sessionController.state) { saved, session ->
+                saved.copy(loadedSong = session.song, extractedColors = session.extractedColors)
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SavedPageState())
 
@@ -77,11 +70,6 @@ class SavedVM(
                 )
                 viewModelScope.launch { repo.deleteSong(action.song.id) }
             }
-
-            SavedPageAction.OnToggleRushMode -> rushController.onAction(RushAction.Toggle)
-
-            SavedPageAction.OnRequestMediaAccess ->
-                rushController.onAction(RushAction.OnRequestMediaAccess)
 
             is SavedPageAction.UpdateSortOrder ->
                 viewModelScope.launch { datastore.updateSortOrder(action.sortOrder) }

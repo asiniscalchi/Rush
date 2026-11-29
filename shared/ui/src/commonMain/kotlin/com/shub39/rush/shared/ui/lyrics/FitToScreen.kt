@@ -16,7 +16,6 @@
  */
 package com.shub39.rush.shared.ui.lyrics
 
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 
@@ -31,9 +30,6 @@ const val FIT_FONT_SIZE_STEP = 0.5f
 
 /** Space kept between the fitted lyrics and whatever is at the edge of the page. */
 val FitEdgePadding = 8.dp
-
-/** Distance between the rush mode overlay and the bottom of the page. */
-val RushOverlayBottomPadding = 32.dp
 
 /**
  * Binary search for the largest size in [min]..[max], in increments of [step], accepted by [fits].
@@ -69,27 +65,6 @@ fun TextPrefs.scaledToFontSize(fontSize: Float): TextPrefs {
         letterSpacing = letterSpacing * scale,
     )
 }
-
-/**
- * Where fitted lyrics have to end, measured from the bottom of the page: clear of the system bars
- * and of [overlayClearance]. Both are measured from the same edge, so the larger one decides.
- */
-fun fitBottomPadding(systemInset: Dp, overlayClearance: Dp = 0.dp): Dp =
-    max(systemInset + FitEdgePadding, overlayClearance)
-
-/**
- * Distance from the bottom of the page that the rush mode overlay takes up, or nothing when it has
- * no card to show. It is not affected by the overlay fading out when the controls hide: any touch
- * brings it back, and it should neither cover the lyrics then nor resize them on every touch.
- *
- * @param overlayHeight height of the card, zero until it has been laid out for the first time.
- */
-fun rushOverlayClearance(rushEnabled: Boolean, searchState: SearchState, overlayHeight: Dp): Dp =
-    if (rushEnabled && searchState != SearchState.Idle && overlayHeight > 0.dp) {
-        RushOverlayBottomPadding + overlayHeight + FitEdgePadding
-    } else {
-        0.dp
-    }
 
 /** Space for the fitted lyrics, in pixels. */
 data class FitViewport(

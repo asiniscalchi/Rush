@@ -16,8 +16,6 @@
  */
 package com.shub39.rush.shared.ui.lyrics
 
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.shub39.rush.shared.core.enums.LyricsAlignment
 import kotlin.math.ceil
 import kotlin.test.Test
@@ -130,60 +128,6 @@ class FitToScreenTest {
     @Test
     fun viewportIsNullWithoutAnyHeightLeft() {
         assertNull(viewport(pageHeight = 100, topPadding = 60, bottomPadding = 40))
-    }
-
-    @Test
-    fun bottomPaddingKeepsClearOfTheSystemBars() {
-        assertEquals(48.dp + FitEdgePadding, fitBottomPadding(systemInset = 48.dp))
-    }
-
-    @Test
-    fun bottomPaddingKeepsClearOfTheOverlay() {
-        assertEquals(100.dp, fitBottomPadding(systemInset = 24.dp, overlayClearance = 100.dp))
-    }
-
-    @Test
-    fun bottomPaddingDoesNotAddTheOverlayToTheSystemBars() {
-        // The overlay is positioned from the bottom of the page, not from above the system bars
-        assertEquals(
-            200.dp + FitEdgePadding,
-            fitBottomPadding(systemInset = 200.dp, overlayClearance = 100.dp),
-        )
-    }
-
-    @Test
-    fun overlayClearanceCoversTheCardAndWhatIsBelowIt() {
-        val expected = RushOverlayBottomPadding + 52.dp + FitEdgePadding
-
-        assertEquals(expected, rushOverlayClearance(true, SearchState.Searching("song"), 52.dp))
-        assertEquals(expected, rushOverlayClearance(true, SearchState.UserPrompt, 52.dp))
-    }
-
-    @Test
-    fun overlayClearanceIsZeroWithoutACard() {
-        assertEquals(0.dp, rushOverlayClearance(true, SearchState.Idle, 52.dp))
-        assertEquals(0.dp, rushOverlayClearance(false, SearchState.UserPrompt, 52.dp))
-        assertEquals(0.dp, rushOverlayClearance(true, SearchState.UserPrompt, 0.dp))
-    }
-
-    @Test
-    fun aVisibleOverlayLowersTheFittedFontSize() {
-        // At a density of 1, so that a dp is a pixel
-        fun fittedSize(overlayClearance: Dp): Float {
-            val bottomPadding = fitBottomPadding(0.dp, overlayClearance).value.toInt()
-            val listHeight = viewport(pageHeight = 500, bottomPadding = bottomPadding)!!.listHeight
-
-            return largestFittingFontSize(min = 14f, max = 128f, step = 0.5f) { size ->
-                linesFitHeight(List(10) { it }, gap = 0, maxHeight = listHeight) {
-                    ceil(size).toInt()
-                }
-            }
-        }
-
-        val clearance = rushOverlayClearance(true, SearchState.UserPrompt, 52.dp)
-
-        assertEquals(49f, fittedSize(0.dp))
-        assertEquals(40f, fittedSize(clearance))
     }
 
     @Test

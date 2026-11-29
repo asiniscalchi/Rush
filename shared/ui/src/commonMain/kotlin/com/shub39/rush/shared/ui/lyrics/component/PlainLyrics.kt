@@ -84,7 +84,6 @@ import com.shub39.rush.shared.ui.lyrics.LyricsPageAction
 import com.shub39.rush.shared.ui.lyrics.LyricsPageState
 import com.shub39.rush.shared.ui.lyrics.LyricsState
 import com.shub39.rush.shared.ui.lyrics.TextPrefs
-import com.shub39.rush.shared.ui.lyrics.fitBottomPadding
 import com.shub39.rush.shared.ui.lyrics.fitLineHeight
 import com.shub39.rush.shared.ui.lyrics.fitViewport
 import com.shub39.rush.shared.ui.lyrics.largestFittingFontSize
@@ -108,7 +107,6 @@ fun PlainLyrics(
     onOpenSearchSheet: () -> Unit,
     modifier: Modifier = Modifier,
     fitInsets: WindowInsets = WindowInsets(0),
-    fitOverlayClearance: Dp = 0.dp,
 ) {
     val song = (state.lyricsState as? LyricsState.Loaded)?.song ?: return
     val items = if (state.source == Sources.LRCLIB) song.lyrics else song.geniusLyrics
@@ -134,7 +132,7 @@ fun PlainLyrics(
     val fitting = state.fitToScreen && nonEmptyItems.isNotEmpty()
 
     BoxWithConstraints(modifier = modifier) {
-        val fitPadding = fitContentPadding(fitInsets, fitOverlayClearance)
+        val fitPadding = fitContentPadding(fitInsets)
         val textPrefs =
             if (fitting) {
                 rememberFittedTextPrefs(
@@ -447,13 +445,9 @@ private fun TextPrefs.romanizedStyle() =
 private fun Density.lineGap(textPrefs: TextPrefs, fitting: Boolean): Dp =
     textPrefs.lineHeight.sp.toDp() / if (fitting) 8 else 2
 
-/**
- * Keeps the fitted lyrics clear of the system bars and of what is drawn over the bottom of the page
- * in [overlayClearance], as they can reach the edges of the page and might have no scroll range to
- * move out from under them.
- */
+/** Keeps fitted lyrics clear of the system bars. */
 @Composable
-private fun fitContentPadding(insets: WindowInsets, overlayClearance: Dp): PaddingValues {
+private fun fitContentPadding(insets: WindowInsets): PaddingValues {
     val layoutDirection = LocalLayoutDirection.current
     val padding = insets.asPaddingValues()
 
@@ -461,7 +455,7 @@ private fun fitContentPadding(insets: WindowInsets, overlayClearance: Dp): Paddi
         start = padding.calculateStartPadding(layoutDirection) + 16.dp,
         top = padding.calculateTopPadding() + FitEdgePadding,
         end = padding.calculateEndPadding(layoutDirection) + 16.dp,
-        bottom = fitBottomPadding(padding.calculateBottomPadding(), overlayClearance),
+        bottom = padding.calculateBottomPadding() + FitEdgePadding,
     )
 }
 
@@ -570,9 +564,7 @@ private fun FitToScreenPreview() {
                             sourceUrl = "",
                             artUrl = "",
                             lyrics = (0..12).associateWith { "Line No : $it" }.entries.toList(),
-                            syncedLyrics = null,
                             geniusLyrics = null,
-                            ttmlLyrics = null,
                         )
                     ),
             ),

@@ -19,4 +19,4 @@ package com.shub39.rush.shared.ui
 import com.shub39.rush.shared.core.enums.LyricsBackground
 
 actual val allBackgrounds: List<LyricsBackground> =
-    listOf(LyricsBackground.SOLID_COLOR, LyricsBackground.ALBUM_ART, LyricsBackground.HYPNOTIC)
+    listOf(LyricsBackground.SOLID_COLOR, LyricsBackground.ALBUM_ART)

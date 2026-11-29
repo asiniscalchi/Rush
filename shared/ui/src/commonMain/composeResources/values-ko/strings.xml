@@ -9,8 +9,6 @@
     <string name="search">가사 검색</string>
     <string name="track">트랙</string>
     <string name="artist">아티스트</string>
-    <string name="grant_permission">권한 부여</string>
-    <string name="notification_permission">가사를 자동으로 받으려면 알림 액세스가 필요합니다.</string>
     <string name="max_lines">최대 공유 줄 수</string>
     <string name="sort_title_asc">제목 ­­­­(A-Z)</string>
     <string name="sort_title_desc">제목 (Z-A)</string>

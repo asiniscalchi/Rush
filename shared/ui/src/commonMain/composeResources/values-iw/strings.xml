@@ -7,7 +7,6 @@
     <string name="settings">הגדרות</string>
     <string name="saved">נשמר</string>
     <string name="artist">אמן</string>
-    <string name="grant_permission">הענק גישה להתראות</string>
     <string name="max_lines">מקסימום שורות לשיתוף</string>
     <string name="sort_title_asc">כותרת (A-Z)</string>
     <string name="sort_title_desc">כותרת (Z-A)</string>
@@ -51,7 +50,6 @@
     <string name="request_failed">בקשה נכשלה</string>
     <string name="track">רצועה</string>
     <string name="io_error">שגיאת רשת</string>
-    <string name="notification_permission">נדרשת גישה להתראות כדי לקבל מילות שיר באופן אוטומטי.</string>
     <string name="unknown_error">אירעה שגיאה</string>
     <string name="done">הושלם</string>
     <string name="rush_branding">Rush</string>

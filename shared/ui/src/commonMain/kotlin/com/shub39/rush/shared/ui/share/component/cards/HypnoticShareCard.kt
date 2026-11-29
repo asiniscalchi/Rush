@@ -29,7 +29,7 @@ import androidx.compose.ui.graphics.Shape
 import com.materialkolor.ktx.darken
 import com.materialkolor.ktx.lighten
 import com.shub39.rush.shared.core.dataclasses.SongDetails
-import com.shub39.rush.shared.ui.component.HypnoticVisualizer
+import com.shub39.rush.shared.ui.component.HypnoticGradient
 import com.shub39.rush.shared.ui.generateGradientColors
 
 @Composable
@@ -42,10 +42,8 @@ fun HypnoticShareCard(
     albumArtShape: Shape = CircleShape,
 ) {
     Box(modifier = modifier.clip(cardCorners)) {
-        HypnoticVisualizer(
+        HypnoticGradient(
             modifier = Modifier.matchParentSize(),
-            // this card is recorded into a GraphicsLayer and exported, so keep it deterministic
-            animated = false,
             colors =
                 generateGradientColors(
                     cardColors.containerColor.lighten(2f),

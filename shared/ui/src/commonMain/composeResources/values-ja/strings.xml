@@ -8,8 +8,6 @@
     <string name="no_lyrics">LRCLIBから歌詞を取得できませんでした</string>
     <string name="suggestion">下の検索アイコンが見えますか？</string>
     <string name="delete_all">すべての歌詞を削除</string>
-    <string name="grant_permission">権限を許可</string>
-    <string name="notification_permission">歌詞を自動取得するには通知アクセス権限が必要です。</string>
     <string name="max_lines">共有する最大行数</string>
     <string name="sort_title_asc">タイトル順（あ-ん）</string>
     <string name="sort_title_desc">タイトル順（ん-あ）</string>
@@ -81,7 +79,6 @@
     <string name="foss_desc">すべての機能がアンロックされています。このアプリバージョンはアプリ内購入をサポートしていません。このアプリがあなたの生活に価値を加えた場合は、以下で寄付をしてサポートしてください</string>
     <string name="rush_pro">Rush Pro</string>
     <string name="copy_error">コピーエラー</string>
-    <string name="not_found">見つかりません</string>
     <string name="text">テキスト</string>
     <string name="others">その他</string>
     <string name="romanization">ローマ字</string>

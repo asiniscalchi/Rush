@@ -9,8 +9,6 @@
     <string name="io_error">Võrguühenduse viga</string>
     <string name="unknown_error">Tekkis viga</string>
     <string name="artist">esitaja</string>
-    <string name="grant_permission">Luba teavitused</string>
-    <string name="notification_permission">Laulusõnade automaatseks laadimiseks on vajalik ligipääs teavitustele.</string>
     <string name="sort_title_asc">Pealkirja alusel (A-Z)</string>
     <string name="sort_title_desc">Pealkirja alusel (Z-A)</string>
     <string name="done">Valmis</string>
@@ -61,7 +59,6 @@
     <string name="text">Tekst</string>
     <string name="others">Muud</string>
     <string name="full_screen_share">Täisekraanivaate jagamine</string>
-    <string name="open_search">Ava otsing</string>
     <string name="system_default">Süsteemi vaikeseadistus</string>
     <string name="language">Keel</string>
     <string name="hide_ui">Peida juhtnupud</string>
@@ -69,15 +66,7 @@
     <string name="save">Salvesta</string>
     <string name="solid_color">Ühtlane</string>
     <string name="lyrics_background">Laulusõnade taust</string>
-    <string name="plain_lyrics">Lihtne</string>
-    <string name="synced_lyrics">Sünkroonis</string>
     <string name="copy_error">Kopeeri viga</string>
-    <string name="not_found">Otsitavat ei leidu</string>
-    <string name="line_synced_lyrics">Rida on sünkroonitud</string>
-    <string name="syllable_synced_lyrics">Sünkroonitud silphaaval</string>
-    <string name="no_thanks">Tänan, ei</string>
-    <string name="notification_access_needed">Vajalik on luba teavituste edastamiseks</string>
-    <string name="notification_access_needed_info">Luba teavituste edastamiseks on kasutusel lugude automaatseks vahetamiseks ja sünkroonitud laulusünade kuvamiseks.</string>
     <string name="amoled">Amoledi värvipalett</string>
     <string name="amoled_desc">Toimib kõige paremini AMOLED-i ekraanidel</string>
     <string name="palette_style">Värvipaleti stiil</string>
@@ -105,20 +94,12 @@
     <string name="album_art">Vaid kaanepilt</string>
     <string name="album_art_shape">Kaanepildi kuju</string>
     <string name="blurred_art">Hägustatud kaanepilt</string>
-    <string name="blur_synced">Hägusta sünkroonitud laulusõnad</string>
-    <string name="wave">Laine</string>
-    <string name="gradient">Gradient</string>
     <string name="quote">Tsitaat</string>
     <string name="couplet">Kuplett/riimipaar</string>
     <string name="messy">Sassis</string>
     <string name="brat">Mürsik</string>
-    <string name="audio_permission">Vajalik on õigus salvestada heli</string>
-    <string name="audio_permission_info">See taust visualiseerib sinu hetkel esitamisel lugu</string>
-    <string name="curve">Kõver</string>
     <string name="romanization">Latinisatsioon</string>
     <string name="romanization_desc">Näita latiniseeritud laulusõnu jaapani, korea, hiina, hindi, pandžabi keelte ning kirillitsat kasutavate keelte puhul</string>
-    <string name="expressive_syllables">Väljendusrikkad silbid</string>
-    <string name="expressive_syllables_desc">Kirjatüübi stiil muutub sõna kestuse alusel</string>
     <string name="share_card_limit">Jagamisvaatesse saab valida kuni 6 rida</string>
     <string name="fit_to_screen">Sobita ekraanile</string>
 </resources>

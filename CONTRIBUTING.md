@@ -12,7 +12,6 @@ Rush is organized into several modules to support Kotlin Multiplatform (KMP) and
 - **`:shared:ui`**: A Compose Multiplatform module containing UI components, themes, screens, and ViewModels. Most UI-related changes should happen here.
 - **`:androidLibs`**: Contains Android-specific libraries:
     - `:androidLibs:romanization`: Handles romanization of various languages.
-    - `:androidLibs:visualizer-helper`: Helpers for audio visualization.
 
 ## How to Contribute
 1. **Fork the Repository:** Fork the repository to your own GitHub account.

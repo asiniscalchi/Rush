@@ -17,8 +17,6 @@
 package com.shub39.rush.shared.ui.lyrics.component
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -32,15 +30,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.shub39.rush.shared.core.dataclasses.SongUi
 import com.shub39.rush.shared.core.enums.Sources
 import com.shub39.rush.shared.ui.copyToClipboard
@@ -57,20 +49,17 @@ data class ActionsState(
     val song: SongUi?,
     val selectedLines: Map<Int, String>,
     val source: Sources,
-    val syncedAvailable: Boolean,
-    val sync: Boolean,
-    val rushEnabled: Boolean,
     val fitToScreen: Boolean,
 ) {
+    /** Uses the fit-mode menu while there is no active line selection. */
     val canCompact: Boolean
-        get() = fitToScreen && !sync && selectedLines.isEmpty()
+        get() = fitToScreen && selectedLines.isEmpty()
 }
 
 @Composable
 fun Actions(
     state: ActionsState,
     action: (LyricsPageAction) -> Unit,
-    notificationAccess: Boolean,
     cardBackground: Color,
     cardContent: Color,
     onShare: () -> Unit,
@@ -115,27 +104,14 @@ fun Actions(
                 if (state.source == Sources.LRCLIB) Sources.GENIUS else Sources.LRCLIB
             )
         )
-
-        action(LyricsPageAction.OnSync(false))
     }
 
-    val onCorrectLyrics: () -> Unit = {
-        action(LyricsPageAction.OnLyricsCorrect(true))
-        action(LyricsPageAction.OnSync(false))
-        if (state.rushEnabled) action(LyricsPageAction.OnDisableRushMode)
-    }
+    val onCorrectLyrics: () -> Unit = { action(LyricsPageAction.OnLyricsCorrect(true)) }
 
-    val onSyncToggle: () -> Unit = { action(LyricsPageAction.OnSync(!state.sync)) }
     val onFitToggle: (Boolean) -> Unit = { action(LyricsPageAction.OnFitToScreenToggle(it)) }
-    val onRushToggle: () -> Unit = { action(LyricsPageAction.OnToggleRushMode) }
 
     val showSourceSwitch = state.selectedLines.isEmpty()
     val showCorrectLyrics = state.source == Sources.LRCLIB && state.selectedLines.isEmpty()
-    val showSync =
-        state.syncedAvailable &&
-            state.selectedLines.isEmpty() &&
-            state.source == Sources.LRCLIB &&
-            notificationAccess
     val compact = allowCompact && state.canCompact
 
     if (compact) {
@@ -192,31 +168,6 @@ fun Actions(
                         onClick = onCorrectLyrics,
                     )
                 }
-
-                if (showSync) {
-                    ActionMenuItem(
-                        text = Res.string.show_synced_lyrics,
-                        icon = Res.drawable.sync,
-                        onDismiss = dismissMenu,
-                        onClick = onSyncToggle,
-                        iconSize = 20.dp,
-                    )
-                }
-
-                if (notificationAccess) {
-                    ActionMenuItem(
-                        text = Res.string.rush_mode,
-                        icon = Res.drawable.meteor,
-                        onDismiss = dismissMenu,
-                        onClick = onRushToggle,
-                        modifier =
-                            Modifier.semantics {
-                                toggleableState = ToggleableState(state.rushEnabled)
-                            },
-                        iconSize = 20.dp,
-                        trailingIcon = if (state.rushEnabled) Res.drawable.check else null,
-                    )
-                }
             }
         }
 
@@ -250,57 +201,13 @@ fun Actions(
         }
     }
 
-    if (showSync) {
-        Row {
-            IconButton(
-                onClick = onSyncToggle,
-                colors =
-                    if (state.sync) {
-                        IconButtonDefaults.iconButtonColors(
-                            contentColor = cardBackground,
-                            containerColor = cardContent,
-                        )
-                    } else {
-                        IconButtonDefaults.iconButtonColors()
-                    },
-            ) {
-                Icon(
-                    painter = painterResource(Res.drawable.sync),
-                    contentDescription = "Synced Lyrics",
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-        }
-    }
-
-    if (!state.sync && state.selectedLines.isEmpty()) {
+    if (state.selectedLines.isEmpty()) {
         FitToScreenButton(
             checked = state.fitToScreen,
             onCheckedChange = onFitToggle,
             cardBackground = cardBackground,
             cardContent = cardContent,
         )
-    }
-
-    if (notificationAccess) {
-        IconButton(
-            onClick = onRushToggle,
-            colors =
-                if (state.rushEnabled) {
-                    IconButtonDefaults.iconButtonColors(
-                        contentColor = cardBackground,
-                        containerColor = cardContent,
-                    )
-                } else {
-                    IconButtonDefaults.iconButtonColors()
-                },
-        ) {
-            Icon(
-                painter = painterResource(Res.drawable.meteor),
-                contentDescription = "Rush Mode",
-                modifier = Modifier.size(20.dp),
-            )
-        }
     }
 
     if (state.selectedLines.isNotEmpty()) {
@@ -325,10 +232,7 @@ private fun ActionMenuItem(
     icon: DrawableResource,
     onDismiss: () -> Unit,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    iconSize: Dp? = null,
-    trailingIcon: DrawableResource? = null,
 ) {
     DropdownMenuItem(
         text = { Text(stringResource(text)) },
@@ -336,17 +240,8 @@ private fun ActionMenuItem(
             onDismiss()
             onClick()
         },
-        modifier = modifier,
         enabled = enabled,
-        leadingIcon = {
-            Icon(
-                painter = painterResource(icon),
-                contentDescription = null,
-                modifier = if (iconSize != null) Modifier.size(iconSize) else Modifier,
-            )
-        },
-        trailingIcon =
-            trailingIcon?.let { { Icon(painter = painterResource(it), contentDescription = null) } },
+        leadingIcon = { Icon(painter = painterResource(icon), contentDescription = null) },
     )
 }
 

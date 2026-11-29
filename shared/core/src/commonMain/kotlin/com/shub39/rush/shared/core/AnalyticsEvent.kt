@@ -26,7 +26,6 @@ value class AnalyticsEvent(val name: String) {
         val PAYWALL_DISMISSED = AnalyticsEvent("paywall_dismissed")
         val PRO_FEATURE_SHOWN = AnalyticsEvent("pro_feature_shown")
         val PRO_FEATURE_UPSELL_TAPPED = AnalyticsEvent("pro_feature_upsell_tapped")
-        val RUSH_MODE_TOGGLED = AnalyticsEvent("rush_mode_toggled")
         val SEARCH_OPENED = AnalyticsEvent("search_opened")
         val SEARCH_PERFORMED = AnalyticsEvent("search_performed")
         val SONG_FETCHED = AnalyticsEvent("song_fetched")

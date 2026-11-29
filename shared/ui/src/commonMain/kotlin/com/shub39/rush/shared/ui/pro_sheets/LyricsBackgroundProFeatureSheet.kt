@@ -40,18 +40,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
-import com.shub39.rush.shared.core.dataclasses.WaveColors
 import com.shub39.rush.shared.core.enums.LyricsBackground
 import com.shub39.rush.shared.ui.LocalWindowSizeClass
 import com.shub39.rush.shared.ui.RushPreviewWrapper
@@ -60,7 +57,6 @@ import com.shub39.rush.shared.ui.lyrics.ApplyLyricsBackground
 import com.shub39.rush.shared.ui.theme.flexFontEmphasis
 import com.shub39.rush.shared.ui.theme.flexFontRounded
 import com.shub39.rush.shared.ui.toStringRes
-import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
@@ -101,45 +97,6 @@ private fun BackgroundPreview(modifier: Modifier = Modifier) {
     val backgrounds = remember { LyricsBackground.entries }
     var selectedIndex by remember { mutableIntStateOf(0) }
 
-    var waveData by remember {
-        mutableStateOf(
-            listOf<Byte>(
-                15,
-                30,
-                60,
-                90,
-                120,
-                80,
-                50,
-                70,
-                100,
-                110,
-                85,
-                45,
-                65,
-                95,
-                75,
-                40,
-                20,
-                55,
-                85,
-                105,
-                90,
-                60,
-                35,
-                70,
-                100,
-                80,
-                50,
-                30,
-                65,
-                90,
-                45,
-                25,
-            )
-        )
-    }
-
     LaunchedEffect(backgrounds.size) {
         if (backgrounds.isNotEmpty()) {
             while (true) {
@@ -149,25 +106,9 @@ private fun BackgroundPreview(modifier: Modifier = Modifier) {
         }
     }
 
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(100.milliseconds)
-            waveData = waveData.map { (it + ((-12..12).random())).coerceIn(10, 120).toByte() }
-        }
-    }
-
     val currentBackground = backgrounds.getOrElse(selectedIndex) { LyricsBackground.SOLID_COLOR }
 
     val cardBackground = Color(0xFF0068B4)
-    val cardContent = Color(0xFFB1D1F3)
-
-    val waveColors = remember {
-        WaveColors(
-            cardBackground = cardBackground.toArgb(),
-            cardWaveBackground = cardContent.toArgb(),
-        )
-    }
-
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Card(
             modifier =
@@ -187,10 +128,6 @@ private fun BackgroundPreview(modifier: Modifier = Modifier) {
                             background = bg,
                             artUrl = null,
                             cardBackground = cardBackground,
-                            waveData = waveData,
-                            waveColors = waveColors,
-                            hypnoticColor1 = cardBackground,
-                            hypnoticColor2 = cardContent,
                         )
                     }
                 }

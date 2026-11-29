@@ -10,8 +10,6 @@
     <string name="delete_all">刪除所有歌詞</string>
     <string name="track">曲目</string>
     <string name="artist">藝朮家</string>
-    <string name="grant_permission">授予權限</string>
-    <string name="notification_permission">需要通知存取權限才能自動抓取歌詞。請在授予權限后關閉并重新啟動應用程式。</string>
     <string name="max_lines">分享的最大行數</string>
     <string name="sort_title_asc">標題（A-Z）</string>
     <string name="sort_title_desc">標題（Z-A）</string>
@@ -84,19 +82,9 @@
     <string name="album_art_shape">專輯封面樣式</string>
     <string name="blurred_art">封面模糊</string>
     <string name="lyrics_background">歌词背景</string>
-    <string name="wave">波浪</string>
-    <string name="gradient">梯度</string>
-    <string name="audio_permission">需要授予音訊權限</string>
-    <string name="audio_permission_info">背景視覺化目前播放的歌曲</string>
-    <string name="curve">曲線</string>
     <string name="copy_error">複製錯誤</string>
-    <string name="not_found">未找到</string>
-    <string name="synced_lyrics">同步</string>
     <string name="translate_desc">將Rush翻譯至你的語言</string>
     <string name="solid_color">封面顏色</string>
-    <string name="plain_lyrics">僅歌詞</string>
-    <string name="line_synced_lyrics">行同步</string>
-    <string name="syllable_synced_lyrics">音節同步</string>
     <string name="changelog">更新日誌</string>
     <string name="whats_changed">變更內容</string>
     <string name="looks">外觀</string>
@@ -105,8 +93,6 @@
     <string name="full_screen_share">全屏分享</string>
     <string name="romanization">羅馬化</string>
     <string name="romanization_desc">顯示日語、韓語、漢語、印地語、旁遮普語和西里爾語言的羅馬化歌詞</string>
-    <string name="open_search">打開檢索</string>
     <string name="system_default">系統預設</string>
     <string name="language">語言</string>
-    <string name="blur_synced">模糊已同步的歌詞</string>
 </resources>

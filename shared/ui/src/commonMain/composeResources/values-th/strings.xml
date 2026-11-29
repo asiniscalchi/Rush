@@ -10,8 +10,6 @@
     <string name="delete_all">ลบเนื้อเพลงทั้งหมด</string>
     <string name="track">เพลง</string>
     <string name="artist">ศิลปิน</string>
-    <string name="grant_permission">ให้สิทธิ์เข้าถึง</string>
-    <string name="notification_permission">จำเป็นต้องถึงข้อความเพื่อแสดงเนื้อเพลงอัตโนมัติ</string>
     <string name="max_lines">จำนวนบรรทัดสูงสุดที่จะแชร์</string>
     <string name="sort_title_asc">ชื่อเพลง (A-Z)</string>
     <string name="sort_title_desc">ชื่อเพลง (Z-A)</string>
@@ -85,18 +83,8 @@
     <string name="blurred_art">เบลอรูปภาพ</string>
     <string name="solid_color">ทึบ</string>
     <string name="lyrics_background">พื้นหลังของเนื้อเพลง</string>
-    <string name="plain_lyrics">ธรรมดา</string>
-    <string name="synced_lyrics">ซิงค์แล้ว</string>
-    <string name="blur_synced">เบลอเนื้อเพลงแบบซิงค์</string>
-    <string name="wave">คลื่น</string>
-    <string name="gradient">ไล่ระดับสี</string>
-    <string name="audio_permission">ขอสิทธ์อนุญาตในการอัดเสียง</string>
-    <string name="audio_permission_info">พื้นหลังนี้แสดงภาพเพลงที่คุณเล่นอยู่ขณะนี้</string>
-    <string name="curve">โค้ง</string>
     <string name="copy_error">คัดลอก Error</string>
-    <string name="not_found">ไม่พบ</string>
     <string name="translate_desc">แปลภาษาใน rush ให้เป็นภาษาประเทศของคุณ</string>
-    <string name="syllable_synced_lyrics">ซิงค์ตามพยางค์แล้ว</string>
     <string name="changelog">บันทึกการเปลี่ยนแปลง</string>
     <string name="whats_changed">มีอะไรใหม่!</string>
     <string name="looks">หน้าตา</string>
@@ -105,13 +93,9 @@
     <string name="full_screen_share">แชร์ทั้งหน้าจอ</string>
     <string name="romanization">อักษรโรมัน</string>
     <string name="romanization_desc">แสดงเนื้อเพลงแบบโรมาไนซ์สำหรับภาษาญี่ปุ่น เกาหลี จีน ฮินดี ปัญจาบ และซีริลลิก</string>
-    <string name="open_search">เปิดการค้นหา</string>
     <string name="system_default">ค่าเริ่มต้นของระบบ</string>
     <string name="language">ภาษา</string>
-    <string name="expressive_syllables">สัญญลักษณ์แสดงอารมณ์ !?</string>
-    <string name="expressive_syllables_desc">ขนาดฟอนต์เปลี่ยนตามความยาวของคำ</string>
     <string name="hide_ui">ซ่อนหน้าต่างควบคุม</string>
     <string name="hide_ui_desc">ซ่อนหน้าต่างควบคุมเมื่อผ่านไป 5 วินาที</string>
     <string name="bmc_desc">สนับสนุนพวกเราด้วยการบริจาคเพียงเล็กน้อย</string>
-    <string name="line_synced_lyrics">ซิงค์บรรทัดแล้ว</string>
 </resources>

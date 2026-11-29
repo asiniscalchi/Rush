@@ -3,7 +3,6 @@ agp = "9.5.3"
 minSdk = "29"
 targetSdk = "37"
 compileSdk = "37"
-accompanist = "0.37.3"
 colorpicker = "1.3.0"
 compose-multiplatform = "1.13.0-rc01"
 compose-windowsizeclass = "1.9.0"
@@ -88,7 +87,6 @@ landscapist-placeholder = { module = "com.github.skydoves:landscapist-placeholde
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization"}
 materialkolor = { module = "com.materialkolor:material-kolor", version.ref = "materialkolor" }
 zoomable = { module = "net.engawapg.lib:zoomable", version.ref = "zoomable" }
-accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist" }
 kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }

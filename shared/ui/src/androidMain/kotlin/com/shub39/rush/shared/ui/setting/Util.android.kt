@@ -16,10 +16,8 @@
  */
 package com.shub39.rush.shared.ui.setting
 
-import android.content.Intent
 import android.os.Build
 import androidx.compose.foundation.background
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -38,17 +36,12 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.unit.dp
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.materialkolor.rememberDynamicColorScheme
 import com.shub39.rush.shared.core.dataclasses.Theme
 import com.shub39.rush.shared.core.enums.AppTheme
@@ -59,18 +52,13 @@ import com.shub39.rush.shared.ui.detachedItemShape
 import com.shub39.rush.shared.ui.endItemShape
 import com.shub39.rush.shared.ui.listItemColors
 import com.shub39.rush.shared.ui.toMPaletteStyle
-import kotlin.time.Duration.Companion.milliseconds
-import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import rush.shared.ui.generated.resources.Res
 import rush.shared.ui.generated.resources.arrow_forward_ios
-import rush.shared.ui.generated.resources.grant_permission
 import rush.shared.ui.generated.resources.language
 import rush.shared.ui.generated.resources.material_theme
 import rush.shared.ui.generated.resources.material_theme_desc
-import rush.shared.ui.generated.resources.notification_permission
-import rush.shared.ui.generated.resources.notifications
 import rush.shared.ui.generated.resources.palette
 import rush.shared.ui.generated.resources.palette_style
 
@@ -170,60 +158,6 @@ actual fun ColumnScope.PaletteStylePicker(
                                 )
                             }
                     }
-                },
-            )
-        }
-    }
-}
-
-@OptIn(ExperimentalPermissionsApi::class)
-actual fun LazyListScope.notificationToggle(
-    notificationAccess: Boolean,
-    onUpdateNotificationAccess: () -> Unit,
-) {
-    if (!notificationAccess) {
-        item {
-            val context = LocalContext.current
-            val intent = Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")
-            val currentNotificationAccess by rememberUpdatedState(notificationAccess)
-
-            LaunchedEffect(Unit) {
-                while (!currentNotificationAccess) {
-                    delay(500.milliseconds)
-                    onUpdateNotificationAccess()
-                }
-                val launchIntent =
-                    context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    }
-                if (launchIntent != null) {
-                    context.startActivity(launchIntent)
-                }
-            }
-
-            ListItem(
-                content = { Text(text = stringResource(Res.string.grant_permission)) },
-                supportingContent = {
-                    Text(
-                        text = stringResource(Res.string.notification_permission),
-                        maxLines = 1,
-                        modifier = Modifier.basicMarquee(),
-                    )
-                },
-                colors = listItemColors(),
-                modifier =
-                    Modifier.clip(detachedItemShape()).clickable { context.startActivity(intent) },
-                leadingContent = {
-                    Icon(
-                        painter = painterResource(Res.drawable.notifications),
-                        contentDescription = null,
-                    )
-                },
-                trailingContent = {
-                    Icon(
-                        painter = painterResource(Res.drawable.arrow_forward_ios),
-                        contentDescription = null,
-                    )
                 },
             )
         }

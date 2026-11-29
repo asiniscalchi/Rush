@@ -55,7 +55,7 @@ struct LyricsDetailView: View {
                         Divider()
                         
                         // Lyrics section
-                        Text(song.lyrics)
+                        Text(viewModel.lyricsText)
                             .font(.body)
                             .lineSpacing(8)
                             .padding(.horizontal)

@@ -45,8 +45,6 @@ import androidx.compose.ui.unit.dp
 import com.shub39.rush.shared.core.enums.CardColors
 import com.shub39.rush.shared.core.enums.LyricsAlignment
 import com.shub39.rush.shared.ui.allBackgrounds
-import com.shub39.rush.shared.ui.audioDependentBackgrounds
-import com.shub39.rush.shared.ui.blurAvailable
 import com.shub39.rush.shared.ui.component.ExpressiveSwitch
 import com.shub39.rush.shared.ui.component.ListItemCard
 import com.shub39.rush.shared.ui.component.ListSelect
@@ -72,9 +70,6 @@ fun LazyListScope.lyricsCustomisationSettings(
     onOpenPaywall: (source: String) -> Unit,
     onProFeatureShown: (feature: String) -> Unit,
     onAction: (LyricsPageAction) -> Unit,
-    isShowingSynced: Boolean,
-    microphonePermission: Boolean,
-    onShowAudioPermissionDialog: () -> Unit,
     onShowColorPickerDialog: (target: String) -> Unit,
 ) {
     item {
@@ -108,11 +103,7 @@ fun LazyListScope.lyricsCustomisationSettings(
                             return@ListSelect
                         }
 
-                        if (it !in audioDependentBackgrounds || microphonePermission) {
-                            onAction(LyricsPageAction.OnChangeLyricsBackground(background = it))
-                        } else {
-                            onShowAudioPermissionDialog()
-                        }
+                        onAction(LyricsPageAction.OnChangeLyricsBackground(background = it))
                     },
                     labelProvider = {
                         Text(
@@ -121,42 +112,6 @@ fun LazyListScope.lyricsCustomisationSettings(
                             modifier = Modifier.basicMarquee(),
                         )
                     },
-                )
-            }
-
-            if (isShowingSynced) {
-                ListItem(
-                    colors = listItemColors(),
-                    modifier = Modifier.clip(middleItemShape()),
-                    content = { Text(text = stringResource(Res.string.expressive_syllables)) },
-                    supportingContent = {
-                        Text(
-                            text = stringResource(Res.string.expressive_syllables_desc),
-                            modifier = Modifier.basicMarquee(),
-                        )
-                    },
-                    trailingContent = {
-                        ExpressiveSwitch(
-                            checked = state.expressiveSyllables,
-                            onCheckedChange = {
-                                onAction(LyricsPageAction.OnExpressiveLyricsChange(it))
-                            },
-                        )
-                    },
-                )
-            }
-
-            if (isShowingSynced && blurAvailable()) {
-                ListItem(
-                    modifier = Modifier.clip(middleItemShape()),
-                    trailingContent = {
-                        ExpressiveSwitch(
-                            checked = state.blurSyncedLyrics,
-                            onCheckedChange = { onAction(LyricsPageAction.OnBlurSyncedChange(it)) },
-                        )
-                    },
-                    colors = listItemColors(),
-                    content = { Text(text = stringResource(Res.string.blur_synced)) },
                 )
             }
 

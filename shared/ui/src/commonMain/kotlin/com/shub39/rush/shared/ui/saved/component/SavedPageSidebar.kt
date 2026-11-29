@@ -48,7 +48,6 @@ import com.shub39.rush.shared.core.dataclasses.SongUi
 import com.shub39.rush.shared.core.enums.SortOrder
 import com.shub39.rush.shared.ui.component.LazierDefaults
 import com.shub39.rush.shared.ui.component.ListSelect
-import com.shub39.rush.shared.ui.rushmode.RushState
 import com.shub39.rush.shared.ui.saved.SavedPageAction
 import com.shub39.rush.shared.ui.saved.SavedPageState
 import com.shub39.rush.shared.ui.theme.flexFontEmphasis
@@ -63,7 +62,7 @@ import rush.shared.ui.generated.resources.settings
 
 /**
  * The left pane of the wide saved page layout. Holds the app branding, the categories (sort order)
- * and the now playing card, while the song list lives in the pane to its right.
+ * and the loaded song card, while the song list lives in the pane to its right.
  */
 @Composable
 fun SavedPageSidebar(
@@ -142,11 +141,11 @@ fun SavedPageSidebar(
             )
         }
 
-        state.nowPlaying?.let { nowPlaying ->
+        state.loadedSong?.let { loadedSong ->
             Spacer(modifier = Modifier.height(12.dp))
 
-            NowPlayingCard(
-                nowPlaying = nowPlaying,
+            LoadedSongCard(
+                loadedSong = loadedSong,
                 colors = state.extractedColors,
                 onClick = onNavigateToLyrics,
                 modifier = Modifier.fillMaxWidth(),
@@ -162,8 +161,7 @@ private fun Preview() {
         state =
             SavedPageState(
                 extractedColors = ExtractedColors(),
-                rush = RushState(enabled = true, mediaAccess = true),
-                nowPlaying =
+                loadedSong =
                     SongUi(
                         title = "Title",
                         artists = "Artists",
@@ -172,9 +170,7 @@ private fun Preview() {
                         album = "",
                         sourceUrl = "",
                         lyrics = listOf(),
-                        syncedLyrics = null,
                         geniusLyrics = null,
-                        ttmlLyrics = null,
                     ),
             ),
         width = 340.dp,

@@ -10,8 +10,6 @@
     <string name="delete_all">Supprimer toutes les paroles</string>
     <string name="track">piste</string>
     <string name="artist">artiste</string>
-    <string name="grant_permission">Accorder les permissions</string>
-    <string name="notification_permission">L\'accès aux notifications est requis pour obtenir les paroles automatiquement.</string>
     <string name="max_lines">Nombre maximum de lignes à partager</string>
     <string name="sort_title_asc">Titre (A-Z)</string>
     <string name="sort_title_desc">Titre (Z-A)</string>
@@ -85,14 +83,5 @@
     <string name="blurred_art">Art flouté</string>
     <string name="solid_color">Solide</string>
     <string name="lyrics_background">Arrière plan des paroles</string>
-    <string name="plain_lyrics">Basique</string>
-    <string name="synced_lyrics">Synchronisé</string>
-    <string name="blur_synced">Flouter les paroles synchronisées</string>
-    <string name="wave">Wave</string>
-    <string name="gradient">Gradient</string>
-    <string name="audio_permission">Permission d\'enregistrement sonore requise</string>
-    <string name="audio_permission_info">Ce background visualise la musique jouée actuellement</string>
-    <string name="curve">Courbe</string>
     <string name="copy_error">Erreur de copie</string>
-    <string name="not_found">Introuvable</string>
 </resources>

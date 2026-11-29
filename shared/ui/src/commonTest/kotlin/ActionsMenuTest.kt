@@ -19,12 +19,8 @@ package com.shub39.rush.shared.ui.lyrics.component
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -50,25 +46,18 @@ class ActionsMenuTest {
     private fun state(
         source: Sources = Sources.LRCLIB,
         fitToScreen: Boolean = true,
-        sync: Boolean = false,
         selectedLines: Map<Int, String> = emptyMap(),
-        rushEnabled: Boolean = false,
-        syncedAvailable: Boolean = true,
     ) =
         ActionsState(
             song = null,
             selectedLines = selectedLines,
             source = source,
-            syncedAvailable = syncedAvailable,
-            sync = sync,
-            rushEnabled = rushEnabled,
             fitToScreen = fitToScreen,
         )
 
     private fun ComposeUiTest.setActions(
         state: ActionsState = state(),
         allowCompact: Boolean = true,
-        notificationAccess: Boolean = true,
         isCustomisationsOpened: Boolean = false,
     ) {
         setContent {
@@ -77,7 +66,6 @@ class ActionsMenuTest {
                     Actions(
                         state = state,
                         action = { actions += it },
-                        notificationAccess = notificationAccess,
                         cardBackground = Color.Black,
                         cardContent = Color.White,
                         onShare = {},
@@ -103,8 +91,6 @@ class ActionsMenuTest {
                 Res.string.genius,
                 Res.string.lrclib,
                 Res.string.correct_lyrics,
-                Res.string.show_synced_lyrics,
-                Res.string.rush_mode,
             )
         for (item in all) {
             onAllNodesWithText(getString(item)).assertCountEquals(if (item in expected) 1 else 0)
@@ -123,22 +109,21 @@ class ActionsMenuTest {
         descriptions.forEach { onNodeWithContentDescription(it).assertDoesNotExist() }
     }
 
-    private val normalIcons =
-        arrayOf("Open Palette", "Copy", "Genius", "Correct Lyrics", "Rush Mode")
+    private val normalIcons = arrayOf("Open Palette", "Copy", "Genius", "Correct Lyrics")
 
     @Test
     fun compactShowsOnlyFitAndMore() = runComposeUiTest {
         setActions()
 
         assertDisplayed(getString(Res.string.fit_to_screen), getString(Res.string.more_options))
-        assertDoesNotExist(*normalIcons, "Synced Lyrics")
+        assertDoesNotExist(*normalIcons)
     }
 
     @Test
     fun notCompactWhenCompactIsNotAllowed() = runComposeUiTest {
         setActions(allowCompact = false)
 
-        assertDisplayed(*normalIcons, "Synced Lyrics", getString(Res.string.fit_to_screen))
+        assertDisplayed(*normalIcons, getString(Res.string.fit_to_screen))
         assertDoesNotExist(getString(Res.string.more_options))
     }
 
@@ -146,13 +131,13 @@ class ActionsMenuTest {
     fun notCompactWhenFitIsOff() = runComposeUiTest {
         setActions(state(fitToScreen = false))
 
-        assertDisplayed(*normalIcons, "Synced Lyrics", getString(Res.string.fit_to_screen))
+        assertDisplayed(*normalIcons, getString(Res.string.fit_to_screen))
         assertDoesNotExist(getString(Res.string.more_options))
     }
 
     @Test
     fun notCompactWithSelectedLines() = runComposeUiTest {
-        setActions(state(selectedLines = mapOf(0 to "line")), notificationAccess = false)
+        setActions(state(selectedLines = mapOf(0 to "line")))
 
         assertDisplayed("Open Palette", "Copy", "Share", getString(Res.string.clear_selection))
         assertDoesNotExist(getString(Res.string.more_options), getString(Res.string.fit_to_screen))
@@ -175,8 +160,8 @@ class ActionsMenuTest {
     }
 
     @Test
-    fun menuShowsAllItemsForLrcLibWithNotificationAccess() = runComposeUiTest {
-        setActions(state(rushEnabled = true))
+    fun menuShowsAllItemsForLrcLib() = runComposeUiTest {
+        setActions(state())
         openMenu()
 
         assertMenuItems(
@@ -184,16 +169,7 @@ class ActionsMenuTest {
             Res.string.copy,
             Res.string.genius,
             Res.string.correct_lyrics,
-            Res.string.show_synced_lyrics,
-            Res.string.rush_mode,
         )
-        onNodeWithText(getString(Res.string.rush_mode))
-            .assert(
-                SemanticsMatcher.expectValue(
-                    SemanticsProperties.ToggleableState,
-                    ToggleableState.On,
-                )
-            )
     }
 
     @Test
@@ -201,46 +177,7 @@ class ActionsMenuTest {
         setActions(state(source = Sources.GENIUS))
         openMenu()
 
-        assertMenuItems(
-            Res.string.customisations,
-            Res.string.copy,
-            Res.string.lrclib,
-            Res.string.rush_mode,
-        )
-        onNodeWithText(getString(Res.string.rush_mode))
-            .assert(
-                SemanticsMatcher.expectValue(
-                    SemanticsProperties.ToggleableState,
-                    ToggleableState.Off,
-                )
-            )
-    }
-
-    @Test
-    fun menuHidesSyncedItemWhenSyncedLyricsUnavailable() = runComposeUiTest {
-        setActions(state(syncedAvailable = false), notificationAccess = true)
-        openMenu()
-
-        assertMenuItems(
-            Res.string.customisations,
-            Res.string.copy,
-            Res.string.genius,
-            Res.string.correct_lyrics,
-            Res.string.rush_mode,
-        )
-    }
-
-    @Test
-    fun menuHidesNotificationItemsWithoutAccess() = runComposeUiTest {
-        setActions(notificationAccess = false)
-        openMenu()
-
-        assertMenuItems(
-            Res.string.customisations,
-            Res.string.copy,
-            Res.string.genius,
-            Res.string.correct_lyrics,
-        )
+        assertMenuItems(Res.string.customisations, Res.string.copy, Res.string.lrclib)
     }
 
     @Test
@@ -287,7 +224,7 @@ class ActionsMenuTest {
         waitForIdle()
 
         assertEquals(
-            listOf(LyricsPageAction.OnSourceChange(Sources.GENIUS), LyricsPageAction.OnSync(false)),
+            listOf<LyricsPageAction>(LyricsPageAction.OnSourceChange(Sources.GENIUS)),
             actions,
         )
         assertMenuClosed()
@@ -295,44 +232,13 @@ class ActionsMenuTest {
 
     @Test
     fun correctLyricsDispatchesAndClosesMenu() = runComposeUiTest {
-        setActions(state(rushEnabled = true))
+        setActions(state())
         openMenu()
 
         onNodeWithText(getString(Res.string.correct_lyrics)).performClick()
         waitForIdle()
 
-        assertEquals(
-            listOf(
-                LyricsPageAction.OnLyricsCorrect(true),
-                LyricsPageAction.OnSync(false),
-                LyricsPageAction.OnDisableRushMode,
-            ),
-            actions,
-        )
-        assertMenuClosed()
-    }
-
-    @Test
-    fun syncedLyricsDispatchesAndClosesMenu() = runComposeUiTest {
-        setActions()
-        openMenu()
-
-        onNodeWithText(getString(Res.string.show_synced_lyrics)).performClick()
-        waitForIdle()
-
-        assertEquals(listOf<LyricsPageAction>(LyricsPageAction.OnSync(true)), actions)
-        assertMenuClosed()
-    }
-
-    @Test
-    fun rushModeDispatchesAndClosesMenu() = runComposeUiTest {
-        setActions()
-        openMenu()
-
-        onNodeWithText(getString(Res.string.rush_mode)).performClick()
-        waitForIdle()
-
-        assertEquals(listOf<LyricsPageAction>(LyricsPageAction.OnToggleRushMode), actions)
+        assertEquals(listOf<LyricsPageAction>(LyricsPageAction.OnLyricsCorrect(true)), actions)
         assertMenuClosed()
     }
 }

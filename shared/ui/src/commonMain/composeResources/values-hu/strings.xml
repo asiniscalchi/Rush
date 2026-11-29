@@ -10,8 +10,6 @@
     <string name="delete_all">Összes dalszöveg törlése</string>
     <string name="track">sáv</string>
     <string name="artist">Előadó</string>
-    <string name="grant_permission">Értesítési hozzáférés engedélyezése</string>
-    <string name="notification_permission">A dalszövegek automatikus lekéréséhez értesítési hozzáférés szükséges.</string>
     <string name="max_lines">Megosztható vonalak maximális száma</string>
     <string name="sort_title_asc">Cím (A-Z)</string>
     <string name="sort_title_desc">Cím (Z-A)</string>

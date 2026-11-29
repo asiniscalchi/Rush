@@ -10,8 +10,6 @@
     <string name="delete_all">Barcha qo\'shiqlarni o\'chirish</string>
     <string name="track">trek</string>
     <string name="artist">Artist</string>
-    <string name="grant_permission">Ruxsat berish</string>
-    <string name="notification_permission">Qo\'shiq matnini avtomatik ravishda olish uchun Bildirishnomaga kirish talab qilinadi.</string>
     <string name="max_lines">Ulashish uchun maksimal qatorlar</string>
     <string name="sort_title_asc">Sarlavha (A-Z)</string>
     <string name="sort_title_desc">Sarlavha (Z-A)</string>
@@ -88,18 +86,7 @@
     <string name="blurred_art">Xiralashgan art</string>
     <string name="solid_color">Qattiq</string>
     <string name="lyrics_background">Qo\'shiq matni fon</string>
-    <string name="plain_lyrics">Tekislik</string>
-    <string name="synced_lyrics">Sinxronlashtirilgan</string>
-    <string name="blur_synced">Blur sinxronlashtirilgan qo\'shiq matni</string>
-    <string name="wave">To\'lqin</string>
-    <string name="gradient">Gradient</string>
-    <string name="audio_permission">Ovoz yozib olish uchun ruxsat talab qilinadi</string>
-    <string name="audio_permission_info">Ushbu fon sizning joriy ijro etilayotgan qo\'shig\'ingizni vizualizatsiya qiladi</string>
-    <string name="curve">Egri chiziq</string>
     <string name="copy_error">Nusxalashda xatolik</string>
-    <string name="not_found">Topilmadi</string>
-    <string name="line_synced_lyrics">Sinxronlashtirilgan qator</string>
-    <string name="syllable_synced_lyrics">Sinxronlashtirilgan bo\'g\'in</string>
     <string name="changelog">O\'zgarishlar jurnali</string>
     <string name="whats_changed">Nima o\'zgardi</string>
     <string name="looks">Tashqi ko‘rinish</string>
@@ -108,16 +95,10 @@
     <string name="full_screen_share">To‘liq ekranli ulashish</string>
     <string name="romanization">Romanizatsiya</string>
     <string name="romanization_desc">Yapon, koreys, xitoy, hind, panjobi va kirill yozuvidagi tillar uchun matnlarning romanizatsiya qilingan (lotin harflaridagi) ko‘rinishini ko‘rsatish</string>
-    <string name="open_search">Qidiruvni ochish</string>
     <string name="system_default">Tizim standarti</string>
     <string name="language">Til</string>
-    <string name="expressive_syllables">Ifodali bo‘g‘inlar</string>
-    <string name="expressive_syllables_desc">Shrift uslubi so\'z davomiyligiga qarab o\'zgaradi</string>
     <string name="hide_ui">Boshqaruv elementlarini yashirish</string>
     <string name="hide_ui_desc">5 soniyadan keyin qo\'shiq matni boshqaruv elementlarini yashirish</string>
     <string name="save">Saqlash</string>
     <string name="share_card_limit">Ulashish kartalari (Share Cards) uchun ko‘pi bilan 6 ta qator tanlash mumkin</string>
-    <string name="no_thanks">Yo\'q rahmat</string>
-    <string name="notification_access_needed">Bildirishnomalarga kirish kerak</string>
-    <string name="notification_access_needed_info">\"Rush Mode\" rejimida qo‘shiqlarni avtomatik almashtirish hamda sinxronlashtirilgan matnlarni ko‘rsatish uchun bildirishnomalarga kirish huquqi talab etiladi.</string>
 </resources>

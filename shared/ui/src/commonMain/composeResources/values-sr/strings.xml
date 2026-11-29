@@ -9,8 +9,6 @@
     <string name="delete_all">Obriši sve tekstove</string>
     <string name="track">pesma</string>
     <string name="artist">autor</string>
-    <string name="grant_permission">Odobri dozvolu</string>
-    <string name="notification_permission">Pristup obaveštenjima je neophodan da bi se dobio tekst automatski.</string>
     <string name="max_lines">Maksimalno linija za slanje</string>
     <string name="sort_title_asc">Naslov (A-Z)</string>
     <string name="sort_title_desc">Naslov (Z-A)</string>
@@ -84,18 +82,7 @@
     <string name="blurred_art">Zamagljen omot</string>
     <string name="solid_color">Jednobojno</string>
     <string name="lyrics_background">Pozadina teksta</string>
-    <string name="plain_lyrics">Prazno</string>
-    <string name="synced_lyrics">Sinhronizovano</string>
-    <string name="blur_synced">Zamagli sinhronizovan tekst</string>
-    <string name="wave">Talas</string>
-    <string name="gradient">Gradijent</string>
-    <string name="audio_permission">Potrebna je dozvola za snimanje zvuka</string>
-    <string name="audio_permission_info">Ova pozadina vizualizuje pesmu koja se trenutno pušta</string>
-    <string name="curve">Kriva</string>
     <string name="copy_error">Kopiraj grešku</string>
-    <string name="not_found">Nije nađeno</string>
-    <string name="line_synced_lyrics">Sinhronizovano po linijama</string>
-    <string name="syllable_synced_lyrics">Sinhronizovano po slogovima</string>
     <string name="changelog">Dnevnik promena</string>
     <string name="whats_changed">Šta je promenjeno</string>
     <string name="looks">Izgled</string>

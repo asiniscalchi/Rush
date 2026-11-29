@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 import SharedLogic
 
@@ -9,6 +10,26 @@ class LyricsDetailViewModel {
     var isLoading: Bool = false
     var error: String? = nil
     
+    var lyricsText: String {
+        guard let song else { return "" }
+        let whitespace = CharacterSet.whitespacesAndNewlines
+        if !song.lyrics.trimmingCharacters(in: whitespace).isEmpty {
+            return song.lyrics
+        }
+
+        let timestamp = #"\[\d+:\d{2}(?:[.:]\d+)?\]"#
+        return (song.syncedLyrics ?? "")
+            .replacingOccurrences(of: "\r\n", with: "\n")
+            .components(separatedBy: .newlines)
+            .filter { $0.range(of: timestamp, options: .regularExpression) != nil }
+            .map {
+                $0.replacingOccurrences(of: timestamp, with: "", options: .regularExpression)
+                    .trimmingCharacters(in: whitespace)
+            }
+            .joined(separator: "\n")
+            .trimmingCharacters(in: whitespace)
+    }
+
     // In Compose, you might pass initial data to a ViewModel via a Factory or Hilt.
     // In SwiftUI, we can just call an init function or a load method.
     func load(initialSong: Song? = nil, searchResult: SearchResult? = nil) {

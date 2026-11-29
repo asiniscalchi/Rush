@@ -38,7 +38,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 
 class SessionControllerTest {
-    private fun song(id: Long = 1L, lyrics: String = "line one\nline two", synced: String? = null) =
+    private fun song(id: Long = 1L, lyrics: String = "line one\nline two") =
         Song(
             id = id,
             title = "Title",
@@ -48,7 +48,7 @@ class SessionControllerTest {
             sourceUrl = "",
             artUrl = null,
             geniusLyrics = null,
-            syncedLyrics = synced,
+            syncedLyrics = null,
             dateAdded = 0,
             ttmlLyrics = null,
         )
@@ -106,25 +106,6 @@ class SessionControllerTest {
         assertFalse(loaded)
         assertFalse(controller.state.value.isLoading)
         assertNotNull(controller.state.value.error)
-    }
-
-    @Test
-    fun `loadRemote only auto syncs when synced lyrics exist`() = runTest {
-        val withSynced =
-            controller(
-                FakeRepo(fetchResult = Result.Success(song(synced = "[00:01.00]line"))),
-                this,
-            )
-
-        withSynced.loadRemote(searchResult(), autoSync = true)
-        assertTrue(withSynced.state.value.sync)
-        assertTrue(withSynced.state.value.syncedAvailable)
-
-        val withoutSynced = controller(FakeRepo(fetchResult = Result.Success(song())), this)
-
-        withoutSynced.loadRemote(searchResult(), autoSync = true)
-        assertFalse(withoutSynced.state.value.sync)
-        assertFalse(withoutSynced.state.value.syncedAvailable)
     }
 
     private fun searchResult() =

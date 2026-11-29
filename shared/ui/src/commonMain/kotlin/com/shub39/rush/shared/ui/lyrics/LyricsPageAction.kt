@@ -23,9 +23,6 @@ import com.shub39.rush.shared.core.enums.Sources
 import com.shub39.rush.shared.core.interfaces.CorrectionSearchResult
 
 sealed interface LyricsPageAction {
-    data class OnExpressiveLyricsChange(val pref: Boolean) : LyricsPageAction
-
-    data class OnBlurSyncedChange(val pref: Boolean) : LyricsPageAction
 
     data class OnChangeLyricsBackground(val background: LyricsBackground) : LyricsPageAction
 
@@ -55,23 +52,7 @@ sealed interface LyricsPageAction {
 
     data class OnUpdateColorType(val color: CardColors) : LyricsPageAction
 
-    data class OnSync(val sync: Boolean) : LyricsPageAction
-
     data class OnSourceChange(val source: Sources) : LyricsPageAction
-
-    data object OnToggleRushMode : LyricsPageAction
-
-    data object OnDisableRushMode : LyricsPageAction
-
-    data object OnPauseOrResume : LyricsPageAction
-
-    data object OnPlayNext : LyricsPageAction
-
-    data object OnPlayPrevious : LyricsPageAction
-
-    data class OnSeek(val position: Long) : LyricsPageAction
-
-    data class OnSetPosition(val position: Long) : LyricsPageAction
 
     data class UpdateExtractedColors(val url: String) : LyricsPageAction
 

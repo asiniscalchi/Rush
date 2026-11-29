@@ -10,8 +10,6 @@
     <string name="delete_all">Hapus semua lirik</string>
     <string name="track">Lagu</string>
     <string name="artist">Artis</string>
-    <string name="grant_permission">Berikan Akses Notifikasi</string>
-    <string name="notification_permission">Akses Notifikasi diperlukan untuk mendapatkan lirik otomatis.</string>
     <string name="max_lines">Jumlah Baris Maksimal untuk Dibagikan</string>
     <string name="sort_title_asc">Judul (A-Z)</string>
     <string name="sort_title_desc">Judul (Z-A)</string>
@@ -80,17 +78,8 @@
     <string name="foss">Anda sedang menggunakan varian FOSS</string>
     <string name="foss_desc">Semua fitur terkunci. Varian ini tidak mendukung pembelian dalam aplikasi. Jika aplikasi ini memberikan manfaat bagi hidup Anda, dukung saya dengan memberikan donasi di</string>
     <string name="rush_pro">Rush Pro</string>
-    <string name="not_found">Tidak ditemukan</string>
     <string name="others">Lainnya</string>
     <string name="lyrics_background">Latar Belakang Lirik</string>
-    <string name="plain_lyrics">Polos</string>
-    <string name="synced_lyrics">Tersinkronisasi</string>
-    <string name="blur_synced">Blur Lirik Tersinkronisasi</string>
-    <string name="wave">Gelombang</string>
-    <string name="gradient">Gradien</string>
-    <string name="audio_permission">Diperlukan Izin Perekaman Audio</string>
-    <string name="audio_permission_info">Latar belakang ini mengvisualisasikan lagu yang Anda sedang putar</string>
-    <string name="curve">Lekukan</string>
     <string name="changelog">Perubahan</string>
     <string name="whats_changed">Apa yang berubah</string>
     <string name="looks">Tampilan</string>

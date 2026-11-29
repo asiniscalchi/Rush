@@ -63,7 +63,6 @@ import com.shub39.rush.shared.ui.setting.SettingsPageAction
 import com.shub39.rush.shared.ui.setting.SettingsPageState
 import com.shub39.rush.shared.ui.setting.appLanguagePicker
 import com.shub39.rush.shared.ui.setting.component.LocalePickerSheet
-import com.shub39.rush.shared.ui.setting.notificationToggle
 import com.shub39.rush.shared.ui.theme.flexFontEmphasis
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -73,7 +72,6 @@ import rush.shared.ui.generated.resources.*
 @Composable
 fun SettingRootPage(
     modifier: Modifier = Modifier,
-    notificationAccess: Boolean,
     state: SettingsPageState,
     onShowPaywall: () -> Unit,
     onAction: (SettingsPageAction) -> Unit,
@@ -82,7 +80,6 @@ fun SettingRootPage(
     onNavigateToBackup: () -> Unit,
     onNavigateToChangelog: () -> Unit,
     onNavigateToAppInfo: () -> Unit,
-    onUpdateNotificationAccess: () -> Unit,
     lastRoute: Routes,
 ) =
     PageFill(modifier = modifier.background(MaterialTheme.colorScheme.surface)) {
@@ -186,9 +183,6 @@ fun SettingRootPage(
                         )
                     }
                 }
-
-                // navigate to notification access permission page
-                notificationToggle(notificationAccess, onUpdateNotificationAccess)
 
                 // nuke everything
                 item {
@@ -320,7 +314,6 @@ expect fun LazyListScope.rushProItem(onShowPaywall: () -> Unit)
 @Composable
 private fun Preview() {
     SettingRootPage(
-        notificationAccess = false,
         state = SettingsPageState(),
         onAction = {},
         onNavigateBack = {},
@@ -329,7 +322,6 @@ private fun Preview() {
         onShowPaywall = {},
         onNavigateToChangelog = {},
         onNavigateToAppInfo = {},
-        onUpdateNotificationAccess = {},
         lastRoute = Routes.Settings.SettingsRoot,
     )
 }

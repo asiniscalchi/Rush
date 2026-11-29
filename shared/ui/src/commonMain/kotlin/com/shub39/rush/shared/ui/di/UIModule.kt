@@ -28,7 +28,7 @@ import org.koin.core.annotation.Single
 class UIModule {
     /**
      * Application wide scope for the controllers that must keep running while the user navigates
-     * around (rush mode, the song session). View models must never use this scope.
+     * around (the song session). View models must never use this scope.
      */
     @Single
     fun provideAppScope(): CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

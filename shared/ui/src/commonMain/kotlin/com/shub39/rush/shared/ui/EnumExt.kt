@@ -49,18 +49,12 @@ fun SortOrder.toStringRes(): StringResource {
 
 fun LyricsBackground.toStringRes(): StringResource {
     return when (this) {
-        HYPNOTIC -> Res.string.hypnotic
         ALBUM_ART -> Res.string.blurred_art
         SOLID_COLOR -> Res.string.solid_color
-        WAVE -> Res.string.wave
-        GRADIENT -> Res.string.gradient
-        CURVE -> Res.string.curve
     }
 }
 
 expect val allBackgrounds: List<LyricsBackground>
-
-val audioDependentBackgrounds: List<LyricsBackground> = listOf(WAVE, GRADIENT, CURVE)
 
 fun PaletteStyle.toMPaletteStyle(): com.materialkolor.PaletteStyle {
     return when (this) {

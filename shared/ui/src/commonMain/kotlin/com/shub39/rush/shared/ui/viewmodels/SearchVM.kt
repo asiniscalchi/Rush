@@ -37,10 +37,7 @@ import kotlinx.coroutines.launch
 import org.koin.core.annotation.KoinViewModel
 import org.koin.core.annotation.Provided
 
-/**
- * The search sheet: query in, results out. It no longer knows anything about rush mode, playback or
- * loading lyrics — picking a result delegates to [SessionController].
- */
+/** Runs searches and delegates loading the selected song to [SessionController]. */
 @KoinViewModel
 class SearchVM(
     private val sessionController: SessionController,

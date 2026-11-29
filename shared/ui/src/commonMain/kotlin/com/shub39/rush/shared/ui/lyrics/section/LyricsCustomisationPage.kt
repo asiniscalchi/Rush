@@ -27,75 +27,49 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
-import com.shub39.rush.shared.core.dataclasses.WaveColors
 import com.shub39.rush.shared.ui.LocalInSplitPane
 import com.shub39.rush.shared.ui.LocalWindowSizeClass
-import com.shub39.rush.shared.ui.RushPreviewWrapper
 import com.shub39.rush.shared.ui.WindowSize.Companion.isHeightCompact
 import com.shub39.rush.shared.ui.WindowSize.Companion.isWidthCompact
 import com.shub39.rush.shared.ui.WindowSize.Companion.isWidthExpanded
 import com.shub39.rush.shared.ui.WindowSize.Companion.isWidthMedium
 import com.shub39.rush.shared.ui.component.ColorPickerDialog
-import com.shub39.rush.shared.ui.component.RushDialog
 import com.shub39.rush.shared.ui.lyrics.LyricsPageAction
 import com.shub39.rush.shared.ui.lyrics.LyricsPageState
 import com.shub39.rush.shared.ui.lyrics.component.customisation.LyricsCustomisationPreview
 import com.shub39.rush.shared.ui.lyrics.component.customisation.lyricsCustomisationSettings
 import com.shub39.rush.shared.ui.lyrics.getCardColors
-import com.shub39.rush.shared.ui.lyrics.getHypnoticColors
-import com.shub39.rush.shared.ui.lyrics.getWaveColors
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import rush.shared.ui.generated.resources.*
 
 @Composable
-expect fun LyricsCustomisationsPage(
-    isProUser: Boolean,
-    onOpenPaywall: (source: String) -> Unit,
-    onProFeatureShown: (feature: String) -> Unit,
-    onNavigateBack: () -> Unit,
-    state: LyricsPageState,
-    onAction: (LyricsPageAction) -> Unit,
-    notificationAccess: Boolean,
-    modifier: Modifier = Modifier,
-)
-
-@Composable
-fun LyricsCustomisationsPageContent(
+fun LyricsCustomisationsPage(
     modifier: Modifier = Modifier,
     isProUser: Boolean,
     onOpenPaywall: (source: String) -> Unit,
@@ -103,29 +77,15 @@ fun LyricsCustomisationsPageContent(
     onNavigateBack: () -> Unit,
     state: LyricsPageState,
     onAction: (LyricsPageAction) -> Unit,
-    notificationAccess: Boolean,
-    microphonePermission: Boolean,
-    requestMicrophonePermission: () -> Unit,
-    waveData: List<Byte>?,
 ) =
     Box(modifier = modifier.background(MaterialTheme.colorScheme.surface)) {
         val (cardBackground, cardContent) = getCardColors(state)
-        val (hypnoticColor1, hypnoticColor2) = getHypnoticColors(state)
-        val waveColors = getWaveColors(state)
 
         var colorPickerDialog by remember { mutableStateOf(false) }
 
-        var audioPermissionDialog by remember { mutableStateOf(false) }
         var editTarget by remember { mutableStateOf("content") }
-        var isShowingSynced by rememberSaveable { mutableStateOf(state.sync) }
 
         val windowSizeClass = LocalWindowSizeClass.current
-
-        AudioPermissionDialog(
-            show = audioPermissionDialog,
-            onDismiss = { audioPermissionDialog = false },
-            onLaunchPermission = requestMicrophonePermission,
-        )
 
         if (colorPickerDialog) {
             ColorPickerDialog(
@@ -212,38 +172,10 @@ fun LyricsCustomisationsPageContent(
                                     ),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            if (notificationAccess) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                ) {
-                                    ToggleButton(
-                                        checked = !isShowingSynced,
-                                        onCheckedChange = { isShowingSynced = false },
-                                        modifier = Modifier.weight(1f).padding(vertical = 8.dp),
-                                    ) {
-                                        Text(text = stringResource(Res.string.plain_lyrics))
-                                    }
-
-                                    ToggleButton(
-                                        checked = isShowingSynced,
-                                        onCheckedChange = { isShowingSynced = true },
-                                        modifier = Modifier.weight(1f).padding(vertical = 8.dp),
-                                    ) {
-                                        Text(text = stringResource(Res.string.synced_lyrics))
-                                    }
-                                }
-                            }
-
                             LyricsCustomisationPreview(
                                 state = state,
-                                isShowingSynced = isShowingSynced,
                                 cardBackground = cardBackground,
                                 cardContent = cardContent,
-                                waveData = waveData,
-                                hypnoticColor1 = hypnoticColor1,
-                                hypnoticColor2 = hypnoticColor2,
-                                waveColors = waveColors,
                             )
                         }
 
@@ -263,9 +195,6 @@ fun LyricsCustomisationsPageContent(
                                 onProFeatureShown = onProFeatureShown,
                                 state = state,
                                 onAction = onAction,
-                                isShowingSynced = isShowingSynced,
-                                microphonePermission = microphonePermission,
-                                onShowAudioPermissionDialog = { audioPermissionDialog = true },
                                 onShowColorPickerDialog = {
                                     editTarget = it
                                     colorPickerDialog = true
@@ -330,16 +259,9 @@ fun LyricsCustomisationsPageContent(
                             windowSizeClass.isWidthCompact() ->
                                 stickyHeader {
                                     PreviewHeader(
-                                        notificationAccess = notificationAccess,
-                                        isShowingSynced = isShowingSynced,
-                                        onSyncedChange = { isShowingSynced = it },
                                         state = state,
                                         cardBackground = cardBackground,
                                         cardContent = cardContent,
-                                        waveData = waveData,
-                                        hypnoticColor1 = hypnoticColor1,
-                                        hypnoticColor2 = hypnoticColor2,
-                                        waveColors = waveColors,
                                         modifier =
                                             Modifier.background(
                                                 color =
@@ -356,16 +278,9 @@ fun LyricsCustomisationsPageContent(
                             else ->
                                 item {
                                     PreviewHeader(
-                                        notificationAccess = notificationAccess,
-                                        isShowingSynced = isShowingSynced,
-                                        onSyncedChange = { isShowingSynced = it },
                                         state = state,
                                         cardBackground = cardBackground,
                                         cardContent = cardContent,
-                                        waveData = waveData,
-                                        hypnoticColor1 = hypnoticColor1,
-                                        hypnoticColor2 = hypnoticColor2,
-                                        waveColors = waveColors,
                                         modifier = Modifier.padding(top = 8.dp),
                                     )
                                 }
@@ -377,9 +292,6 @@ fun LyricsCustomisationsPageContent(
                             onProFeatureShown = onProFeatureShown,
                             state = state,
                             onAction = onAction,
-                            isShowingSynced = isShowingSynced,
-                            microphonePermission = microphonePermission,
-                            onShowAudioPermissionDialog = { audioPermissionDialog = true },
                             onShowColorPickerDialog = {
                                 editTarget = it
                                 colorPickerDialog = true
@@ -392,101 +304,22 @@ fun LyricsCustomisationsPageContent(
     }
 
 /**
- * The plain/synced toggle row and the lyrics preview, shared by the compact (sticky) and medium
- * (regular item) single column layouts.
+ * The lyrics preview, shared by the compact (sticky) and medium (regular item) single column
+ * layouts.
  */
 @Composable
 private fun PreviewHeader(
-    notificationAccess: Boolean,
-    isShowingSynced: Boolean,
-    onSyncedChange: (Boolean) -> Unit,
     state: LyricsPageState,
     cardBackground: Color,
     cardContent: Color,
-    waveData: List<Byte>?,
-    hypnoticColor1: Color,
-    hypnoticColor2: Color,
-    waveColors: WaveColors,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
-        if (notificationAccess) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                horizontalArrangement =
-                    Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-            ) {
-                ToggleButton(
-                    checked = !isShowingSynced,
-                    onCheckedChange = { onSyncedChange(false) },
-                    modifier = Modifier.weight(1f).padding(vertical = 8.dp),
-                ) {
-                    Text(text = stringResource(Res.string.plain_lyrics))
-                }
-
-                ToggleButton(
-                    checked = isShowingSynced,
-                    onCheckedChange = { onSyncedChange(true) },
-                    modifier = Modifier.weight(1f).padding(vertical = 8.dp),
-                ) {
-                    Text(text = stringResource(Res.string.synced_lyrics))
-                }
-            }
-        }
-
         LyricsCustomisationPreview(
             state = state,
-            isShowingSynced = isShowingSynced,
             cardBackground = cardBackground,
             cardContent = cardContent,
-            waveData = waveData,
-            hypnoticColor1 = hypnoticColor1,
-            hypnoticColor2 = hypnoticColor2,
-            waveColors = waveColors,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
         )
-    }
-}
-
-@PreviewWrapper(RushPreviewWrapper::class)
-@Preview
-@Composable
-private fun AudioPermissionDialog(
-    show: Boolean = true,
-    onDismiss: () -> Unit = {},
-    onLaunchPermission: () -> Unit = {},
-) {
-    if (show) {
-        RushDialog(onDismissRequest = onDismiss, padding = 32.dp) {
-            Column(
-                modifier = Modifier.wrapContentSize(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Icon(painter = painterResource(Res.drawable.eq), contentDescription = null)
-
-                Text(
-                    text = stringResource(Res.string.audio_permission),
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.titleLarge,
-                )
-
-                Text(
-                    text = stringResource(Res.string.audio_permission_info),
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-
-                Button(
-                    onClick = {
-                        onLaunchPermission()
-                        onDismiss()
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(text = stringResource(Res.string.grant_permission))
-                }
-            }
-        }
     }
 }

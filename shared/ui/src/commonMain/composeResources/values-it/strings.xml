@@ -7,8 +7,6 @@
     <string name="delete_confirmation">Sei sicuro di voler eliminare tutti i testi salvati?</string>
     <string name="no_lyrics">Non è stato possibile recuperare il testo da LRCLIB</string>
     <string name="delete_all">Rimuovi tutti i testi</string>
-    <string name="grant_permission">Concedi autorizzazione</string>
-    <string name="notification_permission">L\'accesso alle notifiche è necessario per trovare automaticamente i testi delle canzoni che stai ascoltando. Riavvia l\'app dopo aver concesso il permesso.</string>
     <string name="max_lines">Righe massime condivisibili</string>
     <string name="sort_title_asc">Titolo (A-Z)</string>
     <string name="sort_title_desc">Titolo (Z-A)</string>
@@ -76,8 +74,6 @@
     <string name="blurred_art">Sfocatura</string>
     <string name="solid_color">Solido</string>
     <string name="lyrics_background">Sfondo testi</string>
-    <string name="synced_lyrics">Sincronizzato</string>
-    <string name="blur_synced">Sfoca testo sincronizzato</string>
     <string name="seed_color">Seleziona colore base</string>
     <string name="rushed">Affrettato</string>
     <string name="fullscreen_desc">Nascondi barre di sistema nella pagina testi</string>
@@ -86,17 +82,8 @@
     <string name="messy">Disordinato</string>
     <string name="foss_desc">Tutte le funzionalità sono sbloccate. Questa variante dell\'app non supporta gli acquisti in-app. Se questa app ha aggiunto valore alla tua vida, sostienimi con una donazione su</string>
     <string name="rush_pro">Rush Pro</string>
-    <string name="plain_lyrics">Semplice</string>
-    <string name="wave">Onda</string>
-    <string name="gradient">Gradiente</string>
-    <string name="audio_permission">Autorizzazione necessaria per registrazione audio</string>
-    <string name="audio_permission_info">Questo sfondo visualizza il brano attualmente in riproduzione</string>
-    <string name="curve">Curva</string>
     <string name="copy_error">Errore Copia</string>
-    <string name="not_found">Non trovato</string>
     <string name="album_art">Solo Copertina</string>
-    <string name="line_synced_lyrics">Sincronizzati per linea</string>
-    <string name="syllable_synced_lyrics">Sincronizzati per sillaba</string>
     <string name="changelog">Registro modifiche</string>
     <string name="whats_changed">Cosa è cambiato</string>
     <string name="looks">Aspetto</string>
@@ -105,11 +92,8 @@
     <string name="full_screen_share">Condivisione a schermo intero</string>
     <string name="romanization">Romanizzazione</string>
     <string name="romanization_desc">Mostra i testi in caratteri latini per le lingue giapponese, coreana, cinese, hindi, punjabi e cirillica</string>
-    <string name="open_search">Apri Ricerca</string>
     <string name="bmc_desc">Sostienimi con una piccola donazione</string>
     <string name="translate_desc">Traduci Rush nella tua lingua</string>
     <string name="system_default">Predefinito di Sistema</string>
     <string name="language">Lingua</string>
-    <string name="expressive_syllables">Sillabe espressive</string>
-    <string name="expressive_syllables_desc">Lo stile del carattere cambia in base alla durata della parola</string>
 </resources>

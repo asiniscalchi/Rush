@@ -25,63 +25,43 @@ import com.shub39.rush.shared.core.dataclasses.SongUi
 import com.shub39.rush.shared.core.interfaces.LyricsPagePreferences
 import com.shub39.rush.shared.core.interfaces.RomanizationProvider
 import com.shub39.rush.shared.core.interfaces.SongRepository
-import com.shub39.rush.shared.core.listener.MediaListener
 import com.shub39.rush.shared.ui.errorStringRes
 import com.shub39.rush.shared.ui.lyrics.LrcCorrect
 import com.shub39.rush.shared.ui.lyrics.LyricsPageAction
 import com.shub39.rush.shared.ui.lyrics.LyricsPageState
 import com.shub39.rush.shared.ui.lyrics.LyricsState
-import com.shub39.rush.shared.ui.lyrics.PlaybackInfo
 import com.shub39.rush.shared.ui.lyrics.RomanizedLyrics
+import com.shub39.rush.shared.ui.lyrics.readerLyrics
 import com.shub39.rush.shared.ui.lyrics.withRomanization
-import com.shub39.rush.shared.ui.rushmode.RushAction
-import com.shub39.rush.shared.ui.rushmode.RushController
-import com.shub39.rush.shared.ui.rushmode.RushState
 import com.shub39.rush.shared.ui.session.SessionController
 import com.shub39.rush.shared.ui.session.SessionState
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.TimeSource
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.koin.core.annotation.KoinViewModel
 import org.koin.core.annotation.Provided
 
-/**
- * Projects the app scoped [SessionController] (loaded song), [RushController] (rush mode) and the
- * persisted [LyricsPrefs] into the single state object the lyrics screen renders.
- *
- * The view model owns no cross screen state of its own: every value is either derived from those
- * sources or is genuinely local to this screen, so there is nothing to keep in sync.
- */
+/** Projects the loaded song, persisted preferences and local state for the lyrics page. */
 @KoinViewModel
 class LyricsVM(
     private val sessionController: SessionController,
-    private val rushController: RushController,
     @Provided private val repo: SongRepository,
     @Provided private val lyricsPrefs: LyricsPagePreferences,
     @Provided private val romanization: RomanizationProvider,
 ) : ViewModel() {
     private val localUiState = MutableStateFlow(LocalLyricsUiState())
     private val romanized = MutableStateFlow(RomanizedLyrics())
-    private val _playbackInfo = MutableStateFlow(PlaybackInfo())
-
-    val playbackInfo = _playbackInfo.asStateFlow()
 
     val state =
         combine(
                 sessionController.state,
-                rushController.state,
                 lyricsPrefs.getPreferencesFlow(),
                 romanized,
                 localUiState,
@@ -91,16 +71,11 @@ class LyricsVM(
 
     init {
         observeRomanization()
-        observePlayback()
     }
 
     fun onAction(action: LyricsPageAction) {
         when (action) {
             is LyricsPageAction.OnCorrectionSearch -> searchCorrections(action.track, action.artist)
-
-            LyricsPageAction.OnToggleRushMode -> rushController.onAction(RushAction.Toggle)
-
-            LyricsPageAction.OnDisableRushMode -> rushController.onAction(RushAction.Disable)
 
             is LyricsPageAction.OnUpdateSongLyrics ->
                 viewModelScope.launch {
@@ -111,8 +86,6 @@ class LyricsVM(
                 sessionController.updateExtractedColors(action.url)
 
             is LyricsPageAction.OnSourceChange -> sessionController.selectSource(action.source)
-
-            is LyricsPageAction.OnSync -> sessionController.setSync(action.sync)
 
             is LyricsPageAction.OnChangeSelectedLines ->
                 sessionController.setSelectedLines(action.lines)
@@ -133,9 +106,6 @@ class LyricsVM(
 
             is LyricsPageAction.OnUpdatemBackground ->
                 viewModelScope.launch { lyricsPrefs.updateCardBackground(action.color) }
-
-            is LyricsPageAction.OnExpressiveLyricsChange ->
-                viewModelScope.launch { lyricsPrefs.updateExpressiveSyllablesPref(action.pref) }
 
             is LyricsPageAction.OnUpdatemContent ->
                 viewModelScope.launch { lyricsPrefs.updateCardContent(action.color) }
@@ -165,24 +135,6 @@ class LyricsVM(
 
             is LyricsPageAction.OnFitToScreenToggle ->
                 viewModelScope.launch { lyricsPrefs.updateFitToScreen(action.enabled) }
-
-            is LyricsPageAction.OnBlurSyncedChange ->
-                viewModelScope.launch { lyricsPrefs.updateBlurSynced(action.pref) }
-
-            LyricsPageAction.OnPauseOrResume ->
-                MediaListener.pauseOrResume(_playbackInfo.value.speed == 0f)
-
-            is LyricsPageAction.OnSeek -> {
-                MediaListener.seek(action.position)
-                _playbackInfo.update { it.copy(position = action.position) }
-            }
-
-            is LyricsPageAction.OnSetPosition ->
-                _playbackInfo.update { it.copy(position = action.position) }
-
-            LyricsPageAction.OnPlayNext -> MediaListener.playNext()
-
-            LyricsPageAction.OnPlayPrevious -> MediaListener.playPrevious()
         }
     }
 
@@ -210,7 +162,13 @@ class LyricsVM(
 
                 is Result.Success ->
                     localUiState.update {
-                        it.copy(lrcCorrect = it.lrcCorrect.copy(searchResults = result.data))
+                        it.copy(
+                            lrcCorrect =
+                                it.lrcCorrect.copy(
+                                    searchResults =
+                                        result.data.filter { it.readerLyrics().isNotBlank() }
+                                )
+                        )
                     }
             }
 
@@ -220,7 +178,6 @@ class LyricsVM(
 
     private fun buildState(
         session: SessionState,
-        rush: RushState,
         prefs: LyricsPrefs,
         romanized: RomanizedLyrics,
         local: LocalLyricsUiState,
@@ -230,7 +187,6 @@ class LyricsVM(
 
         return LyricsPageState(
             session = session,
-            rush = rush,
             prefs = prefs,
             lyricsState =
                 when {
@@ -277,38 +233,7 @@ class LyricsVM(
                 geniusLyrics?.associate { entry ->
                     entry.key to (romanization.romanize(entry.value) ?: "")
                 } ?: emptyMap(),
-            synced =
-                syncedLyrics?.associate { lyric ->
-                    lyric.time to (romanization.romanize(lyric.text) ?: "")
-                } ?: emptyMap(),
-            ttml =
-                ttmlLyrics?.associate { line ->
-                    line.startTime to (romanization.romanize(line.text) ?: "")
-                } ?: emptyMap(),
         )
-
-    // Observes playback position and speed
-    private fun observePlayback() {
-        viewModelScope.launch(Dispatchers.Default) {
-            combine(MediaListener.songPositionFlow, MediaListener.playbackSpeedFlow, ::Pair)
-                .collectLatest { (position, speed) ->
-                    val start = TimeSource.Monotonic.markNow()
-
-                    while (this@launch.isActive) {
-                        val elapsed = (speed * start.elapsedNow().inWholeMilliseconds).toLong()
-
-                        _playbackInfo.update {
-                            it.copy(
-                                position = maxOf(it.position, position + elapsed),
-                                speed = speed,
-                            )
-                        }
-
-                        delay(100.milliseconds)
-                    }
-                }
-        }
-    }
 }
 
 /** Purely local to the lyrics screen; nothing else reads or writes it. */

@@ -39,11 +39,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.materialkolor.ktx.blend
 
-expect fun hypnoticAvailable(): Boolean
-
 expect fun blurAvailable(): Boolean
-
-expect fun agslAvailable(): Boolean
 
 expect suspend fun Clipboard.copyToClipboard(text: String)
 

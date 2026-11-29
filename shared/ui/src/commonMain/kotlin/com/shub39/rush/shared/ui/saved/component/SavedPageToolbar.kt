@@ -20,12 +20,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,20 +32,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.shub39.rush.shared.core.dataclasses.ExtractedColors
 import com.shub39.rush.shared.core.dataclasses.SongUi
-import com.shub39.rush.shared.ui.rushmode.RushState
-import com.shub39.rush.shared.ui.saved.SavedPageAction
 import com.shub39.rush.shared.ui.saved.SavedPageState
 import org.jetbrains.compose.resources.painterResource
 import rush.shared.ui.generated.resources.Res
-import rush.shared.ui.generated.resources.meteor
 import rush.shared.ui.generated.resources.search
 
 /** Floating bottom bar of the saved page, used on compact (portrait) windows. */
 @Composable
 fun SavedPageToolbar(
     state: SavedPageState,
-    notificationAccess: Boolean,
-    onAction: (SavedPageAction) -> Unit,
     onNavigateToLyrics: () -> Unit,
     onOpenSearchSheet: () -> Unit,
     modifier: Modifier = Modifier,
@@ -58,9 +50,9 @@ fun SavedPageToolbar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        if (state.nowPlaying != null) {
-            NowPlayingCard(
-                nowPlaying = state.nowPlaying,
+        if (state.loadedSong != null) {
+            LoadedSongCard(
+                loadedSong = state.loadedSong,
                 colors = state.extractedColors,
                 onClick = onNavigateToLyrics,
                 modifier = Modifier.weight(1f),
@@ -69,43 +61,7 @@ fun SavedPageToolbar(
             Spacer(modifier = Modifier.weight(1f))
         }
 
-        RushModeToggle(
-            state = state,
-            notificationAccess = notificationAccess,
-            onAction = onAction,
-            onNavigateToLyrics = onNavigateToLyrics,
-        )
-
         SearchFab(onClick = onOpenSearchSheet)
-    }
-}
-
-/** Toggles the rush mode, asking for notification access when it is not granted yet. */
-@Composable
-fun RushModeToggle(
-    state: SavedPageState,
-    notificationAccess: Boolean,
-    onAction: (SavedPageAction) -> Unit,
-    onNavigateToLyrics: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    FilledTonalIconToggleButton(
-        checked = state.rushEnabled,
-        onCheckedChange = {
-            if (notificationAccess) {
-                onAction(SavedPageAction.OnToggleRushMode)
-                if (!state.rushEnabled) onNavigateToLyrics()
-            } else {
-                onAction(SavedPageAction.OnRequestMediaAccess)
-            }
-        },
-        modifier = modifier.size(IconButtonDefaults.mediumContainerSize()),
-    ) {
-        Icon(
-            painter = painterResource(Res.drawable.meteor),
-            contentDescription = "Rush Mode",
-            modifier = Modifier.size(IconButtonDefaults.mediumIconSize),
-        )
     }
 }
 
@@ -125,8 +81,7 @@ private fun Preview() {
         state =
             SavedPageState(
                 extractedColors = ExtractedColors(cardContentMuted = Color.White.toArgb()),
-                rush = RushState(enabled = true, mediaAccess = true),
-                nowPlaying =
+                loadedSong =
                     SongUi(
                         title = "Title",
                         artists = "Artists",
@@ -135,13 +90,9 @@ private fun Preview() {
                         album = "",
                         sourceUrl = "TODO()",
                         lyrics = listOf(),
-                        syncedLyrics = null,
                         geniusLyrics = null,
-                        ttmlLyrics = null,
                     ),
             ),
-        notificationAccess = true,
-        onAction = {},
         onNavigateToLyrics = {},
     )
 }
