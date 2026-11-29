@@ -49,5 +49,3 @@ include(":shared:core", ":shared:ui", ":shared:logic")
 include(":androidLibs:romanization")
 
 include(":androidApp")
-
-include(":desktopApp")

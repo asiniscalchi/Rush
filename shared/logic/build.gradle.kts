@@ -27,7 +27,6 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
     alias(libs.plugins.koin.compiler)
-    //    alias(libs.plugins.skie)
 }
 
 val changelogDataPath = "com/shub39/rush/shared/logic/generated/ChangelogData.kt"
@@ -133,14 +132,6 @@ kotlin {
         androidResources { enable = true }
     }
 
-    //    listOf(iosArm64(), iosSimulatorArm64()).forEach { iosTarget ->
-    //        iosTarget.binaries.framework {
-    //            baseName = "SharedLogic"
-    //            isStatic = true
-    //            export(projects.shared.core)
-    //        }
-    //    }
-
     jvm()
 
     sourceSets {
@@ -171,18 +162,11 @@ kotlin {
             implementation(libs.bundles.ktor)
             implementation(libs.ksoup)
         }
-        //        appleMain.dependencies {
-        //            implementation(libs.ktor.client.darwin)
-        //            implementation(libs.androidx.sqlite.bundled)
-        //        }
         androidMain.dependencies {
             implementation(libs.ktor.client.okhttp)
             implementation(projects.androidLibs.romanization)
         }
-        jvmMain.dependencies {
-            implementation(libs.ktor.client.okhttp)
-            implementation(libs.androidx.sqlite.bundled)
-        }
+        jvmMain.dependencies { implementation(libs.ktor.client.okhttp) }
     }
 }
 
@@ -215,6 +199,4 @@ room3 { schemaDirectory("$projectDir/schemas") }
 dependencies {
     add("kspJvm", libs.androidx.room.compiler)
     add("kspAndroid", libs.androidx.room.compiler)
-    //    add("kspIosSimulatorArm64", libs.androidx.room.compiler)
-    //    add("kspIosArm64", libs.androidx.room.compiler)
 }

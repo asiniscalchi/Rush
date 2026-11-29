@@ -18,17 +18,9 @@
 package com.shub39.rush.shared.logic.network
 
 import coil3.ImageLoader
-import coil3.PlatformContext
-import coil3.request.CachePolicy
-import coil3.request.crossfade
 import org.koin.core.annotation.Single
 
 @Single
 actual class ImageLoaderFactory {
-    actual fun create(): ImageLoader {
-        return ImageLoader.Builder(PlatformContext.INSTANCE)
-            .crossfade(true)
-            .memoryCachePolicy(CachePolicy.ENABLED)
-            .build()
-    }
+    actual fun create(): ImageLoader = TODO("JVM target is test-only")
 }
