@@ -25,10 +25,6 @@
     <string name="backup_info">Saqlangan qo\'shiqlar ma\'lumotlar bazasini import qiling yoki eksport qiling</string>
     <string name="sort_date_added">Oxirgi qo\'shilgan</string>
     <string name="rush_branding">Shoshiling</string>
-    <string name="bmc">Menga kofe sotib oling</string>
-    <string name="bmc_desc">Kichik xayriya qilish orqali meni qo\'llab-quvvatlang</string>
-    <string name="translate">Tarjima</string>
-    <string name="translate_desc">Rushni o\'z tilingizga tarjima qiling</string>
     <string name="about">Haqida</string>
     <string name="export">Eksport qilish</string>
     <string name="export_info">Qo\'shiqlarni tanlangan papkaga eksport qilish</string>
@@ -69,8 +65,6 @@
     <string name="solid_color">Qattiq</string>
     <string name="lyrics_background">Qo\'shiq matni fon</string>
     <string name="copy_error">Nusxalashda xatolik</string>
-    <string name="changelog">O\'zgarishlar jurnali</string>
-    <string name="whats_changed">Nima o\'zgardi</string>
     <string name="looks">Tashqi ko‘rinish</string>
     <string name="text">Matn</string>
     <string name="others">Boshqalar</string>

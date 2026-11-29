@@ -19,7 +19,6 @@ package com.shub39.rush.shared.ui.setting.section
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -42,7 +41,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -55,7 +53,6 @@ import com.shub39.rush.shared.ui.component.ExpressiveTopBarStyle
 import com.shub39.rush.shared.ui.component.LazierColumn
 import com.shub39.rush.shared.ui.component.PageFill
 import com.shub39.rush.shared.ui.component.RushDialog
-import com.shub39.rush.shared.ui.endItemShape
 import com.shub39.rush.shared.ui.listItemColors
 import com.shub39.rush.shared.ui.navigation.Routes
 import com.shub39.rush.shared.ui.segmentedListItemShapes
@@ -73,11 +70,11 @@ import rush.shared.ui.generated.resources.*
 fun SettingRootPage(
     modifier: Modifier = Modifier,
     state: SettingsPageState,
+    versionName: String = "",
     onAction: (SettingsPageAction) -> Unit,
     onNavigateBack: () -> Unit,
     onNavigateToLookAndFeel: () -> Unit,
     onNavigateToBackup: () -> Unit,
-    onNavigateToChangelog: () -> Unit,
     onNavigateToAppInfo: () -> Unit,
     lastRoute: Routes,
 ) =
@@ -204,58 +201,34 @@ fun SettingRootPage(
                     )
                 }
 
+                // about app
                 item {
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        // about app
-                        SegmentedListItem(
-                            checked = lastRoute == Routes.Settings.SettingsAppInfo,
-                            onCheckedChange = { onNavigateToAppInfo() },
-                            shapes = segmentedListItemShapes(0, 2),
-                            colors = listItemColors(),
-                            leadingContent = {
-                                Icon(
-                                    painter = painterResource(Res.drawable.info),
-                                    contentDescription = null,
-                                )
-                            },
-                            supportingContent = {
-                                Text(
-                                    text =
-                                        "Rush ${state.changelog.firstOrNull()?.version ?: "x.x.x"}"
-                                )
-                            },
-                            trailingContent = {
-                                Icon(
-                                    painter = painterResource(Res.drawable.arrow_forward_ios),
-                                    contentDescription = "Navigate",
-                                )
-                            },
-                            content = { Text(text = stringResource(Res.string.about)) },
-                        )
-
-                        // changelog
-                        SegmentedListItem(
-                            checked = lastRoute == Routes.Settings.SettingsChangelog,
-                            onCheckedChange = { onNavigateToChangelog() },
-                            shapes = segmentedListItemShapes(1, 2),
-                            colors = listItemColors(),
-                            leadingContent = {
-                                Icon(
-                                    painter = painterResource(Res.drawable.check_list),
-                                    contentDescription = null,
-                                )
-                            },
-                            trailingContent = {
-                                Icon(
-                                    painter = painterResource(Res.drawable.arrow_forward_ios),
-                                    contentDescription = "Navigate",
-                                )
-                            },
-                            content = { Text(text = stringResource(Res.string.changelog)) },
-                            modifier =
-                                Modifier.clip(endItemShape()).clickable { onNavigateToChangelog() },
-                        )
-                    }
+                    SegmentedListItem(
+                        checked = lastRoute == Routes.Settings.SettingsAppInfo,
+                        onCheckedChange = { onNavigateToAppInfo() },
+                        shapes = segmentedListItemShapes(0, 1),
+                        colors = listItemColors(),
+                        leadingContent = {
+                            Icon(
+                                painter = painterResource(Res.drawable.info),
+                                contentDescription = null,
+                            )
+                        },
+                        supportingContent = {
+                            Text(
+                                text =
+                                    if (versionName.isNotBlank()) "Rush AS $versionName"
+                                    else "Rush AS"
+                            )
+                        },
+                        trailingContent = {
+                            Icon(
+                                painter = painterResource(Res.drawable.arrow_forward_ios),
+                                contentDescription = "Navigate",
+                            )
+                        },
+                        content = { Text(text = stringResource(Res.string.about)) },
+                    )
                 }
 
                 // pick app language
@@ -313,7 +286,6 @@ private fun Preview() {
         onNavigateBack = {},
         onNavigateToLookAndFeel = {},
         onNavigateToBackup = {},
-        onNavigateToChangelog = {},
         onNavigateToAppInfo = {},
         lastRoute = Routes.Settings.SettingsRoot,
     )

@@ -44,8 +44,6 @@
     <string name="custom">Користувацький</string>
     <string name="material_theme">Тема Material</string>
     <string name="material_theme_desc">Тема, заснована на встановленій шпалері</string>
-    <string name="bmc">Купи мені каву</string>
-    <string name="translate">Перекласти</string>
     <string name="font">Виберіть шрифт додатку</string>
     <string name="retry">Повторити ще</string>
     <string name="system">Система</string>
@@ -63,14 +61,10 @@
     <string name="font_size">Розмір шрифту</string>
     <string name="line_height">Висота рядка</string>
     <string name="letter_spacing">Відстань між літерами</string>
-    <string name="bmc_desc">Підтримайте мене пожертвою</string>
-    <string name="translate_desc">Перекладіть Rush своєю мовою</string>
     <string name="blurred_art">Розмита обкладинка</string>
     <string name="solid_color">Суцільний</string>
     <string name="lyrics_background">Фон тексту</string>
     <string name="copy_error">Помилка копіювання</string>
-    <string name="changelog">Перелік змін</string>
-    <string name="whats_changed">Що змінилося</string>
     <string name="looks">Вигляд</string>
     <string name="text">Текст</string>
     <string name="others">Інші</string>

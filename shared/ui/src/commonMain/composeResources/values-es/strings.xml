@@ -51,8 +51,6 @@
     <string name="material_theme">Tema Material</string>
     <string name="loading_genius">Cargando letra de Genius</string>
     <string name="material_theme_desc">Tema basado en la imagen de fondo</string>
-    <string name="bmc">Invítame un café</string>
-    <string name="translate">Traducir</string>
     <string name="fullscreen">Vista de Pantalla Completa</string>
     <string name="fullscreen_desc">Esconder barras de sistema en la página de letras</string>
     <string name="customisations">Personalización de Letras</string>
@@ -67,8 +65,6 @@
     <string name="solid_color">Sólido</string>
     <string name="lyrics_background">Fondo de letra</string>
     <string name="copy_error">Copiar error</string>
-    <string name="changelog">Registro de Cambios</string>
-    <string name="whats_changed">¿Qué cambió?</string>
     <string name="looks">Apariencia</string>
     <string name="text">Texto</string>
     <string name="others">Otros</string>
@@ -76,6 +72,4 @@
     <string name="romanization_desc">Mostrar romanización para letra japonesa, coreana, china, hindi, punjabi y idiomas cirílicos</string>
     <string name="system_default">Por defecto del sistema</string>
     <string name="language">Idioma</string>
-    <string name="bmc_desc">Apoyame con una pequeña donación</string>
-    <string name="translate_desc">Traduce Rush a tu idioma</string>
 </resources>

@@ -25,10 +25,6 @@
     <string name="backup_info">Databank opgeslagen songteksten importeren of exporteren</string>
     <string name="sort_date_added">Als laatste toegevoegd</string>
     <string name="rush_branding">Rush</string>
-    <string name="bmc">Koop een koffie voor mij</string>
-    <string name="bmc_desc">Ondersteun mij door een kleine donatie te geven</string>
-    <string name="translate">Vertalen</string>
-    <string name="translate_desc">Vertaal Rush naar jouw taal</string>
     <string name="about">Over</string>
     <string name="export">Exporteren</string>
     <string name="export_info">Liedjes naar de geselecteerde map exporteren</string>
@@ -69,8 +65,6 @@
     <string name="solid_color">Vast</string>
     <string name="lyrics_background">Songtekstachtergrond</string>
     <string name="copy_error">Kopieerfout</string>
-    <string name="changelog">Wijzigingenlogboek</string>
-    <string name="whats_changed">Wat is veranderd</string>
     <string name="looks">Uitzien</string>
     <string name="text">Tekst</string>
     <string name="others">Andere</string>

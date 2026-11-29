@@ -21,7 +21,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import com.shub39.rush.shared.core.backup.ExportState
 import com.shub39.rush.shared.core.backup.RestoreState
-import com.shub39.rush.shared.core.dataclasses.Changelog
 import com.shub39.rush.shared.core.dataclasses.Theme
 
 @Stable
@@ -31,5 +30,4 @@ data class SettingsPageState(
     val deleteButtonEnabled: Boolean = true,
     val exportState: ExportState = ExportState.Idle,
     val restoreState: RestoreState = RestoreState.Idle,
-    val changelog: Changelog = emptyList(),
 )

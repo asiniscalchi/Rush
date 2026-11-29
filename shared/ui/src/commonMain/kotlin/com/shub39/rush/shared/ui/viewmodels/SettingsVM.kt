@@ -25,7 +25,6 @@ import com.shub39.rush.shared.core.backup.ExportState
 import com.shub39.rush.shared.core.backup.RestoreRepo
 import com.shub39.rush.shared.core.backup.RestoreResult
 import com.shub39.rush.shared.core.backup.RestoreState
-import com.shub39.rush.shared.core.interfaces.ChangelogManager
 import com.shub39.rush.shared.core.interfaces.OtherPreferences
 import com.shub39.rush.shared.core.interfaces.SongRepository
 import com.shub39.rush.shared.ui.setting.SettingsPageAction
@@ -38,7 +37,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
@@ -57,7 +55,6 @@ class SettingsVM(
     @Provided private val datastore: OtherPreferences,
     @Provided private val exportRepo: ExportRepo,
     @Provided private val restoreRepo: RestoreRepo,
-    @Provided private val changelogManager: ChangelogManager,
 ) : ViewModel() {
 
     private var observeFlowsJob: Job? = null
@@ -66,10 +63,7 @@ class SettingsVM(
     val state =
         _state
             .asStateFlow()
-            .onStart {
-                observeJob()
-                getChangeLogs()
-            }
+            .onStart { observeJob() }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), _state.value)
 
     fun onAction(action: SettingsPageAction) {
@@ -156,12 +150,6 @@ class SettingsVM(
                 false
             }
         }
-
-    private fun getChangeLogs() {
-        viewModelScope.launch {
-            _state.update { it.copy(changelog = changelogManager.changelogs.first()) }
-        }
-    }
 
     private fun observeJob() {
         observeFlowsJob?.cancel()

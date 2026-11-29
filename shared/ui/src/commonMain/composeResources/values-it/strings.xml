@@ -24,8 +24,6 @@
     <string name="unknown_error">Si è verificato un errore</string>
     <string name="card_color">Colori Card</string>
     <string name="rush_branding">Rush</string>
-    <string name="bmc">Buy Me a Coffee (Supportami)</string>
-    <string name="translate">Traduci</string>
     <string name="about">Chi siamo</string>
     <string name="export">Esporta</string>
     <string name="export_info">Esporta brani nella cartella selezionata</string>
@@ -67,15 +65,11 @@
     <string name="seed_color">Seleziona colore base</string>
     <string name="fullscreen_desc">Nascondi barre di sistema nella pagina testi</string>
     <string name="copy_error">Errore Copia</string>
-    <string name="changelog">Registro modifiche</string>
-    <string name="whats_changed">Cosa è cambiato</string>
     <string name="looks">Aspetto</string>
     <string name="text">Testo</string>
     <string name="others">Altri</string>
     <string name="romanization">Romanizzazione</string>
     <string name="romanization_desc">Mostra i testi in caratteri latini per le lingue giapponese, coreana, cinese, hindi, punjabi e cirillica</string>
-    <string name="bmc_desc">Sostienimi con una piccola donazione</string>
-    <string name="translate_desc">Traduci Rush nella tua lingua</string>
     <string name="system_default">Predefinito di Sistema</string>
     <string name="language">Lingua</string>
 </resources>

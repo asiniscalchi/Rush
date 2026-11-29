@@ -25,10 +25,6 @@
     <string name="backup_info">Importa o exporta la base de dades de lletres desades</string>
     <string name="sort_date_added">Afegides recentment</string>
     <string name="rush_branding">Rush</string>
-    <string name="bmc">Compra\'m un cafè</string>
-    <string name="bmc_desc">Dona\'m suport fent una petita donació</string>
-    <string name="translate">Tradueix</string>
-    <string name="translate_desc">Tradueix Rush al teu idioma</string>
     <string name="about">Quant a</string>
     <string name="export">Exporta</string>
     <string name="export_info">Exporta cançons a la carpeta seleccionada</string>
@@ -69,8 +65,6 @@
     <string name="solid_color">Sòlid</string>
     <string name="lyrics_background">Fons de les lletres</string>
     <string name="copy_error">Error en copiar</string>
-    <string name="changelog">Registre de canvis</string>
-    <string name="whats_changed">Què ha canviat</string>
     <string name="looks">Aspecte</string>
     <string name="text">Text</string>
     <string name="others">Altres</string>

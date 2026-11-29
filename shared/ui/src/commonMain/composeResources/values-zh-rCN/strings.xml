@@ -61,14 +61,10 @@
     <string name="fullscreen">全屏视图</string>
     <string name="customisations">自定义歌词</string>
     <string name="font">选择应用程序字体</string>
-    <string name="bmc">赞助</string>
-    <string name="translate">翻译</string>
     <string name="solid_color">封面颜色</string>
     <string name="blurred_art">封面模糊</string>
     <string name="lyrics_background">歌词背景</string>
     <string name="copy_error">复制错误</string>
-    <string name="changelog">更新日志</string>
-    <string name="whats_changed">变更内容</string>
     <string name="looks">外观</string>
     <string name="text">文本</string>
     <string name="others">其他</string>
@@ -76,5 +72,4 @@
     <string name="romanization_desc">显示日语、韩语、汉语、印地语、旁遮普语和西里尔语言的罗马化歌词</string>
     <string name="system_default">系统默认</string>
     <string name="language">语言</string>
-    <string name="translate_desc">将Rush翻译至你的语言</string>
 </resources>

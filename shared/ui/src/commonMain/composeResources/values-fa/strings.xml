@@ -31,8 +31,6 @@
     <string name="restore">بازیابی</string>
     <string name="restore_info">بازیابی از پرونده صادرات انتخاب شده</string>
     <string name="choose_file">انتخاب فایل</string>
-    <string name="bmc">برای من یک قهوه بخر</string>
-    <string name="translate">ترجمه</string>
     <string name="look_and_feel">تنظیمات ظاهری</string>
     <string name="look_and_feel_info">سفارشی‌سازی برنامه به روش‌های مختلف</string>
     <string name="amoled">پالت آمولد</string>
@@ -67,9 +65,6 @@
     <string name="solid_color">جامد</string>
     <string name="lyrics_background">پس‌زمینه اشعار</string>
     <string name="copy_error">خطای کپی</string>
-    <string name="translate_desc">راش را به زبان خود ترجمه کنید</string>
-    <string name="changelog">تغییرات</string>
-    <string name="whats_changed">چه چیز هایی تغییر کرده اند</string>
     <string name="looks">ظاهر</string>
     <string name="text">متن</string>
     <string name="others">باقی</string>
@@ -79,5 +74,4 @@
     <string name="language">زبان</string>
     <string name="hide_ui">پنهان کردن کنترل‌ها</string>
     <string name="hide_ui_desc">پنهان کردن کنترل‌های متن ترانه پس از ۵ ثانیه</string>
-    <string name="bmc_desc">با پرداخت مبلغی هرچند کم از من حمایت کنید</string>
 </resources>

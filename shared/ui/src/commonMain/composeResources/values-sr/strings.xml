@@ -24,8 +24,6 @@
     <string name="backup_info">Uvezi ili izvezi bazu sačuvanih tekstova</string>
     <string name="sort_date_added">Poslednje dodato</string>
     <string name="rush_branding">Rush</string>
-    <string name="bmc">Kupi mi kafu</string>
-    <string name="translate">Prevedi</string>
     <string name="about">Opis</string>
     <string name="export">Izvezi</string>
     <string name="export_info">Izvezi pesme u izabrani folder</string>
@@ -66,8 +64,6 @@
     <string name="solid_color">Jednobojno</string>
     <string name="lyrics_background">Pozadina teksta</string>
     <string name="copy_error">Kopiraj grešku</string>
-    <string name="changelog">Dnevnik promena</string>
-    <string name="whats_changed">Šta je promenjeno</string>
     <string name="looks">Izgled</string>
     <string name="text">Tekst</string>
     <string name="others">Ostalo</string>

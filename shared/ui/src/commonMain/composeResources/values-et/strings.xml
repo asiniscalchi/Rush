@@ -30,8 +30,6 @@
     <string name="parse_error">Viga päringuvastuste töötlemisel</string>
     <string name="sort_date_added">Viimati lisatud</string>
     <string name="rush_branding">Rush</string>
-    <string name="bmc">Osta mulle tass kohvi</string>
-    <string name="translate">Tõlgi</string>
     <string name="about">Rakenduse teave</string>
     <string name="export">Ekspordi</string>
     <string name="export_info">Ekspordi lood allalaadimiste kausta</string>
@@ -44,14 +42,10 @@
     <string name="end">Lõpus</string>
     <string name="start">Alguses</string>
     <string name="font_size">Kirjatüübi suurus</string>
-    <string name="bmc_desc">Toeta minu tegevust väikese rahalise toetusega</string>
-    <string name="translate_desc">Tõlgi Rush oma keelde</string>
     <string name="look_and_feel">Välimus ja tunnetus</string>
     <string name="look_and_feel_info">Kohenda rakendust eri moel</string>
     <string name="line_height">Rea kõrgus</string>
     <string name="letter_spacing">Tähevahed</string>
-    <string name="changelog">Muudatuste logi</string>
-    <string name="whats_changed">Mis on meil muutunud</string>
     <string name="looks">Välimus</string>
     <string name="text">Tekst</string>
     <string name="others">Muud</string>

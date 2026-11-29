@@ -25,8 +25,6 @@
     <string name="backup_info">นำเข้าหรือส่งออกข้อมูลของเนื้อเพลงที่บันทึกไว้</string>
     <string name="sort_date_added">เพิ่มล่าสุด</string>
     <string name="rush_branding">Rush</string>
-    <string name="bmc">สนับสนุนโดยการซื้อกาแฟ</string>
-    <string name="translate">แปลภาษา</string>
     <string name="about">เกี่ยวกับ</string>
     <string name="export">นำออก</string>
     <string name="export_info">ส่งออกเพลงไปยังโฟลเดอร์ที่เลือกไว้</string>
@@ -67,9 +65,6 @@
     <string name="solid_color">ทึบ</string>
     <string name="lyrics_background">พื้นหลังของเนื้อเพลง</string>
     <string name="copy_error">คัดลอก Error</string>
-    <string name="translate_desc">แปลภาษาใน rush ให้เป็นภาษาประเทศของคุณ</string>
-    <string name="changelog">บันทึกการเปลี่ยนแปลง</string>
-    <string name="whats_changed">มีอะไรใหม่!</string>
     <string name="looks">หน้าตา</string>
     <string name="text">ข้อความ</string>
     <string name="others">อื่นๆ</string>
@@ -79,5 +74,4 @@
     <string name="language">ภาษา</string>
     <string name="hide_ui">ซ่อนหน้าต่างควบคุม</string>
     <string name="hide_ui_desc">ซ่อนหน้าต่างควบคุมเมื่อผ่านไป 5 วินาที</string>
-    <string name="bmc_desc">สนับสนุนพวกเราด้วยการบริจาคเพียงเล็กน้อย</string>
 </resources>

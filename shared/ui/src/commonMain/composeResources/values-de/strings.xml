@@ -61,14 +61,10 @@
     <string name="customisations">Liedtext-Anpassungen</string>
     <string name="fullscreen_desc">Systemleisten auf der Liedtextseite ausblenden</string>
     <string name="end">Ende</string>
-    <string name="bmc">Kauf mir einen Kaffee</string>
     <string name="blurred_art">Verschwommmendes Cover</string>
     <string name="solid_color">Solide</string>
     <string name="lyrics_background">Liedtext-Hintergrund</string>
     <string name="copy_error">Kopierfehler</string>
-    <string name="translate">Übersetzen</string>
-    <string name="changelog">Änderungsprotokoll</string>
-    <string name="whats_changed">Änderungen</string>
     <string name="looks">Aussehen</string>
     <string name="text">Text</string>
     <string name="others">Andere</string>
@@ -76,8 +72,6 @@
     <string name="romanization_desc">Romanisierte Liedtexte für Japanisch, Koreanisch, Chinesisch, Hindi, Panjabi und kyrillische Sprachen anzeigen</string>
     <string name="system_default">Systemstandard</string>
     <string name="language">Sprache</string>
-    <string name="bmc_desc">Unterstützen Sie mich mit einer kleinen Spende</string>
-    <string name="translate_desc">Übersetzen Sie Rush in Ihrer Sprache</string>
     <string name="hide_ui">Steuerelemente ausblenden</string>
     <string name="hide_ui_desc">Liedtext Steuerelemente nach 5 Sekunden ausblenden</string>
     <string name="save">Speichern</string>

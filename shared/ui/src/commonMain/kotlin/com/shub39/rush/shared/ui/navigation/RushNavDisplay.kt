@@ -43,7 +43,6 @@ import com.shub39.rush.shared.ui.saved.SavedPage
 import com.shub39.rush.shared.ui.searchsheet.SearchSheet
 import com.shub39.rush.shared.ui.setting.section.About
 import com.shub39.rush.shared.ui.setting.section.BackupPage
-import com.shub39.rush.shared.ui.setting.section.Changelog
 import com.shub39.rush.shared.ui.setting.section.LookAndFeelPage
 import com.shub39.rush.shared.ui.setting.section.SettingRootPage
 import com.shub39.rush.shared.ui.theme.RushTheme
@@ -55,7 +54,7 @@ import com.shub39.rush.shared.ui.viewmodels.SettingsVM
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun RushNavDisplay(modifier: Modifier = Modifier) {
+fun RushNavDisplay(versionName: String = "", modifier: Modifier = Modifier) {
     val globalVM: GlobalVM = koinViewModel()
     val globalState by globalVM.state.collectAsStateWithLifecycle()
 
@@ -212,6 +211,7 @@ fun RushNavDisplay(modifier: Modifier = Modifier) {
 
                                     SettingRootPage(
                                         state = state,
+                                        versionName = versionName,
                                         onAction = viewModel::onAction,
                                         onNavigateBack = { topLevelBackStack.removeLast() },
                                         onNavigateToLookAndFeel = {
@@ -222,11 +222,6 @@ fun RushNavDisplay(modifier: Modifier = Modifier) {
                                         onNavigateToBackup = {
                                             topLevelBackStack.addTopLevel(
                                                 Routes.Settings.SettingsBackup
-                                            )
-                                        },
-                                        onNavigateToChangelog = {
-                                            topLevelBackStack.addTopLevel(
-                                                Routes.Settings.SettingsChangelog
                                             )
                                         },
                                         onNavigateToAppInfo = {
@@ -275,23 +270,6 @@ fun RushNavDisplay(modifier: Modifier = Modifier) {
                                 }
                             }
 
-                            entry<Routes.Settings.SettingsChangelog>(
-                                metadata = TwoPaneScene.twoPane() + horizontalTransitionMetadata()
-                            ) {
-                                CompositionLocalProvider(
-                                    LocalAnimatedVisibilityScope provides
-                                        LocalNavAnimatedContentScope.current
-                                ) {
-                                    val viewModel = koinViewModel<SettingsVM>()
-                                    val state by viewModel.state.collectAsStateWithLifecycle()
-
-                                    Changelog(
-                                        changelog = state.changelog,
-                                        onNavigateBack = { topLevelBackStack.removeLast() },
-                                    )
-                                }
-                            }
-
                             entry<Routes.Settings.SettingsAppInfo>(
                                 metadata = TwoPaneScene.twoPane() + horizontalTransitionMetadata()
                             ) {
@@ -299,11 +277,8 @@ fun RushNavDisplay(modifier: Modifier = Modifier) {
                                     LocalAnimatedVisibilityScope provides
                                         LocalNavAnimatedContentScope.current
                                 ) {
-                                    val viewModel = koinViewModel<SettingsVM>()
-                                    val state by viewModel.state.collectAsStateWithLifecycle()
-
                                     About(
-                                        versionName = state.changelog.firstOrNull()?.version ?: "",
+                                        versionName = versionName,
                                         onNavigateBack = { topLevelBackStack.removeLast() },
                                     )
                                 }

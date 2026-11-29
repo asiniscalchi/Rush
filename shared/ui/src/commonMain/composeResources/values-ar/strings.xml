@@ -45,8 +45,6 @@
     <string name="material_theme">مظهر ال Material</string>
     <string name="material_theme_desc">مظهر يعتمد على خلفية الشاشة الخاصة بك</string>
     <string name="font">حدد خط التطبيق</string>
-    <string name="bmc">اشتري لي قهوة</string>
-    <string name="translate">ترجمة</string>
     <string name="loading_genius">تحميل كلمات الأغاني من Genius</string>
     <string name="retry">إعادة المحاولة</string>
     <string name="system">النظام</string>
@@ -67,10 +65,6 @@
     <string name="solid_color">حاد</string>
     <string name="lyrics_background">خلفية كلمات الأغاني</string>
     <string name="copy_error">خطأ في النسخ</string>
-    <string name="bmc_desc">ادعمني بتبرع صغير</string>
-    <string name="translate_desc">ترجم Rush الى لغتك</string>
-    <string name="changelog">التغيرات</string>
-    <string name="whats_changed">ما الذي تغير؟</string>
     <string name="looks">المظهر</string>
     <string name="text">الكتابة</string>
     <string name="others">الآخرون</string>

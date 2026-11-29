@@ -31,8 +31,6 @@
     <string name="restore">Restaurar</string>
     <string name="restore_info">Restaurar do arquivo de exportação selecionado</string>
     <string name="choose_file">Escolher arquivo</string>
-    <string name="bmc">Me compre um café</string>
-    <string name="translate">Traduzir</string>
     <string name="look_and_feel">Veja e Sinta</string>
     <string name="look_and_feel_info">Customize o app de várias maneiras</string>
     <string name="amoled">Paleta amloled</string>
@@ -67,8 +65,6 @@
     <string name="solid_color">Sólida</string>
     <string name="lyrics_background">Fundo das letras</string>
     <string name="copy_error">Erro ao copiar</string>
-    <string name="changelog">Histórico de alterações</string>
-    <string name="whats_changed">O que há de novo</string>
     <string name="looks">Aparência</string>
     <string name="text">Texto</string>
     <string name="others">Outros</string>
@@ -76,8 +72,6 @@
     <string name="romanization_desc">Mostrar letras romanizadas para o japonês, coreano, hindi, punjabi e línguas de alfabeto cirílico</string>
     <string name="romanization">Romanização</string>
     <string name="language">Língua</string>
-    <string name="translate_desc">Traduza o Rush para a sua língua</string>
     <string name="hide_ui_desc">Ocultar controles de letras após 5 segundos</string>
-    <string name="bmc_desc">Me apoie com uma pequena doação</string>
     <string name="system_default">Padrão do sistema</string>
 </resources>

@@ -18,9 +18,10 @@
 package com.shub39.rush.app
 
 import androidx.compose.runtime.Composable
+import com.shub39.rush.BuildConfig
 import com.shub39.rush.shared.ui.navigation.RushNavDisplay
 
 @Composable
 fun App() {
-    RushNavDisplay()
+    RushNavDisplay(versionName = BuildConfig.VERSION_NAME)
 }

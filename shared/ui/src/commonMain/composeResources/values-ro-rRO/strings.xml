@@ -42,8 +42,6 @@
     <string name="muted">Pale</string>
     <string name="vibrant">Vibrant</string>
     <string name="custom">Personalizat</string>
-    <string name="bmc">Cumpără-mi o cafea</string>
-    <string name="translate">Traduce</string>
     <string name="material_theme">Tema Material</string>
     <string name="font">Selectează fontul aplicației</string>
     <string name="loading_genius">Se încarcă versurile Genius</string>
@@ -67,15 +65,11 @@
     <string name="solid_color">Solid</string>
     <string name="lyrics_background">Fundalul versurilor</string>
     <string name="copy_error">Copiază eroarea</string>
-    <string name="changelog">Jurnal de modificări</string>
-    <string name="whats_changed">Ce s-a schimbat</string>
     <string name="looks">Aspect</string>
     <string name="text">Text</string>
     <string name="others">Altele</string>
     <string name="romanization">Romanizare</string>
     <string name="romanization_desc">Arată versuri romanizate pentru limbile japoneză, coreeană, chineză, hindi, punjabi și cele chirilice</string>
-    <string name="bmc_desc">Susține-mă făcând o mică donație</string>
-    <string name="translate_desc">Traduceți Rush în limba dumneavoastră</string>
     <string name="system_default">Prestabilită de sistem</string>
     <string name="language">Limbă</string>
     <string name="hide_ui">Ascunde controalele</string>
