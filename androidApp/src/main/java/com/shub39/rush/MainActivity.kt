@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -28,19 +29,10 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import coil3.ImageLoader
 import com.shub39.rush.app.App
 import com.shub39.rush.shared.ui.LocalWindowSizeClass
-import com.shub39.rush.shared.ui.rushmode.RushAction
-import com.shub39.rush.shared.ui.rushmode.RushController
 import com.skydoves.landscapist.coil3.LocalCoilImageLoader
 import org.koin.compose.koinInject
-import org.koin.core.context.GlobalContext
 
 class MainActivity : ComponentActivity() {
-    /**
-     * Rush mode is application scoped: starting it here (instead of from a screen) is what makes it
-     * work on app startup and keep working while the user navigates.
-     */
-    private val rushController: RushController by lazy { GlobalContext.get().get() }
-
     @OptIn(ExperimentalComposeApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,8 +40,6 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         ComposeRuntimeFlags.isLinkBufferComposerEnabled = true
-
-        rushController.start()
 
         setContent {
             val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
@@ -62,12 +52,5 @@ class MainActivity : ComponentActivity() {
                 App()
             }
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-
-        // Re-reads media access and re-arms the platform media session listener when granted
-        rushController.onAction(RushAction.RefreshMediaAccess)
     }
 }

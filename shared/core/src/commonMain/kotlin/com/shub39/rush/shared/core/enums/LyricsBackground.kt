@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,10 +18,6 @@
 package com.shub39.rush.shared.core.enums
 
 enum class LyricsBackground {
-    HYPNOTIC,
     ALBUM_ART,
     SOLID_COLOR,
-    WAVE,
-    GRADIENT,
-    CURVE,
 }

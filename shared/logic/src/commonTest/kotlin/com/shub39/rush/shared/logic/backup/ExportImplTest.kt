@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -85,8 +86,9 @@ class ExportImplTest {
     @Test
     fun reportsFailureWhenTheDestinationFails() = runTest {
         val exported =
-            ExportImpl(FakeSongRepository(List(2) { song(it.toLong()) }))
-                .exportToJson { throw IllegalStateException("Disk full") }
+            ExportImpl(FakeSongRepository(List(2) { song(it.toLong()) })).exportToJson {
+                throw IllegalStateException("Disk full")
+            }
 
         assertFalse(exported)
     }
@@ -110,10 +112,11 @@ class ExportImplTest {
             id = id,
             title = "Title $id",
             artists = "Artist $id",
-            lyrics = """Line one of $id
+            lyrics =
+                """Line one of $id
                 |Line two of $id
                 |Line three of $id"""
-                .trimMargin(),
+                    .trimMargin(),
             album = "Album $id",
             sourceUrl = "https://genius.com/song/$id",
             artUrl = null,

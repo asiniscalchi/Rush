@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,7 +19,6 @@ package com.shub39.rush.shared.ui.setting.section
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -42,7 +41,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -55,7 +53,6 @@ import com.shub39.rush.shared.ui.component.ExpressiveTopBarStyle
 import com.shub39.rush.shared.ui.component.LazierColumn
 import com.shub39.rush.shared.ui.component.PageFill
 import com.shub39.rush.shared.ui.component.RushDialog
-import com.shub39.rush.shared.ui.endItemShape
 import com.shub39.rush.shared.ui.listItemColors
 import com.shub39.rush.shared.ui.navigation.Routes
 import com.shub39.rush.shared.ui.segmentedListItemShapes
@@ -63,7 +60,6 @@ import com.shub39.rush.shared.ui.setting.SettingsPageAction
 import com.shub39.rush.shared.ui.setting.SettingsPageState
 import com.shub39.rush.shared.ui.setting.appLanguagePicker
 import com.shub39.rush.shared.ui.setting.component.LocalePickerSheet
-import com.shub39.rush.shared.ui.setting.notificationToggle
 import com.shub39.rush.shared.ui.theme.flexFontEmphasis
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -73,16 +69,13 @@ import rush.shared.ui.generated.resources.*
 @Composable
 fun SettingRootPage(
     modifier: Modifier = Modifier,
-    notificationAccess: Boolean,
     state: SettingsPageState,
-    onShowPaywall: () -> Unit,
+    versionName: String = "",
     onAction: (SettingsPageAction) -> Unit,
     onNavigateBack: () -> Unit,
     onNavigateToLookAndFeel: () -> Unit,
     onNavigateToBackup: () -> Unit,
-    onNavigateToChangelog: () -> Unit,
     onNavigateToAppInfo: () -> Unit,
-    onUpdateNotificationAccess: () -> Unit,
     lastRoute: Routes,
 ) =
     PageFill(modifier = modifier.background(MaterialTheme.colorScheme.surface)) {
@@ -122,9 +115,6 @@ fun SettingRootPage(
                 contentPadding = paddingValues,
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                // Pro
-                rushProItem(onShowPaywall = onShowPaywall)
-
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         // navigate to look and feel
@@ -187,9 +177,6 @@ fun SettingRootPage(
                     }
                 }
 
-                // navigate to notification access permission page
-                notificationToggle(notificationAccess, onUpdateNotificationAccess)
-
                 // nuke everything
                 item {
                     SegmentedListItem(
@@ -214,58 +201,34 @@ fun SettingRootPage(
                     )
                 }
 
+                // about app
                 item {
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        // about app
-                        SegmentedListItem(
-                            checked = lastRoute == Routes.Settings.SettingsAppInfo,
-                            onCheckedChange = { onNavigateToAppInfo() },
-                            shapes = segmentedListItemShapes(0, 2),
-                            colors = listItemColors(),
-                            leadingContent = {
-                                Icon(
-                                    painter = painterResource(Res.drawable.info),
-                                    contentDescription = null,
-                                )
-                            },
-                            supportingContent = {
-                                Text(
-                                    text =
-                                        "Rush ${state.changelog.firstOrNull()?.version ?: "x.x.x"}"
-                                )
-                            },
-                            trailingContent = {
-                                Icon(
-                                    painter = painterResource(Res.drawable.arrow_forward_ios),
-                                    contentDescription = "Navigate",
-                                )
-                            },
-                            content = { Text(text = stringResource(Res.string.about)) },
-                        )
-
-                        // changelog
-                        SegmentedListItem(
-                            checked = lastRoute == Routes.Settings.SettingsChangelog,
-                            onCheckedChange = { onNavigateToChangelog() },
-                            shapes = segmentedListItemShapes(1, 2),
-                            colors = listItemColors(),
-                            leadingContent = {
-                                Icon(
-                                    painter = painterResource(Res.drawable.check_list),
-                                    contentDescription = null,
-                                )
-                            },
-                            trailingContent = {
-                                Icon(
-                                    painter = painterResource(Res.drawable.arrow_forward_ios),
-                                    contentDescription = "Navigate",
-                                )
-                            },
-                            content = { Text(text = stringResource(Res.string.changelog)) },
-                            modifier =
-                                Modifier.clip(endItemShape()).clickable { onNavigateToChangelog() },
-                        )
-                    }
+                    SegmentedListItem(
+                        checked = lastRoute == Routes.Settings.SettingsAppInfo,
+                        onCheckedChange = { onNavigateToAppInfo() },
+                        shapes = segmentedListItemShapes(0, 1),
+                        colors = listItemColors(),
+                        leadingContent = {
+                            Icon(
+                                painter = painterResource(Res.drawable.info),
+                                contentDescription = null,
+                            )
+                        },
+                        supportingContent = {
+                            Text(
+                                text =
+                                    if (versionName.isNotBlank()) "Rush AS $versionName"
+                                    else "Rush AS"
+                            )
+                        },
+                        trailingContent = {
+                            Icon(
+                                painter = painterResource(Res.drawable.arrow_forward_ios),
+                                contentDescription = "Navigate",
+                            )
+                        },
+                        content = { Text(text = stringResource(Res.string.about)) },
+                    )
                 }
 
                 // pick app language
@@ -313,23 +276,17 @@ fun SettingRootPage(
         }
     }
 
-expect fun LazyListScope.rushProItem(onShowPaywall: () -> Unit)
-
 @PreviewWrapper(RushPreviewWrapper::class)
 @Preview
 @Composable
 private fun Preview() {
     SettingRootPage(
-        notificationAccess = false,
         state = SettingsPageState(),
         onAction = {},
         onNavigateBack = {},
         onNavigateToLookAndFeel = {},
         onNavigateToBackup = {},
-        onShowPaywall = {},
-        onNavigateToChangelog = {},
         onNavigateToAppInfo = {},
-        onUpdateNotificationAccess = {},
         lastRoute = Routes.Settings.SettingsRoot,
     )
 }

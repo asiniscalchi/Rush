@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,14 +17,12 @@
  */
 package com.shub39.rush.shared.ui.session
 
-import com.shub39.rush.shared.core.AnalyticsEvent
 import com.shub39.rush.shared.core.Result
 import com.shub39.rush.shared.core.SourceError
 import com.shub39.rush.shared.core.dataclasses.ExtractedColors
 import com.shub39.rush.shared.core.dataclasses.SearchResult
 import com.shub39.rush.shared.core.dataclasses.Song
 import com.shub39.rush.shared.core.enums.Sources
-import com.shub39.rush.shared.core.interfaces.AnalyticsWrapper
 import com.shub39.rush.shared.core.interfaces.CorrectionSearchResult
 import com.shub39.rush.shared.core.interfaces.PaletteGenerator
 import com.shub39.rush.shared.core.interfaces.SongRepository
@@ -38,7 +37,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 
 class SessionControllerTest {
-    private fun song(id: Long = 1L, lyrics: String = "line one\nline two", synced: String? = null) =
+    private fun song(id: Long = 1L, lyrics: String = "line one\nline two") =
         Song(
             id = id,
             title = "Title",
@@ -48,7 +47,7 @@ class SessionControllerTest {
             sourceUrl = "",
             artUrl = null,
             geniusLyrics = null,
-            syncedLyrics = synced,
+            syncedLyrics = null,
             dateAdded = 0,
             ttmlLyrics = null,
         )
@@ -59,11 +58,6 @@ class SessionControllerTest {
             paletteGenerator =
                 object : PaletteGenerator {
                     override suspend fun generatePaletteFromUrl(url: String) = ExtractedColors()
-                },
-            analytics =
-                object : AnalyticsWrapper {
-                    override fun trackEvent(event: AnalyticsEvent, properties: Map<String, Any>) =
-                        Unit
                 },
             scope = scope,
         )
@@ -106,25 +100,6 @@ class SessionControllerTest {
         assertFalse(loaded)
         assertFalse(controller.state.value.isLoading)
         assertNotNull(controller.state.value.error)
-    }
-
-    @Test
-    fun `loadRemote only auto syncs when synced lyrics exist`() = runTest {
-        val withSynced =
-            controller(
-                FakeRepo(fetchResult = Result.Success(song(synced = "[00:01.00]line"))),
-                this,
-            )
-
-        withSynced.loadRemote(searchResult(), autoSync = true)
-        assertTrue(withSynced.state.value.sync)
-        assertTrue(withSynced.state.value.syncedAvailable)
-
-        val withoutSynced = controller(FakeRepo(fetchResult = Result.Success(song())), this)
-
-        withoutSynced.loadRemote(searchResult(), autoSync = true)
-        assertFalse(withoutSynced.state.value.sync)
-        assertFalse(withoutSynced.state.value.syncedAvailable)
     }
 
     private fun searchResult() =

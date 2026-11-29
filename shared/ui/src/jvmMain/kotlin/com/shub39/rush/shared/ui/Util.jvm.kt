@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,13 +22,9 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
 import java.awt.datatransfer.StringSelection
 
-actual fun hypnoticAvailable(): Boolean = true
-
 actual fun blurAvailable(): Boolean = true
 
 @OptIn(ExperimentalComposeUiApi::class)
 actual suspend fun Clipboard.copyToClipboard(text: String) {
     setClipEntry(ClipEntry(StringSelection(text)))
 }
-
-actual fun agslAvailable(): Boolean = true

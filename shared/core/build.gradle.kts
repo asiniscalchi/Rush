@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -37,19 +38,11 @@ kotlin {
 
     jvm()
 
-    //    listOf(iosArm64(), iosSimulatorArm64()).forEach { iosTarget ->
-    //        iosTarget.binaries.framework {
-    //            baseName = "SharedCore"
-    //            isStatic = true
-    //        }
-    //    }
-
     sourceSets {
         commonTest.dependencies { implementation(kotlin("test")) }
         commonMain.dependencies {
             implementation(libs.kotlinx.coroutines)
             implementation(libs.kotlinx.serialization.json)
         }
-        jvmMain.dependencies { implementation(libs.kotlinx.coroutines.swing) }
     }
 }

@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -77,14 +78,6 @@ enum class WindowSize {
                 COMPACT -> 560.dp
                 MEDIUM -> 640.dp
                 EXPANDED -> 720.dp
-            }
-
-        /** Height of card and lyrics previews shown inside sheets. */
-        fun WindowSizeClass.getPreviewHeight(): Dp =
-            when (getHeightSize()) {
-                COMPACT -> 200.dp
-                MEDIUM -> 260.dp
-                EXPANDED -> 320.dp
             }
 
         /** Width of the sidebar in wide two pane pages. */

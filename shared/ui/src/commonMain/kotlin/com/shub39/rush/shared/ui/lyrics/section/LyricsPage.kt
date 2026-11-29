@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,9 +21,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -41,23 +39,15 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.IconButtonShapes
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -71,22 +61,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import com.shub39.rush.shared.core.dataclasses.ExtractedColors
-import com.shub39.rush.shared.core.dataclasses.Lyric
 import com.shub39.rush.shared.core.dataclasses.LyricsPrefs
 import com.shub39.rush.shared.core.dataclasses.SongUi
 import com.shub39.rush.shared.core.enums.CardColors
@@ -96,70 +81,38 @@ import com.shub39.rush.shared.ui.LocalWindowSizeClass
 import com.shub39.rush.shared.ui.LyricsMaxWidth
 import com.shub39.rush.shared.ui.RushPreviewWrapper
 import com.shub39.rush.shared.ui.WindowSize.Companion.isLyricsPortrait
-import com.shub39.rush.shared.ui.audioDependentBackgrounds
 import com.shub39.rush.shared.ui.component.ArtFromUrl
 import com.shub39.rush.shared.ui.component.Empty
 import com.shub39.rush.shared.ui.component.PageFill
 import com.shub39.rush.shared.ui.conditional
 import com.shub39.rush.shared.ui.fadeTopToBottom
-import com.shub39.rush.shared.ui.glowBackground
 import com.shub39.rush.shared.ui.lyrics.ApplyLyricsBackground
 import com.shub39.rush.shared.ui.lyrics.LyricsPageAction
 import com.shub39.rush.shared.ui.lyrics.LyricsPageState
 import com.shub39.rush.shared.ui.lyrics.LyricsState
-import com.shub39.rush.shared.ui.lyrics.PlaybackInfo
-import com.shub39.rush.shared.ui.lyrics.RushOverlayBottomPadding
-import com.shub39.rush.shared.ui.lyrics.SearchState
-import com.shub39.rush.shared.ui.lyrics.calculateGlowMultiplier
 import com.shub39.rush.shared.ui.lyrics.component.Actions
 import com.shub39.rush.shared.ui.lyrics.component.ActionsState
 import com.shub39.rush.shared.ui.lyrics.component.ErrorCard
 import com.shub39.rush.shared.ui.lyrics.component.FetchingCard
-import com.shub39.rush.shared.ui.lyrics.component.LineSyncedLyrics
 import com.shub39.rush.shared.ui.lyrics.component.LrcCorrectDialog
 import com.shub39.rush.shared.ui.lyrics.component.PlainLyrics
-import com.shub39.rush.shared.ui.lyrics.component.SyllableSyncedLyrics
 import com.shub39.rush.shared.ui.lyrics.getCardColors
-import com.shub39.rush.shared.ui.lyrics.getHypnoticColors
-import com.shub39.rush.shared.ui.lyrics.getWaveColors
-import com.shub39.rush.shared.ui.lyrics.rushOverlayClearance
 import com.shub39.rush.shared.ui.navigation.getImageBoundsTransform
 import com.shub39.rush.shared.ui.navigation.getTextBoundsTransform
 import com.shub39.rush.shared.ui.navigation.rushSharedBounds
-import com.shub39.rush.shared.ui.rushmode.RushPhase
-import com.shub39.rush.shared.ui.rushmode.RushState
 import com.shub39.rush.shared.ui.session.SessionState
 import com.shub39.rush.shared.ui.theme.flexFontRounded
 import com.shub39.rush.shared.ui.toAlignment
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import rush.shared.ui.generated.resources.*
 
 @Composable
-expect fun LyricsPage(
+fun LyricsPage(
     modifier: Modifier = Modifier,
     onNavigateToCustomisations: () -> Unit,
-    onShare: () -> Unit,
     action: (LyricsPageAction) -> Unit,
     state: LyricsPageState,
-    playbackInfo: PlaybackInfo,
-    notificationAccess: Boolean,
-    isCustomisationsOpened: Boolean,
-    onOpenSearchSheet: () -> Unit,
-)
-
-@Composable
-fun LyricsPageContent(
-    modifier: Modifier = Modifier,
-    onNavigateToCustomisations: () -> Unit,
-    onShare: () -> Unit,
-    action: (LyricsPageAction) -> Unit,
-    state: LyricsPageState,
-    playbackInfo: PlaybackInfo,
-    waveData: List<Byte>?,
-    notificationAccess: Boolean,
     isCustomisationsOpened: Boolean,
     onOpenSearchSheet: () -> Unit,
 ) =
@@ -168,29 +121,11 @@ fun LyricsPageContent(
         val windowSizeClass = LocalWindowSizeClass.current
 
         val (cardBackground, cardContent) = getCardColors(state)
-        val (hypnoticColor1, hypnoticColor2) = getHypnoticColors(state)
-        val waveColors = getWaveColors(state)
 
         var controlsVisible by remember { mutableStateOf(true) }
         var interactionCount by remember { mutableIntStateOf(0) }
 
-        val glowMultiplier by
-            animateFloatAsState(
-                targetValue = calculateGlowMultiplier(waveData),
-                animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-            )
-
         val top by remember { derivedStateOf { lazyListState.firstVisibleItemIndex } }
-
-        // The size of the card and not of the overlay, which animates: the lyrics are fitted again
-        // when this changes, so it should change once and not on every frame.
-        var rushOverlayHeight by remember { mutableIntStateOf(0) }
-        val fitOverlayClearance =
-            rushOverlayClearance(
-                rushEnabled = state.rushEnabled,
-                searchState = state.searchState,
-                overlayHeight = with(LocalDensity.current) { rushOverlayHeight.toDp() },
-            )
 
         val songId = (state.lyricsState as? LyricsState.Loaded)?.song?.id
         val loadedSong = (state.lyricsState as? LyricsState.Loaded)?.song
@@ -199,22 +134,11 @@ fun LyricsPageContent(
                 state.textPrefs.lyricsAlignment.toAlignment()
             }
         val actionsState =
-            remember(
-                loadedSong,
-                state.selectedLines,
-                state.source,
-                state.syncedAvailable,
-                state.sync,
-                state.rushEnabled,
-                state.fitToScreen,
-            ) {
+            remember(loadedSong, state.selectedLines, state.source, state.fitToScreen) {
                 ActionsState(
                     song = loadedSong,
                     selectedLines = state.selectedLines,
                     source = state.source,
-                    syncedAvailable = state.syncedAvailable,
-                    sync = state.sync,
-                    rushEnabled = state.rushEnabled,
                     fitToScreen = state.fitToScreen,
                 )
             }
@@ -223,7 +147,6 @@ fun LyricsPageContent(
             if (songId == null) return@LaunchedEffect
             delay(100.milliseconds)
             lazyListState.animateScrollToItem(0)
-            action(LyricsPageAction.OnSetPosition(0))
         }
 
         LaunchedEffect(controlsVisible, state.hideUI, interactionCount) {
@@ -297,10 +220,6 @@ fun LyricsPageContent(
                                     background = state.lyricsBackground,
                                     artUrl = lyricsState.song.artUrl,
                                     cardBackground = cardBackground,
-                                    waveData = waveData,
-                                    waveColors = waveColors,
-                                    hypnoticColor1 = hypnoticColor1,
-                                    hypnoticColor2 = hypnoticColor2,
                                 )
 
                                 Column(modifier = Modifier.widthIn(max = LyricsMaxWidth)) {
@@ -327,9 +246,7 @@ fun LyricsPageContent(
                                                 // Hiding it regardless of the scroll position also
                                                 // stops scrolling from changing that space.
                                                 if (!state.fitToScreen) {
-                                                    AnimatedVisibility(
-                                                        visible = top <= 2 && !state.sync
-                                                    ) {
+                                                    AnimatedVisibility(visible = top <= 2) {
                                                         ArtFromUrl(
                                                             imageUrl = lyricsState.song.artUrl!!,
                                                             highlightColor = cardContent,
@@ -389,10 +306,8 @@ fun LyricsPageContent(
                                                     Actions(
                                                         state = actionsState,
                                                         action = action,
-                                                        notificationAccess = notificationAccess,
                                                         cardBackground = cardBackground,
                                                         cardContent = cardContent,
-                                                        onShare = onShare,
                                                         onEdit = onNavigateToCustomisations,
                                                         isCustomisationsOpened =
                                                             isCustomisationsOpened,
@@ -435,44 +350,23 @@ fun LyricsPageContent(
                                             }
                                         }
 
-                                        if (!state.sync) {
-                                            PlainLyrics(
-                                                state = state,
-                                                lazyListState = lazyListState,
-                                                cardContent = cardContent,
-                                                action = action,
-                                                modifier =
-                                                    Modifier.weight(1f).conditional(
-                                                        !state.fitToScreen
-                                                    ) {
-                                                        fadeTopToBottom()
-                                                    },
-                                                onOpenSearchSheet = onOpenSearchSheet,
-                                                fitInsets =
-                                                    WindowInsets.safeDrawing.only(
-                                                        WindowInsetsSides.Bottom
-                                                    ),
-                                                fitOverlayClearance = fitOverlayClearance,
-                                            )
-                                        } else if (lyricsState.song.ttmlLyrics != null) {
-                                            SyllableSyncedLyrics(
-                                                state = state,
-                                                playbackInfo = playbackInfo,
-                                                lazyListState = lazyListState,
-                                                cardContent = cardContent,
-                                                action = action,
-                                                modifier = Modifier.weight(1f).fadeTopToBottom(),
-                                            )
-                                        } else if (lyricsState.song.syncedLyrics != null) {
-                                            LineSyncedLyrics(
-                                                state = state,
-                                                playbackInfo = playbackInfo,
-                                                lazyListState = lazyListState,
-                                                cardContent = cardContent,
-                                                action = action,
-                                                modifier = Modifier.weight(1f).fadeTopToBottom(),
-                                            )
-                                        }
+                                        PlainLyrics(
+                                            state = state,
+                                            lazyListState = lazyListState,
+                                            cardContent = cardContent,
+                                            action = action,
+                                            modifier =
+                                                Modifier.weight(1f).conditional(
+                                                    !state.fitToScreen
+                                                ) {
+                                                    fadeTopToBottom()
+                                                },
+                                            onOpenSearchSheet = onOpenSearchSheet,
+                                            fitInsets =
+                                                WindowInsets.safeDrawing.only(
+                                                    WindowInsetsSides.Bottom
+                                                ),
+                                        )
                                     } else {
                                         // landscape UI
                                         Row(
@@ -495,10 +389,8 @@ fun LyricsPageContent(
                                                 Actions(
                                                     state = actionsState,
                                                     action = action,
-                                                    notificationAccess = notificationAccess,
                                                     cardBackground = cardBackground,
                                                     cardContent = cardContent,
-                                                    onShare = onShare,
                                                     onEdit = onNavigateToCustomisations,
                                                     isCustomisationsOpened = isCustomisationsOpened,
                                                 )
@@ -560,255 +452,28 @@ fun LyricsPageContent(
                                                 )
                                             }
 
-                                            if (!state.sync) {
-                                                PlainLyrics(
-                                                    state = state,
-                                                    lazyListState = lazyListState,
-                                                    cardContent = cardContent,
-                                                    action = action,
-                                                    onOpenSearchSheet = onOpenSearchSheet,
-                                                    modifier =
-                                                        Modifier.weight(1f)
-                                                            .fillMaxHeight()
-                                                            .conditional(!state.fitToScreen) {
-                                                                fadeTopToBottom()
-                                                            },
-                                                    fitInsets =
-                                                        WindowInsets.safeDrawing.only(
-                                                            WindowInsetsSides.Vertical +
-                                                                WindowInsetsSides.End
-                                                        ),
-                                                    fitOverlayClearance = fitOverlayClearance,
-                                                )
-                                            } else if (lyricsState.song.ttmlLyrics != null) {
-                                                SyllableSyncedLyrics(
-                                                    state = state,
-                                                    playbackInfo = playbackInfo,
-                                                    lazyListState = lazyListState,
-                                                    cardContent = cardContent,
-                                                    action = action,
-                                                    modifier =
-                                                        Modifier.weight(1f)
-                                                            .fillMaxHeight()
-                                                            .fadeTopToBottom(),
-                                                )
-                                            } else if (lyricsState.song.syncedLyrics != null) {
-                                                LineSyncedLyrics(
-                                                    state = state,
-                                                    playbackInfo = playbackInfo,
-                                                    lazyListState = lazyListState,
-                                                    cardContent = cardContent,
-                                                    action = action,
-                                                    modifier =
-                                                        Modifier.weight(1f)
-                                                            .fillMaxHeight()
-                                                            .fadeTopToBottom(),
-                                                )
-                                            }
+                                            PlainLyrics(
+                                                state = state,
+                                                lazyListState = lazyListState,
+                                                cardContent = cardContent,
+                                                action = action,
+                                                onOpenSearchSheet = onOpenSearchSheet,
+                                                modifier =
+                                                    Modifier.weight(1f).fillMaxHeight().conditional(
+                                                        !state.fitToScreen
+                                                    ) {
+                                                        fadeTopToBottom()
+                                                    },
+                                                fitInsets =
+                                                    WindowInsets.safeDrawing.only(
+                                                        WindowInsetsSides.Vertical +
+                                                            WindowInsetsSides.End
+                                                    ),
+                                            )
                                         }
                                     }
                                 }
                             }
-                        }
-                    }
-                }
-            }
-
-            Column(
-                modifier =
-                    Modifier.align(Alignment.BottomCenter)
-                        .padding(bottom = RushOverlayBottomPadding)
-                        .animateFloatingActionButton(
-                            visible = controlsVisible,
-                            alignment = Alignment.Center,
-                        ),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                val autoChangeAlpha by
-                    animateFloatAsState(
-                        targetValue = if (state.rushEnabled) 1f else 0f,
-                        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
-                        label = "autoChangeAlpha",
-                    )
-
-                if (autoChangeAlpha > 0f) {
-                    Box(
-                        modifier =
-                            Modifier.widthIn(max = 150.dp).graphicsLayer { alpha = autoChangeAlpha }
-                    ) {
-                        AnimatedContent(
-                            targetState = state.searchState,
-                            transitionSpec = { fadeIn() togetherWith fadeOut() },
-                            label = "searchState",
-                        ) { searchState ->
-                            when (searchState) {
-                                SearchState.Idle -> {}
-                                is SearchState.Searching -> {
-                                    LaunchedEffect(Unit) { controlsVisible = true }
-
-                                    Card(
-                                        modifier =
-                                            Modifier.onSizeChanged {
-                                                rushOverlayHeight = it.height
-                                            },
-                                        shape = RoundedCornerShape(100.dp),
-                                        colors =
-                                            CardDefaults.cardColors(
-                                                contentColor = cardBackground,
-                                                containerColor = cardContent,
-                                            ),
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.padding(16.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                        ) {
-                                            LoadingIndicator(
-                                                color = cardBackground,
-                                                modifier = Modifier.size(20.dp),
-                                            )
-                                            Spacer(modifier = Modifier.width(6.dp))
-                                            Text(
-                                                text = searchState.query,
-                                                style = MaterialTheme.typography.bodySmall,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis,
-                                            )
-                                        }
-                                    }
-                                }
-
-                                SearchState.UserPrompt -> {
-                                    LaunchedEffect(Unit) { controlsVisible = true }
-
-                                    Card(
-                                        modifier =
-                                            Modifier.onSizeChanged {
-                                                rushOverlayHeight = it.height
-                                            },
-                                        shape = RoundedCornerShape(100.dp),
-                                        colors =
-                                            CardDefaults.cardColors(
-                                                contentColor = cardBackground,
-                                                containerColor = cardContent,
-                                            ),
-                                        onClick = onOpenSearchSheet,
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.padding(16.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                        ) {
-                                            Icon(
-                                                painter = painterResource(Res.drawable.search_off),
-                                                contentDescription = "No exact match found",
-                                            )
-                                            Spacer(modifier = Modifier.width(6.dp))
-                                            Column {
-                                                Text(
-                                                    text = stringResource(Res.string.not_found),
-                                                    style = MaterialTheme.typography.bodySmall,
-                                                    fontWeight = FontWeight.Bold,
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                )
-                                                Text(
-                                                    text = stringResource(Res.string.open_search),
-                                                    style = MaterialTheme.typography.labelSmall,
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                AnimatedVisibility(
-                    visible = state.sync,
-                    enter = fadeIn(MaterialTheme.motionScheme.fastSpatialSpec()),
-                    exit = fadeOut(MaterialTheme.motionScheme.fastSpatialSpec()),
-                ) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        IconButton(
-                            onClick = { action(LyricsPageAction.OnPlayPrevious) },
-                            colors =
-                                IconButtonDefaults.outlinedIconButtonColors(
-                                    contentColor = cardBackground,
-                                    containerColor = cardContent,
-                                ),
-                            shapes =
-                                IconButtonShapes(
-                                    shape = CircleShape,
-                                    pressedShape = RoundedCornerShape(16.dp),
-                                ),
-                        ) {
-                            Icon(
-                                painter = painterResource(Res.drawable.skip_previous),
-                                contentDescription = "Skip Previous",
-                            )
-                        }
-
-                        IconButton(
-                            colors =
-                                IconButtonDefaults.iconButtonColors(
-                                    contentColor = cardBackground,
-                                    containerColor = cardContent,
-                                ),
-                            shapes =
-                                IconButtonShapes(
-                                    shape = CircleShape,
-                                    pressedShape = RoundedCornerShape(16.dp),
-                                ),
-                            onClick = { action(LyricsPageAction.OnPauseOrResume) },
-                            modifier =
-                                Modifier.conditional(
-                                        state.lyricsBackground in audioDependentBackgrounds
-                                    ) {
-                                        glowBackground(
-                                            (24 * glowMultiplier).dp,
-                                            CircleShape,
-                                            cardContent,
-                                        )
-                                    }
-                                    .height(60.dp)
-                                    .width(120.dp),
-                        ) {
-                            Icon(
-                                painter =
-                                    painterResource(
-                                        if (playbackInfo.speed == 0f) {
-                                            Res.drawable.play
-                                        } else {
-                                            Res.drawable.pause
-                                        }
-                                    ),
-                                contentDescription = "Pause or Resume",
-                            )
-                        }
-
-                        IconButton(
-                            onClick = { action(LyricsPageAction.OnPlayNext) },
-                            shapes =
-                                IconButtonShapes(
-                                    shape = CircleShape,
-                                    pressedShape = RoundedCornerShape(16.dp),
-                                ),
-                            colors =
-                                IconButtonDefaults.outlinedIconButtonColors(
-                                    contentColor = cardBackground,
-                                    containerColor = cardContent,
-                                ),
-                        ) {
-                            Icon(
-                                painter = painterResource(Res.drawable.skip_next),
-                                contentDescription = "Skip Next",
-                            )
                         }
                     }
                 }
@@ -838,7 +503,6 @@ fun LyricsPageContent(
 private fun LyricsPagePreview() {
     LyricsPage(
         onNavigateToCustomisations = {},
-        onShare = {},
         action = {},
         state =
             LyricsPageState(
@@ -854,12 +518,8 @@ private fun LyricsPagePreview() {
                                 artUrl = "",
                                 lyrics =
                                     (0..100).associateWith { "Line No : $it" }.entries.toList(),
-                                syncedLyrics = (0..100).map { Lyric(it.toLong(), "Line No : $it") },
                                 geniusLyrics = null,
-                                ttmlLyrics = null,
                             ),
-                        sync = true,
-                        syncedAvailable = true,
                         extractedColors =
                             ExtractedColors(
                                 cardContentMuted = Color.White.toArgb(),
@@ -868,12 +528,11 @@ private fun LyricsPagePreview() {
                                 cardBackgroundDominant = Color.Blue.toArgb(),
                             ),
                     ),
-                rush = RushState(enabled = true, phase = RushPhase.NotFound),
                 prefs =
                     LyricsPrefs(
                         cardColors = CardColors.VIBRANT,
                         alignment = LyricsAlignment.START,
-                        lyricsBackground = LyricsBackground.HYPNOTIC,
+                        lyricsBackground = LyricsBackground.SOLID_COLOR,
                     ),
                 lyricsState =
                     LyricsState.Loaded(
@@ -885,14 +544,10 @@ private fun LyricsPagePreview() {
                             sourceUrl = "",
                             artUrl = "",
                             lyrics = (0..100).associateWith { "Line No : $it" }.entries.toList(),
-                            syncedLyrics = (0..100).map { Lyric(it.toLong(), "Line No : $it") },
                             geniusLyrics = null,
-                            ttmlLyrics = null,
                         )
                     ),
             ),
-        notificationAccess = true,
-        playbackInfo = PlaybackInfo(),
         isCustomisationsOpened = false,
         onOpenSearchSheet = {},
     )

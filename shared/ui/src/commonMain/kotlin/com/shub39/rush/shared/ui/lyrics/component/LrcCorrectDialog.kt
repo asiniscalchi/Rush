@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -60,6 +61,7 @@ import com.shub39.rush.shared.ui.lyrics.LrcCorrect
 import com.shub39.rush.shared.ui.lyrics.LyricsPageAction
 import com.shub39.rush.shared.ui.lyrics.LyricsPageState
 import com.shub39.rush.shared.ui.lyrics.LyricsState
+import com.shub39.rush.shared.ui.lyrics.readerLyrics
 import com.shub39.rush.shared.ui.segmentedListItemShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -151,23 +153,6 @@ fun LrcCorrectDialog(
                             segmentedListItemShapes(index, state.lrcCorrect.searchResults.size),
                         colors = listItemColors(),
                         onClick = { expandedIndex = if (expandedIndex == index) null else index },
-                        overlineContent = {
-                            Text(
-                                text =
-                                    stringResource(
-                                        when (result) {
-                                            is LineSyncedLyricsSearchResult ->
-                                                Res.string.line_synced_lyrics
-
-                                            is PlainLyricsSearchResult -> Res.string.plain_lyrics
-
-                                            is SyllableSyncedLyricsSearchResult ->
-                                                Res.string.syllable_synced_lyrics
-                                        }
-                                    ),
-                                style = MaterialTheme.typography.labelSmall,
-                            )
-                        },
                         content = {
                             Text(
                                 text = result.title,
@@ -197,15 +182,7 @@ fun LrcCorrectDialog(
                                         ) {
                                             Column(modifier = Modifier.padding(16.dp)) {
                                                 Text(
-                                                    text =
-                                                        when (result) {
-                                                            is LineSyncedLyricsSearchResult ->
-                                                                result.lineSyncedLyrics
-                                                            is PlainLyricsSearchResult ->
-                                                                result.plainLyrics
-                                                            is SyllableSyncedLyricsSearchResult ->
-                                                                result.syllableSyncedLyrics
-                                                        },
+                                                    text = result.readerLyrics(),
                                                     maxLines = 20,
                                                     overflow = TextOverflow.Ellipsis,
                                                 )
@@ -263,22 +240,7 @@ private fun Preview() {
                                     title = "Song One",
                                     artist = "GABsdjhgva",
                                 )
-                            } +
-                                (0..3).map {
-                                    CorrectionSearchResult.LineSyncedLyricsSearchResult(
-                                        lineSyncedLyrics = "TODO",
-                                        plainLyrics = "TODO",
-                                        title = "Synced Song",
-                                        artist = "Sync Joe",
-                                    )
-                                } +
-                                (0..3).map {
-                                    CorrectionSearchResult.SyllableSyncedLyricsSearchResult(
-                                        syllableSyncedLyrics = "TODO()",
-                                        title = "Syllable Search",
-                                        artist = "ligma",
-                                    )
-                                }
+                            }
                     )
             ),
     )

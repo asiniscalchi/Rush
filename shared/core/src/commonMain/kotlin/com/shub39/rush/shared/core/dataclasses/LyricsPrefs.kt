@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -27,15 +28,12 @@ import com.shub39.rush.shared.core.enums.LyricsBackground
  * at once, so this snapshot exists to collapse those flows into a single emission source of truth.
  */
 data class LyricsPrefs(
-    val expressiveSyllables: Boolean = false,
-    val blurSyncedLyrics: Boolean = true,
     val fontSize: Float = 28f,
     val lineHeight: Float = 32f,
     val letterSpacing: Float = 0f,
     val alignment: LyricsAlignment = LyricsAlignment.START,
     val cardColors: CardColors = CardColors.VIBRANT,
     val lyricsBackground: LyricsBackground = LyricsBackground.SOLID_COLOR,
-    val maxLines: Int = 6,
     val cardBackground: Int = 0xFF000000.toInt(),
     val cardContent: Int = 0xFFFFFFFF.toInt(),
     val fullscreen: Boolean = false,

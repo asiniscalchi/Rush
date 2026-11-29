@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -36,11 +37,6 @@ expect fun ColumnScope.PaletteStylePicker(
     theme: Theme,
     enabled: Boolean,
     onChange: (PaletteStyle) -> Unit,
-)
-
-expect fun LazyListScope.notificationToggle(
-    notificationAccess: Boolean,
-    onUpdateNotificationAccess: () -> Unit,
 )
 
 expect fun LazyListScope.appLanguagePicker(onClick: () -> Unit)

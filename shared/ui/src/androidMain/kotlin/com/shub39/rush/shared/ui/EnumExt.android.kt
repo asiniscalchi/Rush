@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,12 +20,4 @@ package com.shub39.rush.shared.ui
 import com.shub39.rush.shared.core.enums.LyricsBackground
 
 actual val allBackgrounds: List<LyricsBackground> =
-    if (hypnoticAvailable()) {
-        listOf(SOLID_COLOR, ALBUM_ART, HYPNOTIC, WAVE, GRADIENT, CURVE)
-    } else if (agslAvailable()) {
-        listOf(SOLID_COLOR, ALBUM_ART, WAVE, GRADIENT, CURVE)
-    } else if (blurAvailable()) {
-        listOf(SOLID_COLOR, ALBUM_ART, WAVE, GRADIENT)
-    } else {
-        listOf(SOLID_COLOR, WAVE, GRADIENT)
-    }
+    if (blurAvailable()) listOf(SOLID_COLOR, ALBUM_ART) else listOf(SOLID_COLOR)

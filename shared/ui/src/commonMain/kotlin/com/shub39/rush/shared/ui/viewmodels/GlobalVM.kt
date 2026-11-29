@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,12 +19,7 @@ package com.shub39.rush.shared.ui.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.shub39.rush.shared.core.AnalyticsEvent
-import com.shub39.rush.shared.core.interfaces.AnalyticsWrapper
-import com.shub39.rush.shared.core.interfaces.BillingHandler
 import com.shub39.rush.shared.core.interfaces.OtherPreferences
-import com.shub39.rush.shared.core.interfaces.SubscriptionResult
-import com.shub39.rush.shared.ui.app.GlobalAction
 import com.shub39.rush.shared.ui.app.GlobalState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -40,92 +36,19 @@ import org.koin.core.annotation.KoinViewModel
 import org.koin.core.annotation.Provided
 
 @KoinViewModel
-class GlobalVM(
-    @Provided private val billingHandler: BillingHandler,
-    @Provided private val otherPreferences: OtherPreferences,
-    @Provided private val analytics: AnalyticsWrapper,
-) : ViewModel() {
+class GlobalVM(@Provided private val otherPreferences: OtherPreferences) : ViewModel() {
     private var syncJob: Job? = null
 
     private val _state = MutableStateFlow(GlobalState())
     val state =
         _state
             .asStateFlow()
-            .onStart {
-                checkSubscription(firstLaunch = true)
-                startSync()
-                analytics.trackEvent(AnalyticsEvent.APP_OPENED, emptyMap())
-            }
+            .onStart { startSync() }
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.WhileSubscribed(5000),
                 initialValue = _state.value,
             )
-
-    fun onAction(action: GlobalAction) {
-        when (action) {
-            GlobalAction.ChangelogOpened -> {
-                analytics.trackEvent(AnalyticsEvent.CHANGELOG_OPENED, emptyMap())
-            }
-
-            GlobalAction.AboutOpened -> {
-                analytics.trackEvent(AnalyticsEvent.ABOUT_OPENED, emptyMap())
-            }
-
-            GlobalAction.OnRefreshSub -> viewModelScope.launch { checkSubscription() }
-
-            is GlobalAction.OnPaywallOpened -> {
-                _state.update { it.copy(paywallSource = action.source) }
-                analytics.trackEvent(
-                    AnalyticsEvent.PAYWALL_OPENED,
-                    mapOf("source" to action.source),
-                )
-            }
-
-            is GlobalAction.OnPaywallDismissed -> {
-                // Skip when the dismissal was actually caused by a successful purchase
-                if (!billingHandler.isPro.value) {
-                    analytics.trackEvent(
-                        AnalyticsEvent.PAYWALL_DISMISSED,
-                        mapOf<String, Any>(
-                            "source" to (_state.value.paywallSource ?: "unknown"),
-                            "dwell_ms" to action.dwellMs,
-                        ),
-                    )
-                }
-            }
-
-            is GlobalAction.OnProFeatureShown -> {
-                analytics.trackEvent(
-                    AnalyticsEvent.PRO_FEATURE_SHOWN,
-                    mapOf("feature" to action.feature),
-                )
-            }
-
-            is GlobalAction.OnProFeatureUpsellTapped -> {
-                analytics.trackEvent(
-                    AnalyticsEvent.PRO_FEATURE_UPSELL_TAPPED,
-                    mapOf("feature" to action.feature),
-                )
-            }
-        }
-    }
-
-    private suspend fun checkSubscription(firstLaunch: Boolean = false) {
-        val isSubscribed = billingHandler.userResult()
-
-        when (isSubscribed) {
-            SubscriptionResult.Subscribed -> {
-                if (!_state.value.isProUser && !firstLaunch) {
-                    analytics.trackEvent(AnalyticsEvent.PAYWALL_PURCHASED, emptyMap())
-                }
-
-                _state.update { it.copy(isProUser = true) }
-            }
-
-            else -> {}
-        }
-    }
 
     private fun startSync() {
         syncJob?.cancel()

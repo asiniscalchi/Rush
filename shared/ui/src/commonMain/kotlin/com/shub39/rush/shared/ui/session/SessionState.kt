@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -42,8 +43,6 @@ data class SessionState(
     val geniusLoading: Boolean = false,
     val geniusError: SessionError? = null,
     val source: Sources = Sources.LRCLIB,
-    val sync: Boolean = false,
-    val syncedAvailable: Boolean = false,
     val selectedLines: Map<Int, String> = emptyMap(),
     val extractedColors: ExtractedColors = ExtractedColors(),
 )

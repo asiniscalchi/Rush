@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,4 +20,4 @@ package com.shub39.rush.shared.ui
 import com.shub39.rush.shared.core.enums.LyricsBackground
 
 actual val allBackgrounds: List<LyricsBackground> =
-    listOf(LyricsBackground.SOLID_COLOR, LyricsBackground.ALBUM_ART, LyricsBackground.HYPNOTIC)
+    listOf(LyricsBackground.SOLID_COLOR, LyricsBackground.ALBUM_ART)

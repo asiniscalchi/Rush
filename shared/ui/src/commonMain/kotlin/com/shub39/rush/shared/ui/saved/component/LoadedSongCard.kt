@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -40,8 +41,8 @@ import com.shub39.rush.shared.ui.component.ArtFromUrl
 
 /** The compact pill showing the song that is currently loaded in the lyrics screen. */
 @Composable
-fun NowPlayingCard(
-    nowPlaying: SongUi,
+fun LoadedSongCard(
+    loadedSong: SongUi,
     colors: ExtractedColors,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -62,13 +63,13 @@ fun NowPlayingCard(
             modifier = Modifier.padding(8.dp),
         ) {
             ArtFromUrl(
-                imageUrl = nowPlaying.artUrl,
+                imageUrl = loadedSong.artUrl,
                 modifier = Modifier.size(48.dp).clip(CircleShape),
             )
 
             Column {
                 Text(
-                    text = nowPlaying.title,
+                    text = loadedSong.title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
@@ -76,7 +77,7 @@ fun NowPlayingCard(
                 )
 
                 Text(
-                    text = nowPlaying.artists,
+                    text = loadedSong.artists,
                     style = MaterialTheme.typography.bodyMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

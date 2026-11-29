@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,15 +19,12 @@ package com.shub39.rush.shared.ui.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.shub39.rush.shared.core.AnalyticsEvent
 import com.shub39.rush.shared.core.RushLogger
 import com.shub39.rush.shared.core.backup.ExportRepo
 import com.shub39.rush.shared.core.backup.ExportState
 import com.shub39.rush.shared.core.backup.RestoreRepo
 import com.shub39.rush.shared.core.backup.RestoreResult
 import com.shub39.rush.shared.core.backup.RestoreState
-import com.shub39.rush.shared.core.interfaces.AnalyticsWrapper
-import com.shub39.rush.shared.core.interfaces.ChangelogManager
 import com.shub39.rush.shared.core.interfaces.OtherPreferences
 import com.shub39.rush.shared.core.interfaces.SongRepository
 import com.shub39.rush.shared.ui.setting.SettingsPageAction
@@ -39,7 +37,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
@@ -58,8 +55,6 @@ class SettingsVM(
     @Provided private val datastore: OtherPreferences,
     @Provided private val exportRepo: ExportRepo,
     @Provided private val restoreRepo: RestoreRepo,
-    @Provided private val changelogManager: ChangelogManager,
-    @Provided private val analytics: AnalyticsWrapper,
 ) : ViewModel() {
 
     private var observeFlowsJob: Job? = null
@@ -68,18 +63,13 @@ class SettingsVM(
     val state =
         _state
             .asStateFlow()
-            .onStart {
-                analytics.trackEvent(AnalyticsEvent.SETTINGS_OPENED, emptyMap())
-                observeJob()
-                getChangeLogs()
-            }
+            .onStart { observeJob() }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), _state.value)
 
     fun onAction(action: SettingsPageAction) {
         viewModelScope.launch {
             when (action) {
                 SettingsPageAction.OnDeleteSongs -> {
-                    analytics.trackEvent(AnalyticsEvent.ALL_SONG_DELETED, emptyMap())
                     repo.deleteAllSongs()
                 }
 
@@ -88,14 +78,9 @@ class SettingsVM(
 
                     val exported = writeExport(action.file)
 
-                    if (exported) {
-                        analytics.trackEvent(AnalyticsEvent.BACKUP_CREATED, emptyMap())
-                    }
-
                     _state.update {
                         it.copy(
-                            exportState =
-                                if (exported) ExportState.Exported else ExportState.Error
+                            exportState = if (exported) ExportState.Exported else ExportState.Error
                         )
                     }
                 }
@@ -114,7 +99,6 @@ class SettingsVM(
                         }
 
                         RestoreResult.Success -> {
-                            analytics.trackEvent(AnalyticsEvent.BACKUP_RESTORED, emptyMap())
                             _state.update { it.copy(restoreState = RestoreState.Restored) }
                         }
                     }
@@ -122,10 +106,7 @@ class SettingsVM(
 
                 SettingsPageAction.ResetBackup -> {
                     _state.update {
-                        it.copy(
-                            restoreState = RestoreState.Idle,
-                            exportState = ExportState.Idle,
-                        )
+                        it.copy(restoreState = RestoreState.Idle, exportState = ExportState.Idle)
                     }
                 }
 
@@ -169,12 +150,6 @@ class SettingsVM(
                 false
             }
         }
-
-    private fun getChangeLogs() {
-        viewModelScope.launch {
-            _state.update { it.copy(changelog = changelogManager.changelogs.first()) }
-        }
-    }
 
     private fun observeJob() {
         observeFlowsJob?.cancel()

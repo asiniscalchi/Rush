@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -29,20 +30,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.shub39.rush.shared.ui.component.ExpressiveSwitch
-import com.shub39.rush.shared.ui.component.ListItemCard
-import com.shub39.rush.shared.ui.component.SettingSlider
 import com.shub39.rush.shared.ui.endItemShape
 import com.shub39.rush.shared.ui.leadingItemShape
 import com.shub39.rush.shared.ui.listItemColors
 import com.shub39.rush.shared.ui.lyrics.LyricsPageAction
 import com.shub39.rush.shared.ui.lyrics.LyricsPageState
-import com.shub39.rush.shared.ui.middleItemShape
 import com.shub39.rush.shared.ui.theme.flexFontRounded
 import org.jetbrains.compose.resources.stringResource
 import rush.shared.ui.generated.resources.Res
 import rush.shared.ui.generated.resources.fullscreen
 import rush.shared.ui.generated.resources.fullscreen_desc
-import rush.shared.ui.generated.resources.max_lines
 import rush.shared.ui.generated.resources.others
 import rush.shared.ui.generated.resources.romanization
 import rush.shared.ui.generated.resources.romanization_desc
@@ -74,17 +71,6 @@ actual fun LazyListScope.otherOptions(
                     )
                 },
             )
-
-            ListItemCard(shape = middleItemShape()) {
-                SettingSlider(
-                    title = stringResource(Res.string.max_lines),
-                    value = state.maxLines.toFloat(),
-                    onValueChange = { onAction(LyricsPageAction.OnMaxLinesChange(it.toInt())) },
-                    valueToShow = state.maxLines.toString(),
-                    steps = 13,
-                    valueRange = 2f..16f,
-                )
-            }
 
             ListItem(
                 colors = listItemColors(),

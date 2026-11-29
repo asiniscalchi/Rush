@@ -1,60 +1,15 @@
-![](fastlane/metadata/android/en-US/images/featureGraphic.png)
+# Rush AS
 
-[<img alt="Get it on Google Play" src="badges/playstore.png" width="180px">](https://play.google.com/store/apps/details?id=com.shub39.rush.play)
-[<img alt="Get it on github" src="badges/github.png" width="180px">](https://github.com/shub39/Rush/releases)
+Rush AS is an Android-only lyrics reader forked from [Rush by Shubham Gorai](https://github.com/shub39/Rush) and licensed under GPL-3.0. It searches LrcLib and Genius, saves lyrics to a list, and supports Fit to screen, appearance customisation, romanization, and backup. The fork uses a single Android flavor and removes Google Play integration, billing, analytics, share cards, desktop and iOS support, Rush Mode, and synced lyrics display.
 
-## Screenshots
+## Build
 
-## Phone
-| ![1](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![2](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) |
-|:-------------------------------------------------------------------:|:-------------------------------------------------------------------:|
-| ![3](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) | ![4](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) |
-
-## Tablets and Desktop
-| ![1](fastlane/metadata/android/en-US/images/phoneScreenshots/7.png) | ![2](fastlane/metadata/android/en-US/images/phoneScreenshots/8.png)  |
-|:-------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| ![3](fastlane/metadata/android/en-US/images/phoneScreenshots/9.png) | ![4](fastlane/metadata/android/en-US/images/phoneScreenshots/10.png) |
-
-Checkout planned changes in [RoadMap](https://github.com/shub39/Rush/discussions/113)
-
-## Motivation 
-
-Spotify removed its feature to see and share lyrics from its free tier just to bring it back again. 
-So, I made this app to get and store lyrics for my favorite songs from Genius and share them like 
-Spotify, all in Material 3 look. As an audiophile, This has now become my way to listen to complete 
-albums with lyrics without dealing with genius's "UI".
-
-## Translations 
-
-Translations are done via weblate, you can contribute there!
-[<img src="https://hosted.weblate.org/widget/rush/multi-auto.svg" alt="Translation status" />](https://hosted.weblate.org/engage/rush/)
-[<img src="https://hosted.weblate.org/widget/rush/287x66-grey.png" alt="Translation status" />](https://hosted.weblate.org/engage/rush/)
-
-## Inspiration and Tech used
-
-- [Fastlyrics](https://github.com/TecCheck/FastLyrics)
-- [SongSync](https://github.com/Lambada10/SongSync)
-- [LrcLib](https://lrclib.net/) 
-- [LyricsPlus](https://github.com/ibratabian17/lyricsplus)
-- Spotify Lyrics UI
-- Kotlin and Jetpack Compose 🖤
-- [MaterialKolor](https://github.com/jordond/MaterialKolor)
-- [ColorPicker Compose](https://github.com/skydoves/colorpicker-compose)
-- [Revenuecat Android SDK](https://github.com/RevenueCat/purchases-android)
-- [FileKit](https://github.com/vinceglb/filekit)
-- [KSoup](https://github.com/fleeksoft/ksoup)
-- [Landscapist](https://github.com/skydoves/landscapist)
-- [Kmpalette](https://github.com/jordond/kmpalette)
-- [Zoomable](https://github.com/usuiat/Zoomable)
-
-# Contributing
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct, and the process for
-submitting pull requests.
-
-# Security
-
-SHA-256 fingerprint for the signing certificate used for GitHub releases
-```text
-0F:E1:B9:F4:4A:4D:B9:7E:C5:09:48:F5:18:9F:6B:43:00:71:6C:C6:D4:84:3F:56:98:D6:14:A2:15:2E:21:88
+```sh
+./gradlew :androidApp:assembleInternal
 ```
+
+Internal builds use signing settings from `~/.config/rush-signing/keystore.properties` when that file exists. See [androidApp/build.gradle.kts](androidApp/build.gradle.kts).
+
+## License
+
+See [LICENSE](LICENSE) for the GPL-3.0 terms.

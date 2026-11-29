@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,17 +25,14 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
@@ -42,7 +40,6 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -55,7 +52,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
@@ -75,8 +71,6 @@ import com.shub39.rush.shared.ui.component.LazierDefaults
 import com.shub39.rush.shared.ui.component.ListSelect
 import com.shub39.rush.shared.ui.component.PageFill
 import com.shub39.rush.shared.ui.component.PageInsets
-import com.shub39.rush.shared.ui.component.RushDialog
-import com.shub39.rush.shared.ui.saved.component.RushModeToggle
 import com.shub39.rush.shared.ui.saved.component.SavedPageSidebar
 import com.shub39.rush.shared.ui.saved.component.SavedPageToolbar
 import com.shub39.rush.shared.ui.saved.component.SearchFab
@@ -87,11 +81,6 @@ import com.shub39.rush.shared.ui.toStringRes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import rush.shared.ui.generated.resources.Res
-import rush.shared.ui.generated.resources.grant_permission
-import rush.shared.ui.generated.resources.no_thanks
-import rush.shared.ui.generated.resources.notification_access_needed
-import rush.shared.ui.generated.resources.notification_access_needed_info
-import rush.shared.ui.generated.resources.notifications
 import rush.shared.ui.generated.resources.rush_branding
 import rush.shared.ui.generated.resources.saved
 import rush.shared.ui.generated.resources.settings
@@ -100,7 +89,6 @@ import rush.shared.ui.generated.resources.settings
 fun SavedPage(
     modifier: Modifier = Modifier,
     state: SavedPageState,
-    notificationAccess: Boolean,
     onAction: (SavedPageAction) -> Unit,
     onNavigateToLyrics: () -> Unit,
     onNavigateToSettings: () -> Unit,
@@ -108,24 +96,13 @@ fun SavedPage(
     isSettingsOpen: Boolean,
 ) =
     PageFill(modifier = modifier) {
-        var showNotificationAccessDialog by remember { mutableStateOf(false) }
-
-        val dispatch: (SavedPageAction) -> Unit = { action ->
-            if (action is SavedPageAction.OnRequestMediaAccess) {
-                showNotificationAccessDialog = true
-            } else {
-                onAction(action)
-            }
-        }
-
         val windowSizeClass = LocalWindowSizeClass.current
 
         if (windowSizeClass.isWidthCompact()) {
             CompactSavedPage(
                 state = state,
                 isSettingsOpen = isSettingsOpen,
-                notificationAccess = notificationAccess,
-                onAction = dispatch,
+                onAction = onAction,
                 onNavigateToLyrics = onNavigateToLyrics,
                 onNavigateToSettings = onNavigateToSettings,
                 onOpenSearchSheet = onOpenSearchSheet,
@@ -134,73 +111,22 @@ fun SavedPage(
             WideSavedPage(
                 state = state,
                 isSettingsOpen = isSettingsOpen,
-                notificationAccess = notificationAccess,
-                onAction = dispatch,
+                onAction = onAction,
                 onNavigateToLyrics = onNavigateToLyrics,
                 onNavigateToSettings = onNavigateToSettings,
                 onOpenSearchSheet = onOpenSearchSheet,
             )
         }
-
-        if (showNotificationAccessDialog) {
-            RushDialog(
-                padding = 32.dp,
-                onDismissRequest = { showNotificationAccessDialog = false },
-            ) {
-                Column(
-                    modifier = Modifier.wrapContentSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Icon(
-                        painter = painterResource(Res.drawable.notifications),
-                        contentDescription = null,
-                    )
-
-                    Text(
-                        text = stringResource(Res.string.notification_access_needed),
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-
-                    Text(
-                        text = stringResource(Res.string.notification_access_needed_info),
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.Bottom),
-                    ) {
-                        Button(
-                            onClick = {
-                                showNotificationAccessDialog = false
-                                onAction(SavedPageAction.OnRequestMediaAccess)
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Text(text = stringResource(Res.string.grant_permission))
-                        }
-                        TextButton(onClick = { showNotificationAccessDialog = false }) {
-                            Text(text = stringResource(Res.string.no_thanks))
-                        }
-                    }
-                }
-            }
-        }
     }
 
 /**
- * Two pane layout for wide windows: the branding, categories and now playing card sit in a sidebar
+ * Two pane layout for wide windows: the branding, categories and loaded song card sit in a sidebar
  * on the left while the song list fills the rest of the page.
  */
 @Composable
 private fun WideSavedPage(
     state: SavedPageState,
     isSettingsOpen: Boolean,
-    notificationAccess: Boolean,
     onAction: (SavedPageAction) -> Unit,
     onNavigateToLyrics: () -> Unit,
     onNavigateToSettings: () -> Unit,
@@ -238,13 +164,6 @@ private fun WideSavedPage(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    RushModeToggle(
-                        state = state,
-                        notificationAccess = notificationAccess,
-                        onAction = onAction,
-                        onNavigateToLyrics = onNavigateToLyrics,
-                    )
-
                     SearchFab(onClick = onOpenSearchSheet)
                 }
             }
@@ -257,7 +176,6 @@ private fun WideSavedPage(
 private fun CompactSavedPage(
     state: SavedPageState,
     isSettingsOpen: Boolean,
-    notificationAccess: Boolean,
     onAction: (SavedPageAction) -> Unit,
     onNavigateToLyrics: () -> Unit,
     onNavigateToSettings: () -> Unit,
@@ -355,8 +273,6 @@ private fun CompactSavedPage(
         ) {
             SavedPageToolbar(
                 onOpenSearchSheet = onOpenSearchSheet,
-                notificationAccess = notificationAccess,
-                onAction = onAction,
                 state = state,
                 onNavigateToLyrics = onNavigateToLyrics,
                 modifier = Modifier.platformNavigationBarsPadding().padding(horizontal = 16.dp),
@@ -473,7 +389,6 @@ private fun SavedPagePreviewContent() {
 
     SavedPage(
         state = state,
-        notificationAccess = true,
         onAction = {
             when (it) {
                 is SavedPageAction.UpdateSortOrder -> state = state.copy(sortOrder = it.sortOrder)

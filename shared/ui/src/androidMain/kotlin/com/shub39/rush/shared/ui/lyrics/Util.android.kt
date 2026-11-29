@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,17 +22,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalView
 import com.shub39.rush.shared.ui.resetSystemBars
 import com.shub39.rush.shared.ui.updateSystemBars
-import io.gitlab.bpavuk.viz.midBucket
-import io.gitlab.bpavuk.viz.trebleBucket
-import kotlin.math.absoluteValue
-
-actual fun calculateGlowMultiplier(waveData: List<Byte>?): Float {
-    if (waveData == null) return 0f
-
-    val mid = waveData.midBucket().max()
-    val treble = waveData.trebleBucket().max()
-    return (mid + treble).toFloat().absoluteValue / 128f
-}
 
 @Composable
 actual fun ManageSystemBars(fullscreen: Boolean) {

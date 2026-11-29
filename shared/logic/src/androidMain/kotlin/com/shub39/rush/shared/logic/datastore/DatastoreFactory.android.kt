@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -28,7 +29,4 @@ actual class DatastoreFactory(private val context: Context) {
 
     actual fun getOtherPreferencesDataStore(): DataStore<Preferences> =
         createDataStore(producePath = { context.filesDir.resolve(OTHER_DATASTORE).absolutePath })
-
-    actual fun getSharePagePreferencesDataStore(): DataStore<Preferences> =
-        createDataStore(producePath = { context.filesDir.resolve(SHARE_DATASTORE).absolutePath })
 }

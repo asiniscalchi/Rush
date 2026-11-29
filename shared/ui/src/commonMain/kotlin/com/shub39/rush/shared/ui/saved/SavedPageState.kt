@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,7 +23,6 @@ import com.shub39.rush.shared.core.dataclasses.ExtractedColors
 import com.shub39.rush.shared.core.dataclasses.Song
 import com.shub39.rush.shared.core.dataclasses.SongUi
 import com.shub39.rush.shared.core.enums.SortOrder
-import com.shub39.rush.shared.ui.rushmode.RushState
 
 @Immutable
 @Stable
@@ -31,14 +31,7 @@ data class SavedPageState(
     val songsAsc: List<Song> = emptyList(),
     val songsDesc: List<Song> = emptyList(),
     val sortOrder: SortOrder = SortOrder.DATE_ADDED,
-    // projectons of the app scoped controllers, never written by this screen
-    val nowPlaying: SongUi? = null,
-    val rush: RushState = RushState(),
+    // Values from the active lyrics session.
+    val loadedSong: SongUi? = null,
     val extractedColors: ExtractedColors = ExtractedColors(),
-) {
-    val rushEnabled: Boolean
-        get() = rush.enabled
-
-    val mediaAccess: Boolean
-        get() = rush.mediaAccess
-}
+)

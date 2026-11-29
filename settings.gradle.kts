@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -45,8 +46,6 @@ plugins { id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 
 include(":shared:core", ":shared:ui", ":shared:logic")
 
-include(":androidLibs:romanization", ":androidLibs:visualizer-helper")
+include(":androidLibs:romanization")
 
 include(":androidApp")
-
-include(":desktopApp")

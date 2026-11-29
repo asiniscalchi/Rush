@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,15 +18,10 @@
 package com.shub39.rush.app
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import com.shub39.rush.billing.PaywallPage
+import com.shub39.rush.BuildConfig
 import com.shub39.rush.shared.ui.navigation.RushNavDisplay
 
 @Composable
 fun App() {
-    RushNavDisplay(
-        paywall = { isProUser, onDismissRequest ->
-            PaywallPage(isProUser = isProUser, onDismissRequest = onDismissRequest)
-        }
-    )
+    RushNavDisplay(versionName = BuildConfig.VERSION_NAME)
 }

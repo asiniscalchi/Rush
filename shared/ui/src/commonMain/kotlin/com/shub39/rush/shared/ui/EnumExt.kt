@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,19 +18,10 @@
 package com.shub39.rush.shared.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialShapes
-import androidx.compose.material3.toShape
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import com.shub39.rush.shared.core.enums.AlbumArtShape
 import com.shub39.rush.shared.core.enums.AppTheme
 import com.shub39.rush.shared.core.enums.CardColors
-import com.shub39.rush.shared.core.enums.CardTheme
-import com.shub39.rush.shared.core.enums.CornerRadius
 import com.shub39.rush.shared.core.enums.Fonts
 import com.shub39.rush.shared.core.enums.LyricsAlignment
 import com.shub39.rush.shared.core.enums.LyricsBackground
@@ -49,18 +41,12 @@ fun SortOrder.toStringRes(): StringResource {
 
 fun LyricsBackground.toStringRes(): StringResource {
     return when (this) {
-        HYPNOTIC -> Res.string.hypnotic
         ALBUM_ART -> Res.string.blurred_art
         SOLID_COLOR -> Res.string.solid_color
-        WAVE -> Res.string.wave
-        GRADIENT -> Res.string.gradient
-        CURVE -> Res.string.curve
     }
 }
 
 expect val allBackgrounds: List<LyricsBackground>
-
-val audioDependentBackgrounds: List<LyricsBackground> = listOf(WAVE, GRADIENT, CURVE)
 
 fun PaletteStyle.toMPaletteStyle(): com.materialkolor.PaletteStyle {
     return when (this) {
@@ -116,27 +102,6 @@ fun CardColors.toStringRes(): StringResource {
     }
 }
 
-fun CardTheme.toStringRes(): StringResource {
-    return when (this) {
-        SPOTIFY -> Res.string.spotify
-        RUSHED -> Res.string.rushed
-        VERTICAL -> Res.string.vertical
-        COUPLET -> Res.string.couplet
-        ALBUM_ART -> Res.string.album_art
-        HYPNOTIC -> Res.string.hypnotic
-        QUOTE -> Res.string.quote
-        MESSY -> Res.string.messy
-        BRAT -> Res.string.brat
-    }
-}
-
-fun CornerRadius.toStringRes(): StringResource {
-    return when (this) {
-        DEFAULT -> Res.string.default_
-        ROUNDED -> Res.string.rounded
-    }
-}
-
 fun Fonts.toFullName(): String {
     return when (this) {
         SYSTEM_DEFAULT -> "System Default"
@@ -168,32 +133,5 @@ fun Fonts.toFontRes(): FontResource? {
         QUICKSAND -> Res.font.quicksand
         JOSH -> Res.font.jost // Josh is very important to us. He was almost declared dead...
         GOOGLE_SANS -> Res.font.google_sans_flex
-    }
-}
-
-@Composable
-fun AlbumArtShape.toMaterialShape(): Shape {
-    return when (this) {
-        CIRCLE -> MaterialShapes.Circle.toShape()
-        SUNNY -> MaterialShapes.Sunny.toShape()
-        VERY_SUNNY -> MaterialShapes.VerySunny.toShape()
-        SQUARE -> MaterialShapes.Square.toShape()
-        SLANTED -> MaterialShapes.Slanted.toShape()
-        ARCH -> MaterialShapes.Arch.toShape()
-        PILL -> MaterialShapes.Pill.toShape()
-        PENTAGON -> MaterialShapes.Pentagon.toShape()
-        GEM -> MaterialShapes.Gem.toShape()
-        COOKIE_4 -> MaterialShapes.Cookie4Sided.toShape()
-        COOKIE_6 -> MaterialShapes.Cookie6Sided.toShape()
-        COOKIE_9 -> MaterialShapes.Cookie9Sided.toShape()
-        COOKIE_12 -> MaterialShapes.Cookie12Sided.toShape()
-        CLOVER_4 -> MaterialShapes.Clover4Leaf.toShape()
-        CLOVER_8 -> MaterialShapes.Clover8Leaf.toShape()
-        GHOSTISH -> MaterialShapes.Ghostish.toShape()
-        FLOWER -> MaterialShapes.Flower.toShape()
-        SOFT_BURST -> MaterialShapes.SoftBurst.toShape()
-        PUFFY_DIAMOND -> MaterialShapes.PuffyDiamond.toShape()
-        BUN -> MaterialShapes.Bun.toShape()
-        RECTANGLE -> RoundedCornerShape(0.dp)
     }
 }

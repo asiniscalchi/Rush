@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -51,14 +52,6 @@ class OtherPreferencesImpl(private val datastore: DataStore<Preferences>) : Othe
         private val materialTheme = booleanPreferencesKey("material_theme")
         private val sortOrder = stringPreferencesKey("sort_order")
         private val selectedFont = stringPreferencesKey("font")
-        private val rushMode = booleanPreferencesKey("rush_mode_enabled")
-    }
-
-    override fun getRushModeFlow(): Flow<Boolean> =
-        datastore.data.map { preferences -> preferences[rushMode] == true }
-
-    override suspend fun updateRushMode(enabled: Boolean) {
-        datastore.edit { preferences -> preferences[rushMode] = enabled }
     }
 
     override fun getAppThemePrefFlow(): Flow<AppTheme> =

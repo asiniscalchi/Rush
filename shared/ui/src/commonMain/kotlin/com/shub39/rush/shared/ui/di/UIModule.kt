@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -28,7 +29,7 @@ import org.koin.core.annotation.Single
 class UIModule {
     /**
      * Application wide scope for the controllers that must keep running while the user navigates
-     * around (rush mode, the song session). View models must never use this scope.
+     * around (the song session). View models must never use this scope.
      */
     @Single
     fun provideAppScope(): CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,33 +22,20 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class ActionsStateTest {
-    private fun state(
-        fitToScreen: Boolean = true,
-        sync: Boolean = false,
-        selectedLines: Map<Int, String> = emptyMap(),
-    ) =
+    private fun state(fitToScreen: Boolean = true, selectedLines: Map<Int, String> = emptyMap()) =
         ActionsState(
             song = null,
             selectedLines = selectedLines,
             source = Sources.LRCLIB,
-            syncedAvailable = true,
-            sync = sync,
-            rushEnabled = false,
             fitToScreen = fitToScreen,
         )
 
     @Test
     fun canCompactMatchesEveryCombination() {
         for (fit in listOf(true, false)) {
-            for (sync in listOf(true, false)) {
-                for (lines in listOf(emptyMap(), mapOf(0 to "line"))) {
-                    val expected = fit && !sync && lines.isEmpty()
-                    assertEquals(
-                        expected,
-                        state(fit, sync, lines).canCompact,
-                        "fit=$fit sync=$sync lines=$lines",
-                    )
-                }
+            for (lines in listOf(emptyMap(), mapOf(0 to "line"))) {
+                val expected = fit && lines.isEmpty()
+                assertEquals(expected, state(fit, lines).canCompact, "fit=$fit lines=$lines")
             }
         }
     }

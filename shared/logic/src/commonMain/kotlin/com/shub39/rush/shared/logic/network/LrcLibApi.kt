@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -55,7 +56,7 @@ class LrcLibApi {
 
             defaultRequest {
                 url("https://lrclib.net")
-                header(HttpHeaders.UserAgent, "Rush (https://github.com/shub39/Rush)")
+                header(HttpHeaders.UserAgent, "Rush AS (https://github.com/asiniscalchi/Rush)")
             }
 
             expectSuccess = true

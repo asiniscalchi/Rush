@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -63,21 +64,9 @@ interface LyricsPagePreferences {
 
     suspend fun setFullScreen(pref: Boolean)
 
-    fun getMaxLinesFlow(): Flow<Int>
-
-    suspend fun updateMaxLines(newMaxLines: Int)
-
     fun getLyricsBackgroundFlow(): Flow<LyricsBackground>
 
     suspend fun updateLyricsBackground(background: LyricsBackground)
-
-    fun getBlurSynced(): Flow<Boolean>
-
-    suspend fun updateBlurSynced(pref: Boolean)
-
-    fun getExpressiveSyllablesPref(): Flow<Boolean>
-
-    suspend fun updateExpressiveSyllablesPref(pref: Boolean)
 
     fun getRomanizationEnabledFlow(): Flow<Boolean>
 

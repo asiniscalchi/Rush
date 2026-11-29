@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,32 +17,10 @@
  */
 package com.shub39.rush.shared.logic.database
 
-import androidx.room3.Room
 import androidx.room3.RoomDatabase
-import androidx.sqlite.driver.bundled.BundledSQLiteDriver
-import java.io.File
 import org.koin.core.annotation.Single
 
 @Single
 actual class DatabaseFactory {
-    actual fun create(): RoomDatabase.Builder<SongDatabase> {
-        val os = System.getProperty("os.name").lowercase()
-        val useHome = System.getProperty("user.home")
-        val appDataDir =
-            when {
-                os.contains("win") -> {
-                    val appData = System.getenv("APPDATA") ?: "$useHome\\AppData\\Roaming"
-                    File(appData, "Rush")
-                }
-                os.contains("mac") -> File(useHome, "Library/Application Support/Rush")
-                else -> File(useHome, ".local/share/Rush")
-            }
-        if (!appDataDir.exists()) {
-            appDataDir.mkdirs()
-        }
-        val dbFile = File(appDataDir, SongDatabase.DB_NAME)
-
-        return Room.databaseBuilder<SongDatabase>(dbFile.absolutePath)
-            .setDriver(BundledSQLiteDriver())
-    }
+    actual fun create(): RoomDatabase.Builder<SongDatabase> = TODO("JVM target is test-only")
 }

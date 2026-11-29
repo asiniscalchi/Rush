@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -27,13 +28,10 @@ expect class DatastoreFactory {
     fun getLyricsPagePreferencesDataStore(): DataStore<Preferences>
 
     fun getOtherPreferencesDataStore(): DataStore<Preferences>
-
-    fun getSharePagePreferencesDataStore(): DataStore<Preferences>
 }
 
 internal const val LYRICS_DATASTORE = "rush.lyrics.preferences_pb"
 internal const val OTHER_DATASTORE = "rush.other.preferences_pb"
-internal const val SHARE_DATASTORE = "rush.share.preferences_pb"
 
 fun createDataStore(producePath: () -> String): DataStore<Preferences> =
     PreferenceDataStoreFactory.createWithPath(produceFile = { producePath().toPath() })

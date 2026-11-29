@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,39 +19,13 @@ package com.shub39.rush.shared.logic.datastore
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import java.io.File
 import org.koin.core.annotation.Single
 
 @Single
 actual class DatastoreFactory {
-    private val os = System.getProperty("os.name").lowercase()
-    private val userHome = System.getProperty("user.home")
-    private val appDataDir =
-        when {
-            os.contains("win") -> {
-                val appData = System.getenv("APPDATA") ?: "$userHome\\AppData\\Roaming"
-                File(appData, "Rush")
-            }
-            os.contains("mac") -> File(userHome, "Library/Application Support/Rush")
-            else -> File(userHome, ".local/share/Rush")
-        }
+    actual fun getLyricsPagePreferencesDataStore(): DataStore<Preferences> =
+        TODO("JVM target is test-only")
 
-    init {
-        if (!appDataDir.exists()) appDataDir.mkdirs()
-    }
-
-    actual fun getLyricsPagePreferencesDataStore(): DataStore<Preferences> {
-        val dbFile = File(appDataDir, LYRICS_DATASTORE)
-        return createDataStore(producePath = { dbFile.absolutePath })
-    }
-
-    actual fun getOtherPreferencesDataStore(): DataStore<Preferences> {
-        val dbFile = File(appDataDir, OTHER_DATASTORE)
-        return createDataStore(producePath = { dbFile.absolutePath })
-    }
-
-    actual fun getSharePagePreferencesDataStore(): DataStore<Preferences> {
-        val dbFile = File(appDataDir, SHARE_DATASTORE)
-        return createDataStore(producePath = { dbFile.absolutePath })
-    }
+    actual fun getOtherPreferencesDataStore(): DataStore<Preferences> =
+        TODO("JVM target is test-only")
 }

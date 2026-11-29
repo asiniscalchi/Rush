@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -26,17 +27,9 @@ sealed interface Routes : NavKey {
         data object LyricsCustomisations : Lyrics
     }
 
-    sealed interface Share : Routes {
-        data object ShareRoot : Share
-
-        data object ShareEdit : Share
-    }
-
     data object Search : Routes
 
     data object Saved : Routes
-
-    data object Paywall : Routes
 
     sealed interface Settings : Routes {
         data object SettingsRoot : Settings
@@ -44,8 +37,6 @@ sealed interface Routes : NavKey {
         data object SettingsLookAndFeel : Settings
 
         data object SettingsBackup : Settings
-
-        data object SettingsChangelog : Settings
 
         data object SettingsAppInfo : Settings
     }
@@ -61,9 +52,6 @@ class TopLevelBackStack(startKey: Routes = Routes.Saved) {
             is Routes.Settings -> Routes.Settings::class
             Routes.Search -> Routes.Search::class
             Routes.Saved -> Routes.Saved::class
-            Routes.Paywall -> Routes.Paywall::class
-            Routes.Share.ShareRoot -> Routes.Share.ShareRoot::class
-            Routes.Share.ShareEdit -> Routes.Share.ShareEdit::class
         }
 
     fun isRouteOnTop(route: Routes): Boolean = backStack.lastOrNull() == route

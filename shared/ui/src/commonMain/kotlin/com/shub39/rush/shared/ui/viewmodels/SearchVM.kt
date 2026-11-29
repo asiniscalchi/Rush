@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,9 +19,7 @@ package com.shub39.rush.shared.ui.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.shub39.rush.shared.core.AnalyticsEvent
 import com.shub39.rush.shared.core.Result
-import com.shub39.rush.shared.core.interfaces.AnalyticsWrapper
 import com.shub39.rush.shared.core.interfaces.SongRepository
 import com.shub39.rush.shared.ui.errorStringRes
 import com.shub39.rush.shared.ui.searchsheet.SearchSheetAction
@@ -37,15 +36,11 @@ import kotlinx.coroutines.launch
 import org.koin.core.annotation.KoinViewModel
 import org.koin.core.annotation.Provided
 
-/**
- * The search sheet: query in, results out. It no longer knows anything about rush mode, playback or
- * loading lyrics — picking a result delegates to [SessionController].
- */
+/** Runs searches and delegates loading the selected song to [SessionController]. */
 @KoinViewModel
 class SearchVM(
     private val sessionController: SessionController,
     @Provided private val repo: SongRepository,
-    @Provided private val analytics: AnalyticsWrapper,
 ) : ViewModel() {
     private val _state = MutableStateFlow(SearchSheetState())
     val state = _state
@@ -54,7 +49,6 @@ class SearchVM(
     private val query = MutableStateFlow("")
 
     init {
-        analytics.trackEvent(AnalyticsEvent.SEARCH_OPENED, emptyMap())
         observeQuery()
     }
 

@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -70,7 +71,6 @@ kotlin {
             implementation(libs.kotlinx.serialization.json)
 
             implementation(libs.materialkolor)
-            implementation(libs.zoomable)
             implementation(libs.landscapist.coil)
             implementation(libs.landscapist.placeholder)
             implementation(libs.colorpicker.compose)
@@ -82,10 +82,6 @@ kotlin {
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.koin.compose.viewmodel.navigation)
             implementation(libs.koin.annotations)
-        }
-        androidMain.dependencies {
-            implementation(projects.androidLibs.visualizerHelper)
-            implementation(libs.accompanist.permissions)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

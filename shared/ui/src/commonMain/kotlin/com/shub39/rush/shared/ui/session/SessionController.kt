@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,13 +17,11 @@
  */
 package com.shub39.rush.shared.ui.session
 
-import com.shub39.rush.shared.core.AnalyticsEvent
 import com.shub39.rush.shared.core.Result
 import com.shub39.rush.shared.core.SourceError
 import com.shub39.rush.shared.core.dataclasses.SearchResult
 import com.shub39.rush.shared.core.dataclasses.SongUi
 import com.shub39.rush.shared.core.enums.Sources
-import com.shub39.rush.shared.core.interfaces.AnalyticsWrapper
 import com.shub39.rush.shared.core.interfaces.CorrectionSearchResult
 import com.shub39.rush.shared.core.interfaces.PaletteGenerator
 import com.shub39.rush.shared.core.interfaces.SongRepository
@@ -43,15 +42,14 @@ import org.koin.core.annotation.Single
 /**
  * The single owner of the song the app is currently showing.
  *
- * Every screen (lyrics, saved, share) reads [state] instead of keeping its own copy, so there is
- * exactly one place that decides what "the loaded song" means. Runs on an application scoped
- * coroutine scope so a load survives navigation.
+ * Every screen (lyrics, saved) reads [state] instead of keeping its own copy, so there is exactly
+ * one place that decides what "the loaded song" means. Runs on an application scoped coroutine
+ * scope so a load survives navigation.
  */
 @Single
 class SessionController(
     private val repo: SongRepository,
     private val paletteGenerator: PaletteGenerator,
-    private val analytics: AnalyticsWrapper,
     private val scope: CoroutineScope,
 ) {
     private val _state = MutableStateFlow(SessionState())
@@ -65,9 +63,9 @@ class SessionController(
      *
      * @return `true` when the song was loaded and is now in [state].
      */
-    suspend fun loadSaved(id: Long, origin: String = "saved", autoSync: Boolean = false): Boolean =
+    suspend fun loadSaved(id: Long): Boolean =
         loadMutex.withLock {
-            val request = beginLoad(loadingLabel = "", autoSync = autoSync)
+            val request = beginLoad(loadingLabel = "")
 
             val song =
                 try {
@@ -77,8 +75,7 @@ class SessionController(
                     return@withLock false
                 }
 
-            trackOpened(song, origin)
-            succeedLoad(request, song, autoSync)
+            succeedLoad(request, song)
             true
         }
 
@@ -87,13 +84,9 @@ class SessionController(
      *
      * @return `true` when the song was loaded and is now in [state].
      */
-    suspend fun loadRemote(
-        result: SearchResult,
-        origin: String = "online_search",
-        autoSync: Boolean = false,
-    ): Boolean =
+    suspend fun loadRemote(result: SearchResult): Boolean =
         loadMutex.withLock {
-            val request = beginLoad("${result.title} - ${result.artist}", autoSync)
+            val request = beginLoad("${result.title} - ${result.artist}")
 
             when (val fetched = repo.fetchSong(result)) {
                 is Result.Error -> {
@@ -104,9 +97,7 @@ class SessionController(
                 is Result.Success -> {
                     val song = fetched.data.toSongUi()
 
-                    trackOpened(song, origin)
-                    trackFetched(song)
-                    succeedLoad(request, song, autoSync)
+                    succeedLoad(request, song)
 
                     return@withLock true
                 }
@@ -139,33 +130,19 @@ class SessionController(
         }
     }
 
-    /** Replaces the plain/synced lyrics of a saved song with a user picked correction. */
+    /** Applies a user-selected lyrics correction to a saved song. */
     fun correctLyrics(id: Long, searchResult: CorrectionSearchResult) {
         scope.launch {
             repo.correctLyrics(id, searchResult)
 
             val song = repo.getSong(id).toSongUi()
 
-            analytics.trackEvent(
-                AnalyticsEvent.LYRICS_CORRECTED,
-                mapOf("title" to song.title, "artists" to song.artists),
-            )
-
-            _state.update {
-                it.copy(
-                    song = song,
-                    syncedAvailable = song.syncedLyrics != null || song.ttmlLyrics != null,
-                )
-            }
+            _state.update { it.copy(song = song) }
         }
     }
 
     fun selectSource(source: Sources) {
         _state.update { it.copy(source = source, selectedLines = emptyMap()) }
-    }
-
-    fun setSync(sync: Boolean) {
-        _state.update { it.copy(sync = sync) }
     }
 
     fun setSelectedLines(lines: Map<Int, String>) {
@@ -180,7 +157,7 @@ class SessionController(
         }
     }
 
-    private fun beginLoad(loadingLabel: String, autoSync: Boolean): Long {
+    private fun beginLoad(loadingLabel: String): Long {
         this.requestId += 1
 
         _state.update {
@@ -195,7 +172,7 @@ class SessionController(
         return this.requestId
     }
 
-    private fun succeedLoad(request: Long, song: SongUi, autoSync: Boolean) {
+    private fun succeedLoad(request: Long, song: SongUi) {
         if (request != requestId) return
 
         _state.update {
@@ -205,8 +182,6 @@ class SessionController(
                 loadingLabel = "",
                 error = null,
                 source = if (song.lyrics.isNotEmpty()) Sources.LRCLIB else Sources.GENIUS,
-                syncedAvailable = song.syncedLyrics != null || song.ttmlLyrics != null,
-                sync = autoSync && (song.syncedLyrics != null || song.ttmlLyrics != null),
                 selectedLines = emptyMap(),
             )
         }
@@ -222,19 +197,5 @@ class SessionController(
                 error = SessionError(errorStringRes(error), debug),
             )
         }
-    }
-
-    private fun trackOpened(song: SongUi, origin: String) {
-        analytics.trackEvent(
-            AnalyticsEvent.LYRICS_OPENED,
-            mapOf("title" to song.title, "artists" to song.artists, "source" to origin),
-        )
-    }
-
-    private fun trackFetched(song: SongUi) {
-        analytics.trackEvent(
-            AnalyticsEvent.SONG_FETCHED,
-            mapOf("title" to song.title, "artists" to song.artists),
-        )
     }
 }

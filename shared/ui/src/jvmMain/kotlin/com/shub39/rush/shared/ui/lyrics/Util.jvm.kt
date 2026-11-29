@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,7 +18,5 @@
 package com.shub39.rush.shared.ui.lyrics
 
 import androidx.compose.runtime.Composable
-
-actual fun calculateGlowMultiplier(waveData: List<Byte>?): Float = 0f
 
 @Composable actual fun ManageSystemBars(fullscreen: Boolean) {}

@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026  Shubham Gorai
+ * Copyright (C) 2026  Alessandro Siniscalchi
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,9 +21,6 @@ import com.shub39.rush.shared.core.dataclasses.Song
 import com.shub39.rush.shared.core.enums.SortOrder
 
 sealed interface SavedPageAction {
-    data object OnToggleRushMode : SavedPageAction
-
-    data object OnRequestMediaAccess : SavedPageAction
 
     data class OnDeleteSong(val song: Song) : SavedPageAction
 
