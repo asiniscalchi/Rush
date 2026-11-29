@@ -10,7 +10,6 @@
     <string name="delete_all">ลบเนื้อเพลงทั้งหมด</string>
     <string name="track">เพลง</string>
     <string name="artist">ศิลปิน</string>
-    <string name="max_lines">จำนวนบรรทัดสูงสุดที่จะแชร์</string>
     <string name="sort_title_asc">ชื่อเพลง (A-Z)</string>
     <string name="sort_title_desc">ชื่อเพลง (Z-A)</string>
     <string name="done">เสร็จสิ้น</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">เกิดข้อผิดพลาด</string>
     <string name="io_error">เครือข่ายขัดข้อง</string>
     <string name="unknown_error">เกิดข้อผิดพลาดขึ้น</string>
-    <string name="card_theme">ธีมการ์ด</string>
     <string name="card_color">สีการ์ด</string>
-    <string name="card_corners">มุมการ์ด</string>
     <string name="backup">สำรองข้อมูล</string>
     <string name="backup_info">นำเข้าหรือส่งออกข้อมูลของเนื้อเพลงที่บันทึกไว้</string>
     <string name="sort_date_added">เพิ่มล่าสุด</string>
@@ -47,11 +44,6 @@
     <string name="muted">ปิด</string>
     <string name="vibrant">ความสดใส</string>
     <string name="custom">กำหนดเอง</string>
-    <string name="spotify">ทั่วไป</string>
-    <string name="rushed">เร่งรีบ</string>
-    <string name="hypnotic">สะกดจิต</string>
-    <string name="rounded">ทำให้กลม</string>
-    <string name="default_">ค่าเริ่มต้น</string>
     <string name="material_theme">ธีม Material</string>
     <string name="material_theme_desc">ธีมตามวอลล์เปเปอร์ของคุณ</string>
     <string name="font">เลือกฟอนต์ของแอป</string>
@@ -71,12 +63,6 @@
     <string name="font_size">ขนาดตัวอักษร</string>
     <string name="line_height">ความสูงของบรรทัด</string>
     <string name="letter_spacing">ระยะห่างระหว่างตัวอักษร</string>
-    <string name="vertical">แนวตั้ง</string>
-    <string name="quote">คำ</string>
-    <string name="couplet">บทกลอน</string>
-    <string name="messy">ยุ่งเหยิง</string>
-    <string name="album_art">เพียงแค่ศิลปะ</string>
-    <string name="album_art_shape">รูปทรงของภาพปกอัลบั้ม</string>
     <string name="blurred_art">เบลอรูปภาพ</string>
     <string name="solid_color">ทึบ</string>
     <string name="lyrics_background">พื้นหลังของเนื้อเพลง</string>
@@ -87,7 +73,6 @@
     <string name="looks">หน้าตา</string>
     <string name="text">ข้อความ</string>
     <string name="others">อื่นๆ</string>
-    <string name="full_screen_share">แชร์ทั้งหน้าจอ</string>
     <string name="romanization">อักษรโรมัน</string>
     <string name="romanization_desc">แสดงเนื้อเพลงแบบโรมาไนซ์สำหรับภาษาญี่ปุ่น เกาหลี จีน ฮินดี ปัญจาบ และซีริลลิก</string>
     <string name="system_default">ค่าเริ่มต้นของระบบ</string>

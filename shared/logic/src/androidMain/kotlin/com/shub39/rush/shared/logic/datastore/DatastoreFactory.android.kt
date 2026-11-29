@@ -29,7 +29,4 @@ actual class DatastoreFactory(private val context: Context) {
 
     actual fun getOtherPreferencesDataStore(): DataStore<Preferences> =
         createDataStore(producePath = { context.filesDir.resolve(OTHER_DATASTORE).absolutePath })
-
-    actual fun getSharePagePreferencesDataStore(): DataStore<Preferences> =
-        createDataStore(producePath = { context.filesDir.resolve(SHARE_DATASTORE).absolutePath })
 }

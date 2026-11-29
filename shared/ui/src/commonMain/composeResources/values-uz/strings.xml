@@ -10,7 +10,6 @@
     <string name="delete_all">Barcha qo\'shiqlarni o\'chirish</string>
     <string name="track">trek</string>
     <string name="artist">Artist</string>
-    <string name="max_lines">Ulashish uchun maksimal qatorlar</string>
     <string name="sort_title_asc">Sarlavha (A-Z)</string>
     <string name="sort_title_desc">Sarlavha (Z-A)</string>
     <string name="done">Bajarildi</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">Tahlil xatosi</string>
     <string name="io_error">Tarmoq xatosi</string>
     <string name="unknown_error">Xatolik yuz berdi</string>
-    <string name="card_theme">Karta mavzusi</string>
     <string name="card_color">Karta ranglari</string>
-    <string name="card_corners">Karta burchaklari</string>
     <string name="backup">Zaxira nusxasi</string>
     <string name="backup_info">Saqlangan qo\'shiqlar ma\'lumotlar bazasini import qiling yoki eksport qiling</string>
     <string name="sort_date_added">Oxirgi qo\'shilgan</string>
@@ -49,11 +46,6 @@
     <string name="muted">Ovozsiz</string>
     <string name="vibrant">Jonli</string>
     <string name="custom">Maxsus</string>
-    <string name="spotify">Umumiy</string>
-    <string name="rushed">Shoshilinch</string>
-    <string name="hypnotic">Gipnoz</string>
-    <string name="rounded">Dumaloq</string>
-    <string name="default_">Standart</string>
     <string name="material_theme">Material mavzusi</string>
     <string name="material_theme_desc">Fon rasmingizga asoslangan mavzu</string>
     <string name="font">Ilova shriftini tanlang</string>
@@ -73,13 +65,6 @@
     <string name="font_size">Shrift hajmi</string>
     <string name="line_height">Chiziq balandligi</string>
     <string name="letter_spacing">Harflar oralig\'i</string>
-    <string name="vertical">Vertikal</string>
-    <string name="quote">Iqtibos</string>
-    <string name="couplet">Ikki misrali band</string>
-    <string name="messy">Tartibsiz</string>
-    <string name="brat">Erkatoy</string>
-    <string name="album_art">Faqat Art</string>
-    <string name="album_art_shape">Albom arti shakli</string>
     <string name="blurred_art">Xiralashgan art</string>
     <string name="solid_color">Qattiq</string>
     <string name="lyrics_background">Qo\'shiq matni fon</string>
@@ -89,7 +74,6 @@
     <string name="looks">Tashqi ko‘rinish</string>
     <string name="text">Matn</string>
     <string name="others">Boshqalar</string>
-    <string name="full_screen_share">To‘liq ekranli ulashish</string>
     <string name="romanization">Romanizatsiya</string>
     <string name="romanization_desc">Yapon, koreys, xitoy, hind, panjobi va kirill yozuvidagi tillar uchun matnlarning romanizatsiya qilingan (lotin harflaridagi) ko‘rinishini ko‘rsatish</string>
     <string name="system_default">Tizim standarti</string>
@@ -97,5 +81,4 @@
     <string name="hide_ui">Boshqaruv elementlarini yashirish</string>
     <string name="hide_ui_desc">5 soniyadan keyin qo\'shiq matni boshqaruv elementlarini yashirish</string>
     <string name="save">Saqlash</string>
-    <string name="share_card_limit">Ulashish kartalari (Share Cards) uchun ko‘pi bilan 6 ta qator tanlash mumkin</string>
 </resources>

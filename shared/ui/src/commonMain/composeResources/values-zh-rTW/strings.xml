@@ -10,7 +10,6 @@
     <string name="delete_all">刪除所有歌詞</string>
     <string name="track">曲目</string>
     <string name="artist">藝朮家</string>
-    <string name="max_lines">分享的最大行數</string>
     <string name="sort_title_asc">標題（A-Z）</string>
     <string name="sort_title_desc">標題（Z-A）</string>
     <string name="done">完成</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">解析錯誤</string>
     <string name="io_error">網路錯誤</string>
     <string name="unknown_error">發生錯誤</string>
-    <string name="card_theme">卡片主題</string>
     <string name="card_color">卡片色彩</string>
-    <string name="card_corners">卡片邊角</string>
     <string name="restore">還原</string>
     <string name="choose_file">選擇檔案</string>
     <string name="look_and_feel">外觀與風格</string>
@@ -51,10 +48,6 @@
     <string name="seed_color_desc">選擇顏色以生成調色盤</string>
     <string name="muted">柔和</string>
     <string name="vibrant">鮮豔</string>
-    <string name="spotify">通用</string>
-    <string name="rushed">快速</string>
-    <string name="hypnotic">催眠</string>
-    <string name="rounded">圓角</string>
     <string name="material_theme">Material主題</string>
     <string name="look_and_feel_info">以各種方式自訂應用程式</string>
     <string name="amoled_desc">在AMOLED顯示幕上提供最佳體驗</string>
@@ -66,17 +59,10 @@
     <string name="font">選擇應用程式字體</string>
     <string name="fullscreen">全螢幕視圖</string>
     <string name="fullscreen_desc">在歌詞頁面隱藏系統欄</string>
-    <string name="vertical">垂直</string>
-    <string name="quote">引用</string>
-    <string name="couplet">對句</string>
     <string name="export_info">將歌曲匯出到選定的檔案夾</string>
-    <string name="default_">預設</string>
     <string name="text_alignment">對齊方式</string>
     <string name="translate">翻譯</string>
     <string name="bmc">請作者喝杯咖啡</string>
-    <string name="messy">雜亂</string>
-    <string name="album_art">僅封面</string>
-    <string name="album_art_shape">專輯封面樣式</string>
     <string name="blurred_art">封面模糊</string>
     <string name="lyrics_background">歌词背景</string>
     <string name="copy_error">複製錯誤</string>
@@ -87,7 +73,6 @@
     <string name="looks">外觀</string>
     <string name="text">文本</string>
     <string name="others">其他</string>
-    <string name="full_screen_share">全屏分享</string>
     <string name="romanization">羅馬化</string>
     <string name="romanization_desc">顯示日語、韓語、漢語、印地語、旁遮普語和西里爾語言的羅馬化歌詞</string>
     <string name="system_default">系統預設</string>

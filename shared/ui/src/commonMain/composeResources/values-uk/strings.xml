@@ -10,7 +10,6 @@
     <string name="delete_all">Видалити всі тексти</string>
     <string name="track">трек</string>
     <string name="artist">виконавець</string>
-    <string name="max_lines">Максимальна кількість рядків при поширенні</string>
     <string name="sort_title_asc">Назва (А-Я)</string>
     <string name="sort_title_desc">Назва (Я-А)</string>
     <string name="done">Готово</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">Помилка парсингу</string>
     <string name="io_error">Помилка мережі</string>
     <string name="unknown_error">Сталася помилка</string>
-    <string name="card_theme">Тема Картки</string>
     <string name="card_color">Кольори Картки</string>
-    <string name="card_corners">Кути Картки</string>
     <string name="backup">Резервне копіювання</string>
     <string name="backup_info">Імпортувати або Експортувати базу даних збережених текстів</string>
     <string name="sort_date_added">Нещодавно додані</string>
@@ -45,11 +42,6 @@
     <string name="muted">Приглушений</string>
     <string name="vibrant">Яскравий</string>
     <string name="custom">Користувацький</string>
-    <string name="spotify">Загальний</string>
-    <string name="rushed">Rushed</string>
-    <string name="hypnotic">Гіпнотичний</string>
-    <string name="rounded">Закруглений</string>
-    <string name="default_">За замовчуванням</string>
     <string name="material_theme">Тема Material</string>
     <string name="material_theme_desc">Тема, заснована на встановленій шпалері</string>
     <string name="bmc">Купи мені каву</string>
@@ -71,14 +63,8 @@
     <string name="font_size">Розмір шрифту</string>
     <string name="line_height">Висота рядка</string>
     <string name="letter_spacing">Відстань між літерами</string>
-    <string name="vertical">Вертикальний</string>
-    <string name="quote">Цитата</string>
-    <string name="couplet">Куплет</string>
-    <string name="messy">Брудний</string>
     <string name="bmc_desc">Підтримайте мене пожертвою</string>
     <string name="translate_desc">Перекладіть Rush своєю мовою</string>
-    <string name="album_art">Тільки обкладинки</string>
-    <string name="album_art_shape">Форма обкладинки</string>
     <string name="blurred_art">Розмита обкладинка</string>
     <string name="solid_color">Суцільний</string>
     <string name="lyrics_background">Фон тексту</string>

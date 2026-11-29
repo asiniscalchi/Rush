@@ -10,7 +10,6 @@
     <string name="delete_all">Delete all lyrics</string>
     <string name="track">track</string>
     <string name="artist">artist</string>
-    <string name="max_lines">Maximum Lines to share</string>
     <string name="sort_title_asc">Title (A-Z)</string>
     <string name="sort_title_desc">Title (Z-A)</string>
     <string name="done">Done</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">Parse Error</string>
     <string name="io_error">Network Error</string>
     <string name="unknown_error">An Error occurred</string>
-    <string name="card_theme">Card Theme</string>
     <string name="card_color">Card Colors</string>
-    <string name="card_corners">Card Corners</string>
     <string name="backup">Backup</string>
     <string name="backup_info">Import or Export the database of saved lyrics</string>
     <string name="sort_date_added">Last added</string>
@@ -49,11 +46,6 @@
     <string name="muted">Muted</string>
     <string name="vibrant">Vibrant</string>
     <string name="custom">Custom</string>
-    <string name="spotify">Generic</string>
-    <string name="rushed">Rushed</string>
-    <string name="hypnotic">Hypnotic</string>
-    <string name="rounded">Rounded</string>
-    <string name="default_">Default</string>
     <string name="material_theme">Material Theme</string>
     <string name="material_theme_desc">Theme based on your wallpaper</string>
     <string name="font">Select app font</string>
@@ -73,13 +65,6 @@
     <string name="font_size">Font size</string>
     <string name="line_height">Line height</string>
     <string name="letter_spacing">Letter spacing</string>
-    <string name="vertical">Vertical</string>
-    <string name="quote">Quote</string>
-    <string name="couplet">Couplet</string>
-    <string name="messy">Messy</string>
-    <string name="brat">Brat</string>
-    <string name="album_art">Only Art</string>
-    <string name="album_art_shape">Album art shape</string>
     <string name="blurred_art">Blurred Art</string>
     <string name="solid_color">Solid</string>
     <string name="lyrics_background">Lyrics Background</string>
@@ -89,7 +74,6 @@
     <string name="looks">Looks</string>
     <string name="text">Text</string>
     <string name="others">Others</string>
-    <string name="full_screen_share">Full Screen Share</string>
     <string name="romanization">Romanization</string>
     <string name="romanization_desc">Show romanized lyrics for Japanese, Korean, Chinese, Hindi, Punjabi, and Cyrillic languages</string>
     <string name="system_default">System Default</string>
@@ -98,7 +82,6 @@
     <string name="hide_ui_desc">Hide lyrics controls after 5 seconds</string>
     <string name="fit_to_screen">Fit to screen</string>
     <string name="save">Save</string>
-    <string name="share_card_limit">Maximum of 6 lines can be selected for Share Cards</string>
     <string name="more_options">More options</string>
     <string name="copy">Copy</string>
     <string name="lrclib">LRCLIB</string>

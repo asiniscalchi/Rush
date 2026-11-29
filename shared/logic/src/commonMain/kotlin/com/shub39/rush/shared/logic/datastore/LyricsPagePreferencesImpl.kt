@@ -49,7 +49,6 @@ class LyricsPagePreferencesImpl(private val dataStore: DataStore<Preferences>) :
         private val fontSize = floatPreferencesKey("font_size")
         private val lineHeight = floatPreferencesKey("line_height")
         private val letterSpacing = floatPreferencesKey("letter_spacing")
-        private val maxLines = intPreferencesKey("max_lines")
         private val fullscreen = booleanPreferencesKey("fullscreen")
         private val lyricsBackground = stringPreferencesKey("lyrics_background")
         private val romanizationEnabled = booleanPreferencesKey("romanization_enabled")
@@ -79,7 +78,6 @@ class LyricsPagePreferencesImpl(private val dataStore: DataStore<Preferences>) :
                     lyricsBackground =
                         valueOfOrNull(prefs[lyricsBackground] ?: LyricsBackground.SOLID_COLOR.name)
                             ?: LyricsBackground.SOLID_COLOR,
-                    maxLines = prefs[maxLines] ?: 6,
                     cardBackground = prefs[cardBackground] ?: Color.Black.toArgb(),
                     cardContent = prefs[cardContent] ?: Color.White.toArgb(),
                     fullscreen = prefs[fullscreen] == true,
@@ -88,13 +86,6 @@ class LyricsPagePreferencesImpl(private val dataStore: DataStore<Preferences>) :
                     fitToScreen = prefs[fitToScreen] ?: false,
                 )
             }
-
-    override fun getMaxLinesFlow(): Flow<Int> =
-        dataStore.data.map { preferences -> preferences[maxLines] ?: 6 }
-
-    override suspend fun updateMaxLines(newMaxLines: Int) {
-        dataStore.edit { settings -> settings[maxLines] = newMaxLines }
-    }
 
     override fun getLyricsBackgroundFlow(): Flow<LyricsBackground> =
         dataStore.data.map {

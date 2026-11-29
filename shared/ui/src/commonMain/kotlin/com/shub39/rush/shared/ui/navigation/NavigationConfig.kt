@@ -27,12 +27,6 @@ sealed interface Routes : NavKey {
         data object LyricsCustomisations : Lyrics
     }
 
-    sealed interface Share : Routes {
-        data object ShareRoot : Share
-
-        data object ShareEdit : Share
-    }
-
     data object Search : Routes
 
     data object Saved : Routes
@@ -60,8 +54,6 @@ class TopLevelBackStack(startKey: Routes = Routes.Saved) {
             is Routes.Settings -> Routes.Settings::class
             Routes.Search -> Routes.Search::class
             Routes.Saved -> Routes.Saved::class
-            Routes.Share.ShareRoot -> Routes.Share.ShareRoot::class
-            Routes.Share.ShareEdit -> Routes.Share.ShareEdit::class
         }
 
     fun isRouteOnTop(route: Routes): Boolean = backStack.lastOrNull() == route

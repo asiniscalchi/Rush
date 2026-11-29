@@ -9,7 +9,6 @@
     <string name="delete_all">Obriši sve tekstove</string>
     <string name="track">pesma</string>
     <string name="artist">autor</string>
-    <string name="max_lines">Maksimalno linija za slanje</string>
     <string name="sort_title_asc">Naslov (A-Z)</string>
     <string name="sort_title_desc">Naslov (Z-A)</string>
     <string name="done">Završeno</string>
@@ -20,9 +19,7 @@
     <string name="parse_error">Greška raščlanjivanja</string>
     <string name="io_error">Greška mreže</string>
     <string name="unknown_error">Desila se greška</string>
-    <string name="card_theme">Tema kartice</string>
     <string name="card_color">Boje kartice</string>
-    <string name="card_corners">Uglovi kartice</string>
     <string name="backup">Bekap</string>
     <string name="backup_info">Uvezi ili izvezi bazu sačuvanih tekstova</string>
     <string name="sort_date_added">Poslednje dodato</string>
@@ -46,11 +43,6 @@
     <string name="muted">Utišano</string>
     <string name="vibrant">Jarko</string>
     <string name="custom">Prilagođeno</string>
-    <string name="spotify">Generično</string>
-    <string name="rushed">Rushovano</string>
-    <string name="hypnotic">Hipnotičko</string>
-    <string name="rounded">Okruglo</string>
-    <string name="default_">Podrazumevano</string>
     <string name="material_theme">Materijalna tema</string>
     <string name="material_theme_desc">Tema na osnovu tvoje pozadine</string>
     <string name="font">Izaberi font aplikacije</string>
@@ -70,12 +62,6 @@
     <string name="font_size">Veličina fonta</string>
     <string name="line_height">Visina linije</string>
     <string name="letter_spacing">Razmak između slova</string>
-    <string name="vertical">Vertikalno</string>
-    <string name="quote">Citat</string>
-    <string name="couplet">Distih</string>
-    <string name="messy">Neuredno</string>
-    <string name="album_art">Samo omot</string>
-    <string name="album_art_shape">Oblik omota albuma</string>
     <string name="blurred_art">Zamagljen omot</string>
     <string name="solid_color">Jednobojno</string>
     <string name="lyrics_background">Pozadina teksta</string>

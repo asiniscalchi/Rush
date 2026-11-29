@@ -46,15 +46,12 @@ import com.shub39.rush.shared.ui.setting.section.BackupPage
 import com.shub39.rush.shared.ui.setting.section.Changelog
 import com.shub39.rush.shared.ui.setting.section.LookAndFeelPage
 import com.shub39.rush.shared.ui.setting.section.SettingRootPage
-import com.shub39.rush.shared.ui.share.SharePage
-import com.shub39.rush.shared.ui.share.component.SharePageEdit
 import com.shub39.rush.shared.ui.theme.RushTheme
 import com.shub39.rush.shared.ui.viewmodels.GlobalVM
 import com.shub39.rush.shared.ui.viewmodels.LyricsVM
 import com.shub39.rush.shared.ui.viewmodels.SavedVM
 import com.shub39.rush.shared.ui.viewmodels.SearchVM
 import com.shub39.rush.shared.ui.viewmodels.SettingsVM
-import com.shub39.rush.shared.ui.viewmodels.ShareVM
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -71,8 +68,6 @@ fun RushNavDisplay(modifier: Modifier = Modifier) {
         remember(windowSizeClass) { TwoPaneSceneStrategy<NavKey>(windowSizeClass) }
     val listDetailStrategy =
         remember(windowSizeClass) { ListDetailSceneStrategy<NavKey>(windowSizeClass) }
-    val editSheetStrategy =
-        remember(windowSizeClass) { EditScreenSceneStrategy<NavKey>(windowSizeClass) }
 
     RushTheme(theme = globalState.theme) {
         SharedTransitionLayout(modifier = modifier.background(MaterialTheme.colorScheme.surface)) {
@@ -82,12 +77,7 @@ fun RushNavDisplay(modifier: Modifier = Modifier) {
                     sharedTransitionScope = this,
                     onBack = { topLevelBackStack.removeLast() },
                     sceneStrategies =
-                        listOf(
-                            bottomSheetStrategy,
-                            twoPaneSceneStrategy,
-                            listDetailStrategy,
-                            editSheetStrategy,
-                        ),
+                        listOf(bottomSheetStrategy, twoPaneSceneStrategy, listDetailStrategy),
                     entryProvider =
                         entryProvider {
                             entry<Routes.Search>(
@@ -140,7 +130,6 @@ fun RushNavDisplay(modifier: Modifier = Modifier) {
                                                 Routes.Lyrics.LyricsCustomisations
                                             )
                                         },
-                                        onShare = { topLevelBackStack.add(Routes.Share.ShareRoot) },
                                         action = viewModel::onAction,
                                         state = state,
                                         isCustomisationsOpened =
@@ -151,44 +140,6 @@ fun RushNavDisplay(modifier: Modifier = Modifier) {
                                             topLevelBackStack.addTopLevel(Routes.Search)
                                         },
                                     )
-                                }
-                            }
-
-                            entry<Routes.Share.ShareRoot>(
-                                metadata = EditScreenScene.mainPane() + verticalTransitionMetadata()
-                            ) {
-                                CompositionLocalProvider(
-                                    LocalAnimatedVisibilityScope provides
-                                        LocalNavAnimatedContentScope.current
-                                ) {
-                                    val viewModel = koinViewModel<ShareVM>()
-                                    val state by viewModel.state.collectAsStateWithLifecycle()
-
-                                    SharePage(
-                                        onDismiss = { topLevelBackStack.removeLast() },
-                                        state = state,
-                                        onAction = viewModel::onAction,
-                                        onOpenEdit = {
-                                            topLevelBackStack.add(Routes.Share.ShareEdit)
-                                        },
-                                        isEditing =
-                                            topLevelBackStack.isRouteOnTop(Routes.Share.ShareEdit),
-                                    )
-                                }
-                            }
-
-                            entry<Routes.Share.ShareEdit>(
-                                metadata =
-                                    EditScreenScene.editPane() + horizontalTransitionMetadata()
-                            ) {
-                                CompositionLocalProvider(
-                                    LocalAnimatedVisibilityScope provides
-                                        LocalNavAnimatedContentScope.current
-                                ) {
-                                    val viewModel = koinViewModel<ShareVM>()
-                                    val state by viewModel.state.collectAsStateWithLifecycle()
-
-                                    SharePageEdit(state = state, onAction = viewModel::onAction)
                                 }
                             }
 

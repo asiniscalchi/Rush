@@ -10,7 +10,6 @@
     <string name="delete_all">پاک‌کردن همه متن ترانه‌ها</string>
     <string name="track">ترانه</string>
     <string name="artist">هنرمند</string>
-    <string name="max_lines">بیشینه خطوط برای هم‌رسانی</string>
     <string name="sort_title_asc">نام (A-Z)</string>
     <string name="sort_title_desc">نام (Z-A)</string>
     <string name="done">انجام شد</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">خطای تجزیه</string>
     <string name="io_error">خطای شبکه</string>
     <string name="unknown_error">خطایی رخ داد</string>
-    <string name="card_theme">پوسته کارت</string>
     <string name="card_color">رنگ کارت</string>
-    <string name="card_corners">گوشه‌های کارت</string>
     <string name="backup">پشتیبان گیری</string>
     <string name="backup_info">وارد یا صادر کردن پایگاه داده متن ترانه‌های ذخیره شده</string>
     <string name="sort_date_added">آخرین افزودهه</string>
@@ -47,11 +44,6 @@
     <string name="muted">بیصدا</string>
     <string name="vibrant">لرزش</string>
     <string name="custom">سفارشی</string>
-    <string name="spotify">عمومی</string>
-    <string name="rushed">عجله‌ای شد</string>
-    <string name="hypnotic">هیپنوتیزم کننده</string>
-    <string name="rounded">گرد شده</string>
-    <string name="default_">پیش‌فرض</string>
     <string name="material_theme">پوسته متریال</string>
     <string name="material_theme_desc">پوسته بر اساس کاغذ دیواری شما</string>
     <string name="font">انتخاب قلم برنامه</string>
@@ -71,12 +63,6 @@
     <string name="font_size">اندازه قلم</string>
     <string name="line_height">ارتفاع خط</string>
     <string name="letter_spacing">فاصله متن‌ها</string>
-    <string name="vertical">عمودی</string>
-    <string name="quote">نقل قول</string>
-    <string name="couplet">دوبیتی</string>
-    <string name="messy">نامرتب</string>
-    <string name="album_art">فقط تصویر</string>
-    <string name="album_art_shape">شکل جلد آلبوم</string>
     <string name="blurred_art">تصویر محو</string>
     <string name="solid_color">جامد</string>
     <string name="lyrics_background">پس‌زمینه اشعار</string>
@@ -87,7 +73,6 @@
     <string name="looks">ظاهر</string>
     <string name="text">متن</string>
     <string name="others">باقی</string>
-    <string name="full_screen_share">اشتراک گذاری تمام صفحه</string>
     <string name="romanization">لاتین سازی</string>
     <string name="romanization_desc">نمایش متون لاتین شده برای زبان‌های ژاپنی، کره‌ای، چینی، هندی، پنجابی و سیریلیک</string>
     <string name="system_default">پیشفرض</string>

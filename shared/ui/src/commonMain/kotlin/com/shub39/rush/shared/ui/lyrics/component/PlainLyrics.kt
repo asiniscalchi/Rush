@@ -229,12 +229,7 @@ private fun PlainLyricsList(
                     onClick = {
                         action(
                             LyricsPageAction.OnChangeSelectedLines(
-                                updateSelectedLines(
-                                    state.selectedLines,
-                                    it.key,
-                                    it.value,
-                                    state.maxLines,
-                                )
+                                updateSelectedLines(state.selectedLines, it.key, it.value)
                             )
                         )
 

@@ -78,9 +78,6 @@ data class LyricsPageState(
     val lyricsBackground: LyricsBackground
         get() = prefs.lyricsBackground
 
-    val maxLines: Int
-        get() = prefs.maxLines
-
     val mCardBackground: Int
         get() = prefs.cardBackground
 

@@ -10,7 +10,6 @@
     <string name="delete_all">Usuń wszystkie teksty piosenek</string>
     <string name="track">Utwór</string>
     <string name="artist">Wykonawca</string>
-    <string name="max_lines">Maksymalna ilość wierszy do udostępnienia</string>
     <string name="sort_title_asc">Tytuł (od A do Z)</string>
     <string name="sort_title_desc">Tytuł (od Z do A)</string>
     <string name="done">Gotowe</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">Błąd analizy</string>
     <string name="io_error">Błąd sieci</string>
     <string name="unknown_error">Wystąpił błąd</string>
-    <string name="card_theme">Motyw Karty</string>
     <string name="card_color">Kolory Karty</string>
-    <string name="card_corners">Rogi Karty</string>
     <string name="backup">Kopia zapasowa</string>
     <string name="backup_info">Importuj lub Eksportuj bazę danych z zapisanymi tekstami piosenek</string>
     <string name="sort_date_added">Ostatnio dodane</string>
@@ -47,11 +44,6 @@
     <string name="muted">Wyciszony</string>
     <string name="vibrant">Żywy</string>
     <string name="custom">Niestandardowy</string>
-    <string name="spotify">Typowy</string>
-    <string name="rushed">Pospieszny</string>
-    <string name="hypnotic">Hipnotyzujący</string>
-    <string name="rounded">Zaokrąglony</string>
-    <string name="default_">Domyślny</string>
     <string name="material_theme">Motyw Materiału</string>
     <string name="material_theme_desc">Motyw bazowany na twojej tapecie</string>
     <string name="font">Wybierz czcionkę aplikacji</string>
@@ -70,23 +62,16 @@
     <string name="font_size">Rozmiar czcionki</string>
     <string name="line_height">Wysokość wiersza</string>
     <string name="letter_spacing">Odstęp między literami</string>
-    <string name="vertical">Pionowy</string>
     <string name="lyrics_background">Tło tekstu piosenki</string>
     <string name="whats_changed">Co się zmieniło</string>
     <string name="text">Tekst</string>
     <string name="others">Inne</string>
     <string name="loading_genius">Wczytywanie tekstu piosenki z Genius</string>
-    <string name="quote">Cytat</string>
-    <string name="couplet">Dwuwiersz</string>
-    <string name="messy">Nieuporządkowany</string>
-    <string name="album_art">Tylko okładka</string>
-    <string name="album_art_shape">Kształt okładki albumu</string>
     <string name="blurred_art">Rozmazana okładka</string>
     <string name="solid_color">Stały</string>
     <string name="copy_error">Błąd kopiowania</string>
     <string name="changelog">Lista zmian</string>
     <string name="looks">Wygląd</string>
-    <string name="full_screen_share">Pełnoekranowe udostępnianie</string>
     <string name="romanization">Transkrypcja</string>
     <string name="romanization_desc">Pokazuj transkrypcję tekstów piosenek dla Japońskiego, Koreańskiego, Chińskiego, Hindi, Punjabi i Cyrylicy</string>
     <string name="bmc_desc">Wspomórz mnie robiąc małą wpłatę</string>
@@ -96,7 +81,5 @@
     <string name="hide_ui">Ukryj kontrolki</string>
     <string name="hide_ui_desc">Ukryj kontrolki tekstu utworu po 5 sekundach</string>
     <string name="save">Zapisz</string>
-    <string name="share_card_limit">Można wybrać maksymalnie 6 linii do kart udostępniania</string>
-    <string name="brat">Nicpoń</string>
     <string name="fit_to_screen">Dopasuj do ekranu</string>
 </resources>

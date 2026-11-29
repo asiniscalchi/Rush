@@ -35,10 +35,6 @@ actual class DatastoreFactory {
         return getDatastore(OTHER_DATASTORE)
     }
 
-    actual fun getSharePagePreferencesDataStore(): DataStore<Preferences> {
-        return getDatastore(SHARE_DATASTORE)
-    }
-
     @OptIn(ExperimentalForeignApi::class)
     private fun getDatastore(fileName: String): DataStore<Preferences> {
         return createDataStore {

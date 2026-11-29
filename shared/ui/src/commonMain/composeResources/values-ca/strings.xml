@@ -10,7 +10,6 @@
     <string name="delete_all">Elimina totes les lletres</string>
     <string name="track">cançó</string>
     <string name="artist">artista</string>
-    <string name="max_lines">Màxim de línies per compartir</string>
     <string name="sort_title_asc">Títol (A-Z)</string>
     <string name="sort_title_desc">Títol (Z-A)</string>
     <string name="done">Fet</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">Error d\'anàlisi</string>
     <string name="io_error">Error de xarxa</string>
     <string name="unknown_error">S\'ha produït un error</string>
-    <string name="card_theme">Tema de la targeta</string>
     <string name="card_color">Colors de la targeta</string>
-    <string name="card_corners">Cantonades de la targeta</string>
     <string name="backup">Còpia de seguretat</string>
     <string name="backup_info">Importa o exporta la base de dades de lletres desades</string>
     <string name="sort_date_added">Afegides recentment</string>
@@ -49,11 +46,6 @@
     <string name="muted">Apagat</string>
     <string name="vibrant">Viu</string>
     <string name="custom">Personalitzat</string>
-    <string name="spotify">Genèric</string>
-    <string name="rushed">Afanyat</string>
-    <string name="hypnotic">Hipnòtic</string>
-    <string name="rounded">Arrodonit</string>
-    <string name="default_">Predeterminat</string>
     <string name="material_theme">Tema Material</string>
     <string name="material_theme_desc">Tema basat en el teu fons de pantalla</string>
     <string name="font">Selecciona la font de l\'aplicació</string>
@@ -73,12 +65,6 @@
     <string name="font_size">Mida de la font</string>
     <string name="line_height">Alçada de línia</string>
     <string name="letter_spacing">Espaiat entre lletres</string>
-    <string name="vertical">Vertical</string>
-    <string name="quote">Cita</string>
-    <string name="couplet">Estrofa</string>
-    <string name="messy">Desordenat</string>
-    <string name="album_art">Només portada</string>
-    <string name="album_art_shape">Forma de la portada de l\'àlbum</string>
     <string name="blurred_art">Portada difuminada</string>
     <string name="solid_color">Sòlid</string>
     <string name="lyrics_background">Fons de les lletres</string>
@@ -88,7 +74,6 @@
     <string name="looks">Aspecte</string>
     <string name="text">Text</string>
     <string name="others">Altres</string>
-    <string name="full_screen_share">Compartició a pantalla completa</string>
     <string name="romanization">Romanització</string>
     <string name="romanization_desc">Mostra les lletres romanitzades per a japonès, coreà, xinès, hindi, panjabi i llengües ciríl·liques</string>
     <string name="system_default">Predeterminat del sistema</string>

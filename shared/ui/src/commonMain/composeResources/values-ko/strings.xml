@@ -9,7 +9,6 @@
     <string name="search">가사 검색</string>
     <string name="track">트랙</string>
     <string name="artist">아티스트</string>
-    <string name="max_lines">최대 공유 줄 수</string>
     <string name="sort_title_asc">제목 ­­­­(A-Z)</string>
     <string name="sort_title_desc">제목 (Z-A)</string>
     <string name="done">완료</string>
@@ -20,9 +19,7 @@
     <string name="parse_error">구문 분석 오류</string>
     <string name="io_error">네트워크 오류</string>
     <string name="unknown_error">오류가 발생했습니다</string>
-    <string name="card_theme">카드 테마</string>
     <string name="card_color">카드 색상</string>
-    <string name="card_corners">카드 모서리</string>
     <string name="backup">백업</string>
     <string name="backup_info">저장된 가사 데이터베이스를 가져오거나 내보내기</string>
     <string name="sort_date_added">최근 추가</string>
@@ -46,11 +43,6 @@
     <string name="muted">음소거됨</string>
     <string name="vibrant">선명함</string>
     <string name="custom">사용자 지정</string>
-    <string name="spotify">일반</string>
-    <string name="rushed">Rush 스타일</string>
-    <string name="hypnotic">최면 효과</string>
-    <string name="rounded">둥근 모서리</string>
-    <string name="default_">기본</string>
     <string name="material_theme">머티리얼 테마</string>
     <string name="material_theme_desc">배경화면을 기반으로 한 테마입니다</string>
     <string name="font">앱 글꼴 선택</string>
@@ -70,6 +62,4 @@
     <string name="font_size">글꼴 크기</string>
     <string name="line_height">선 높이</string>
     <string name="letter_spacing">글자 간격</string>
-    <string name="vertical">수직</string>
-    <string name="quote">따옴표</string>
 </resources>

@@ -10,7 +10,6 @@
     <string name="delete_all">Összes dalszöveg törlése</string>
     <string name="track">sáv</string>
     <string name="artist">Előadó</string>
-    <string name="max_lines">Megosztható vonalak maximális száma</string>
     <string name="sort_title_asc">Cím (A-Z)</string>
     <string name="sort_title_desc">Cím (Z-A)</string>
     <string name="done">Kész</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">Elemzési hiba</string>
     <string name="io_error">Hálózati hiba</string>
     <string name="unknown_error">Egy hiba lépett fel</string>
-    <string name="card_theme">Kártya téma</string>
     <string name="card_color">Kártya színek</string>
-    <string name="card_corners">Kártya sarkai</string>
     <string name="backup">Biztonsági mentés</string>
     <string name="backup_info">Mentett dalszövegek adatbázisának importálása vagy exportálása</string>
     <string name="sort_date_added">Utoljára hozzáadott</string>
@@ -47,11 +44,6 @@
     <string name="muted">Némítva</string>
     <string name="vibrant">Élénk</string>
     <string name="custom">Saját</string>
-    <string name="spotify">Általános</string>
-    <string name="rushed">Rushed</string>
-    <string name="hypnotic">Hipnotikus</string>
-    <string name="rounded">Lekerekített</string>
-    <string name="default_">Alapértelmezett</string>
     <string name="material_theme">Anyag téma</string>
     <string name="material_theme_desc">A háttérképeden alapuló téma</string>
     <string name="font">Válassza ki az alkalmazás betűtípusát</string>
@@ -71,8 +63,4 @@
     <string name="font_size">Betűméret</string>
     <string name="line_height">Vonalmagasság</string>
     <string name="letter_spacing">Betűköz</string>
-    <string name="vertical">Függőleges</string>
-    <string name="quote">Idézet</string>
-    <string name="couplet">Kuplé</string>
-    <string name="messy">Rendetlen</string>
 </resources>

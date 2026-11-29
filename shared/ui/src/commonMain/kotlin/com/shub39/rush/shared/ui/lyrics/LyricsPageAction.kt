@@ -27,8 +27,6 @@ sealed interface LyricsPageAction {
 
     data class OnChangeLyricsBackground(val background: LyricsBackground) : LyricsPageAction
 
-    data class OnMaxLinesChange(val lines: Int) : LyricsPageAction
-
     data class OnFullscreenChange(val pref: Boolean) : LyricsPageAction
 
     data object OnCustomisationReset : LyricsPageAction

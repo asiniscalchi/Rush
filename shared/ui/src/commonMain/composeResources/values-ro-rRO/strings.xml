@@ -10,7 +10,6 @@
     <string name="delete_all">Șterge toate versurile</string>
     <string name="track">piesa</string>
     <string name="artist">artist</string>
-    <string name="max_lines">Număr maxim de rânduri pentru partajare</string>
     <string name="sort_title_asc">Titlu (A-Z)</string>
     <string name="sort_title_desc">Titlu (Z-A)</string>
     <string name="done">Finalizat</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">Eroare de analiză</string>
     <string name="io_error">Eroare de rețea</string>
     <string name="unknown_error">A apărut o eroare</string>
-    <string name="card_theme">Temă card</string>
     <string name="card_color">Culori card</string>
-    <string name="card_corners">Colțuri card</string>
     <string name="backup">Backup</string>
     <string name="backup_info">Importă sau exportă baza de date cu versurile salvate</string>
     <string name="sort_date_added">Ultima adăugare</string>
@@ -45,13 +42,8 @@
     <string name="muted">Pale</string>
     <string name="vibrant">Vibrant</string>
     <string name="custom">Personalizat</string>
-    <string name="rushed">Grăbit</string>
-    <string name="hypnotic">Hipnotic</string>
-    <string name="rounded">Rotunjit</string>
-    <string name="default_">Implicit</string>
     <string name="bmc">Cumpără-mi o cafea</string>
     <string name="translate">Traduce</string>
-    <string name="spotify">Generic</string>
     <string name="material_theme">Tema Material</string>
     <string name="font">Selectează fontul aplicației</string>
     <string name="loading_genius">Se încarcă versurile Genius</string>
@@ -71,9 +63,6 @@
     <string name="font_size">Mărimea fontului</string>
     <string name="line_height">Înălțimea liniei</string>
     <string name="letter_spacing">Spațierea literelor</string>
-    <string name="messy">Dezordonat</string>
-    <string name="album_art">Doar coperta albumului</string>
-    <string name="album_art_shape">Forma copertei albumului</string>
     <string name="blurred_art">Copertă blurată</string>
     <string name="solid_color">Solid</string>
     <string name="lyrics_background">Fundalul versurilor</string>
@@ -85,10 +74,6 @@
     <string name="others">Altele</string>
     <string name="romanization">Romanizare</string>
     <string name="romanization_desc">Arată versuri romanizate pentru limbile japoneză, coreeană, chineză, hindi, punjabi și cele chirilice</string>
-    <string name="vertical">Vertical</string>
-    <string name="quote">Citat</string>
-    <string name="couplet">Cuplet</string>
-    <string name="full_screen_share">Partajare în ecran complet</string>
     <string name="bmc_desc">Susține-mă făcând o mică donație</string>
     <string name="translate_desc">Traduceți Rush în limba dumneavoastră</string>
     <string name="system_default">Prestabilită de sistem</string>
@@ -96,5 +81,4 @@
     <string name="hide_ui">Ascunde controalele</string>
     <string name="hide_ui_desc">Ascunde controalele pentru versuri după 5 secunde</string>
     <string name="save">Salvați</string>
-    <string name="brat">Brat</string>
 </resources>

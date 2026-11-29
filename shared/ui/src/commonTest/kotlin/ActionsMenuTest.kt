@@ -69,7 +69,6 @@ class ActionsMenuTest {
                         action = { actions += it },
                         cardBackground = Color.Black,
                         cardContent = Color.White,
-                        onShare = {},
                         onEdit = { editClicks++ },
                         isCustomisationsOpened = isCustomisationsOpened,
                         allowCompact = allowCompact,
@@ -140,8 +139,12 @@ class ActionsMenuTest {
     fun notCompactWithSelectedLines() = runComposeUiTest {
         setActions(state(selectedLines = mapOf(0 to "line")))
 
-        assertDisplayed("Open Palette", "Copy", "Share", getString(Res.string.clear_selection))
-        assertDoesNotExist(getString(Res.string.more_options), getString(Res.string.fit_to_screen))
+        assertDisplayed("Open Palette", "Copy", getString(Res.string.clear_selection))
+        assertDoesNotExist(
+            "Share",
+            getString(Res.string.more_options),
+            getString(Res.string.fit_to_screen),
+        )
 
         onNodeWithContentDescription(getString(Res.string.clear_selection)).performClick()
         assertEquals(

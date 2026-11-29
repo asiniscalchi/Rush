@@ -38,7 +38,6 @@ import com.shub39.rush.shared.core.dataclasses.SongUi
 import com.shub39.rush.shared.core.enums.Sources
 import com.shub39.rush.shared.ui.copyToClipboard
 import com.shub39.rush.shared.ui.lyrics.LyricsPageAction
-import com.shub39.rush.shared.ui.sortMapByKeys
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -63,7 +62,6 @@ fun Actions(
     action: (LyricsPageAction) -> Unit,
     cardBackground: Color,
     cardContent: Color,
-    onShare: () -> Unit,
     onEdit: () -> Unit,
     isCustomisationsOpened: Boolean,
     allowCompact: Boolean = false,
@@ -89,7 +87,9 @@ fun Actions(
                         } else {
                             buildAnnotatedString {
                                 append(
-                                    state.selectedLines.sortMapByKeys().values.joinToString("\n")
+                                    state.selectedLines.entries
+                                        .sortedBy { it.key }
+                                        .joinToString("\n") { it.value }
                                 )
                             }
                         }
@@ -209,12 +209,6 @@ fun Actions(
             cardBackground = cardBackground,
             cardContent = cardContent,
         )
-    }
-
-    if (state.selectedLines.isNotEmpty()) {
-        IconButton(onClick = { onShare() }) {
-            Icon(painter = painterResource(Res.drawable.share), contentDescription = "Share")
-        }
     }
 
     if (state.selectedLines.isNotEmpty()) {

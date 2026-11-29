@@ -8,12 +8,10 @@
     <string name="no_lyrics">LRCLIBから歌詞を取得できませんでした</string>
     <string name="suggestion">下の検索アイコンが見えますか？</string>
     <string name="delete_all">すべての歌詞を削除</string>
-    <string name="max_lines">共有する最大行数</string>
     <string name="sort_title_asc">タイトル順（あ-ん）</string>
     <string name="sort_title_desc">タイトル順（ん-あ）</string>
     <string name="unknown_error">エラーが発生しました</string>
     <string name="source">ソース</string>
-    <string name="spotify">汎用</string>
     <string name="track">楽曲</string>
     <string name="artist">アーティスト</string>
     <string name="done">完了</string>
@@ -23,9 +21,7 @@
     <string name="no_results">結果がありません</string>
     <string name="parse_error">解析エラー</string>
     <string name="io_error">ネットワークエラー</string>
-    <string name="card_theme">カードテーマ</string>
     <string name="card_color">カードカラー</string>
-    <string name="card_corners">カード角丸</string>
     <string name="backup">バックアップ</string>
     <string name="backup_info">保存した歌詞のデータベースをインポート・エクスポート</string>
     <string name="sort_date_added">追加日順</string>
@@ -48,10 +44,6 @@
     <string name="muted">ミュート</string>
     <string name="vibrant">鮮やか</string>
     <string name="custom">カスタム</string>
-    <string name="rushed">Rushed</string>
-    <string name="hypnotic">ヒプノティック</string>
-    <string name="rounded">角丸</string>
-    <string name="default_">デフォルト</string>
     <string name="material_theme">マテリアルテーマ</string>
     <string name="material_theme_desc">壁紙に基づくテーマ</string>
     <string name="font">アプリフォントを選択</string>
@@ -71,10 +63,6 @@
     <string name="font_size">フォントサイズ</string>
     <string name="line_height">行の高さ</string>
     <string name="letter_spacing">文字間隔</string>
-    <string name="vertical">縦書き</string>
-    <string name="quote">引用</string>
-    <string name="couplet">対句</string>
-    <string name="messy">雑然</string>
     <string name="copy_error">コピーエラー</string>
     <string name="text">テキスト</string>
     <string name="others">その他</string>

@@ -49,9 +49,4 @@ actual class DatastoreFactory {
         val dbFile = File(appDataDir, OTHER_DATASTORE)
         return createDataStore(producePath = { dbFile.absolutePath })
     }
-
-    actual fun getSharePagePreferencesDataStore(): DataStore<Preferences> {
-        val dbFile = File(appDataDir, SHARE_DATASTORE)
-        return createDataStore(producePath = { dbFile.absolutePath })
-    }
 }

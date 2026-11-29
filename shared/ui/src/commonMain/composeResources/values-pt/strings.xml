@@ -10,7 +10,6 @@
     <string name="delete_all">Apagar todas as letras</string>
     <string name="track">faixa</string>
     <string name="artist">artista</string>
-    <string name="max_lines">Máximo de linhas para partilhar</string>
     <string name="sort_title_asc">Título (A-Z)</string>
     <string name="sort_title_desc">Título (Z-A)</string>
     <string name="done">Feito</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">Erro de análise</string>
     <string name="io_error">Erro de rede</string>
     <string name="unknown_error">Ocorreu um erro</string>
-    <string name="card_theme">Tema do cartão</string>
     <string name="card_color">Cores do cartão</string>
-    <string name="card_corners">Cantos do cartão</string>
     <string name="backup">Backup</string>
     <string name="backup_info">Importar ou exportar a base de dados de letras gravadas</string>
     <string name="sort_date_added">Última adicionada</string>
@@ -47,11 +44,6 @@
     <string name="muted">Mudo</string>
     <string name="vibrant">Vibrante</string>
     <string name="custom">Personalizado</string>
-    <string name="spotify">Genérico</string>
-    <string name="rushed">Rushed (apressado)</string>
-    <string name="hypnotic">Hipnótico</string>
-    <string name="rounded">Arredondado</string>
-    <string name="default_">Patrão</string>
     <string name="material_theme">Material Theme</string>
     <string name="material_theme_desc">Tema baseado no seu papel de parede</string>
     <string name="font">Selecionar fonte da app</string>
@@ -71,12 +63,6 @@
     <string name="font_size">Tamanho da fonte</string>
     <string name="line_height">Altura da linha</string>
     <string name="letter_spacing">Espaçamento de letras</string>
-    <string name="vertical">Vertical</string>
-    <string name="quote">Citação</string>
-    <string name="couplet">Par de versos</string>
-    <string name="messy">Bagunçado</string>
-    <string name="album_art">Apenas capa</string>
-    <string name="album_art_shape">Formato da capa do álbum</string>
     <string name="blurred_art">Capa borrada</string>
     <string name="solid_color">Sólida</string>
     <string name="lyrics_background">Fundo das letras</string>

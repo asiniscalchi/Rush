@@ -10,7 +10,6 @@
     <string name="delete_all">حذف جميع كلمات الأغاني</string>
     <string name="track">مسار</string>
     <string name="artist">فنان</string>
-    <string name="max_lines">الحد الأقصى للخطوط للمشاركة</string>
     <string name="sort_title_asc">العنوان (أ-ي)</string>
     <string name="sort_title_desc">العنوان (ي-أ)</string>
     <string name="done">اكتمل</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">خطأ التحليل</string>
     <string name="io_error">خطأ في الشبكة</string>
     <string name="unknown_error">حدث خطأ</string>
-    <string name="card_theme">سمة البطاقة</string>
     <string name="card_color">ألوان البطاقة</string>
-    <string name="card_corners">زوايا البطاقة</string>
     <string name="backup">النسخ الاحتياطي</string>
     <string name="backup_info">استيراد أو تصدير قاعدة بيانات كلمات الأغاني المحفوظة</string>
     <string name="sort_date_added">آخر إضافة</string>
@@ -45,11 +42,6 @@
     <string name="muted">مكتوم</string>
     <string name="vibrant">نابض بالحياة</string>
     <string name="custom">مخصص</string>
-    <string name="spotify">نوعي</string>
-    <string name="rushed">Rushed</string>
-    <string name="hypnotic">Hypnotic</string>
-    <string name="rounded">مستديرة</string>
-    <string name="default_">الافتراضية</string>
     <string name="material_theme">مظهر ال Material</string>
     <string name="material_theme_desc">مظهر يعتمد على خلفية الشاشة الخاصة بك</string>
     <string name="font">حدد خط التطبيق</string>
@@ -71,12 +63,6 @@
     <string name="font_size">حجم الخط</string>
     <string name="line_height">ارتفاع الخط</string>
     <string name="letter_spacing">تباعد الحروف</string>
-    <string name="vertical">رَأسِيّ</string>
-    <string name="quote">اقتباس</string>
-    <string name="couplet">بيت شعري</string>
-    <string name="messy">فوضوي</string>
-    <string name="album_art">فن الألبوم فقط</string>
-    <string name="album_art_shape">شكل فن الألبوم</string>
     <string name="blurred_art">فن ضبابي</string>
     <string name="solid_color">حاد</string>
     <string name="lyrics_background">خلفية كلمات الأغاني</string>
@@ -88,7 +74,6 @@
     <string name="looks">المظهر</string>
     <string name="text">الكتابة</string>
     <string name="others">الآخرون</string>
-    <string name="full_screen_share">مشاركة الشاشة الكاملة</string>
     <string name="romanization">تحويل الى نظام كتابة اخر</string>
     <string name="romanization_desc">اعرض كلمات الأغاني المكتوبة بالأحرف اللاتينية للغات اليابانية والكورية والصينية والهندية والبنجابية واللغات التي تستخدم الأبجدية السيريلية</string>
     <string name="system_default">الإعداد الافتراضي للنظام</string>
@@ -96,6 +81,4 @@
     <string name="hide_ui">إخفاء عناصر التحكم</string>
     <string name="hide_ui_desc">إخفاء عناصر التحكم في كلمات الأغنية بعد 5 ثوانٍ</string>
     <string name="save">حفظ</string>
-    <string name="share_card_limit">يمكن اختيار 6 خطوط كحد أقصى ل \"مشاركة البطاقات\" (Share Cards)</string>
-    <string name="brat">شقية</string>
 </resources>

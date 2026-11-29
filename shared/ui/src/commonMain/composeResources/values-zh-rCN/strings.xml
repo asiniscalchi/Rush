@@ -10,7 +10,6 @@
     <string name="delete_all">删除所有歌词</string>
     <string name="track">曲目</string>
     <string name="artist">艺术家</string>
-    <string name="max_lines">分享的最大行数</string>
     <string name="sort_title_asc">标题（A-Z）</string>
     <string name="sort_title_desc">标题（Z-A）</string>
     <string name="done">完成</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">解析错误</string>
     <string name="io_error">网络错误</string>
     <string name="unknown_error">发生错误</string>
-    <string name="card_theme">卡片主题</string>
     <string name="card_color">卡片颜色</string>
-    <string name="card_corners">卡片边角</string>
     <string name="backup">备份</string>
     <string name="backup_info">导入或导出已保存歌词的数据库</string>
     <string name="sort_date_added">最近添加</string>
@@ -31,7 +28,6 @@
     <string name="restore">恢复</string>
     <string name="palette_style">调色板样式</string>
     <string name="seed_color">选择种子颜色</string>
-    <string name="rounded">圆角</string>
     <string name="material_theme">Material主题</string>
     <string name="retry">重试</string>
     <string name="system">跟随系统</string>
@@ -52,12 +48,8 @@
     <string name="muted">柔和</string>
     <string name="vibrant">鲜艳</string>
     <string name="custom">自定义</string>
-    <string name="spotify">通用</string>
-    <string name="rushed">快速</string>
-    <string name="hypnotic">涟漪</string>
     <string name="letter_spacing">字距</string>
     <string name="look_and_feel_info">以各种方式自定义应用程序</string>
-    <string name="default_">默认</string>
     <string name="fullscreen_desc">在歌词页面隐藏系统栏</string>
     <string name="export_info">将歌曲导出到选择的文件夹</string>
     <string name="restore_info">从选定的导出文件恢复</string>
@@ -68,15 +60,9 @@
     <string name="text_alignment">对齐方式</string>
     <string name="fullscreen">全屏视图</string>
     <string name="customisations">自定义歌词</string>
-    <string name="vertical">垂直</string>
-    <string name="quote">引用</string>
-    <string name="couplet">对句</string>
     <string name="font">选择应用程序字体</string>
     <string name="bmc">赞助</string>
     <string name="translate">翻译</string>
-    <string name="messy">杂乱</string>
-    <string name="album_art">仅封面</string>
-    <string name="album_art_shape">专辑封面样式</string>
     <string name="solid_color">封面颜色</string>
     <string name="blurred_art">封面模糊</string>
     <string name="lyrics_background">歌词背景</string>
@@ -86,7 +72,6 @@
     <string name="looks">外观</string>
     <string name="text">文本</string>
     <string name="others">其他</string>
-    <string name="full_screen_share">全屏分享</string>
     <string name="romanization">罗马化</string>
     <string name="romanization_desc">显示日语、韩语、汉语、印地语、旁遮普语和西里尔语言的罗马化歌词</string>
     <string name="system_default">系统默认</string>

@@ -10,7 +10,6 @@
     <string name="delete_all">Eliminar todas las letras</string>
     <string name="track">pista</string>
     <string name="artist">artista</string>
-    <string name="max_lines">Máximo de líneas para compartir</string>
     <string name="sort_title_asc">Título (A-Z)</string>
     <string name="sort_title_desc">Título (Z-A)</string>
     <string name="done">Hecho</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">Error de análisis</string>
     <string name="io_error">Error de red</string>
     <string name="unknown_error">Ocurrió un error</string>
-    <string name="card_theme">Estilo de postal</string>
     <string name="card_color">Color de postal</string>
-    <string name="card_corners">Esquinas de postal</string>
     <string name="backup">Copia de seguridad</string>
     <string name="backup_info">Importar o exportar la base de datos de letras guardadas</string>
     <string name="sort_date_added">Última agregada</string>
@@ -45,11 +42,6 @@
     <string name="muted">Silenciado</string>
     <string name="vibrant">Vibrante</string>
     <string name="custom">Personalizado</string>
-    <string name="spotify">Genérico</string>
-    <string name="rushed">Rushed</string>
-    <string name="hypnotic">Hipnótico</string>
-    <string name="rounded">Redondeado</string>
-    <string name="default_">Por defecto</string>
     <string name="dark">Oscuro</string>
     <string name="font">Seleccionar tipología de letra para la aplicación</string>
     <string name="system">Sistema</string>
@@ -71,12 +63,6 @@
     <string name="font_size">Tamaño de fuente</string>
     <string name="line_height">Altura de línea</string>
     <string name="letter_spacing">Espaciado de letra</string>
-    <string name="vertical">Vertical</string>
-    <string name="quote">Cita</string>
-    <string name="couplet">Copla</string>
-    <string name="messy">Desorganizado</string>
-    <string name="album_art">Solo Carátula</string>
-    <string name="album_art_shape">Forma de la carátula</string>
     <string name="blurred_art">Carátula borrosa</string>
     <string name="solid_color">Sólido</string>
     <string name="lyrics_background">Fondo de letra</string>
@@ -86,7 +72,6 @@
     <string name="looks">Apariencia</string>
     <string name="text">Texto</string>
     <string name="others">Otros</string>
-    <string name="full_screen_share">Compartición a pantalla completa</string>
     <string name="romanization">Romanización</string>
     <string name="romanization_desc">Mostrar romanización para letra japonesa, coreana, china, hindi, punjabi y idiomas cirílicos</string>
     <string name="system_default">Por defecto del sistema</string>

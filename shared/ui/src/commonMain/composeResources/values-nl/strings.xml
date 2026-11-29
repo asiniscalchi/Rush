@@ -10,7 +10,6 @@
     <string name="delete_all">Alle songteksten verwijderen</string>
     <string name="track">nummer</string>
     <string name="artist">artiest</string>
-    <string name="max_lines">Maximumaantal lijnen om te delen</string>
     <string name="sort_title_asc">Titel (A-Z)</string>
     <string name="sort_title_desc">Titel (Z-A)</string>
     <string name="done">Klaar</string>
@@ -21,9 +20,7 @@
     <string name="parse_error">Parseerfout</string>
     <string name="io_error">Netwerkfout</string>
     <string name="unknown_error">Een fout is opgetreden</string>
-    <string name="card_theme">Kaartthema</string>
     <string name="card_color">Kaartkleuren</string>
-    <string name="card_corners">Kaarthoeken</string>
     <string name="backup">Back-up</string>
     <string name="backup_info">Databank opgeslagen songteksten importeren of exporteren</string>
     <string name="sort_date_added">Als laatste toegevoegd</string>
@@ -49,11 +46,6 @@
     <string name="muted">Gedempt</string>
     <string name="vibrant">Levendig</string>
     <string name="custom">Aangepast</string>
-    <string name="spotify">Generiek</string>
-    <string name="rushed">Gerusht</string>
-    <string name="hypnotic">Hypnotisch</string>
-    <string name="rounded">Afgerond</string>
-    <string name="default_">Standaard</string>
     <string name="material_theme">Materialthema</string>
     <string name="material_theme_desc">Thema gebaseerd op je achtergrond</string>
     <string name="font">Applettertype selecteren</string>
@@ -73,11 +65,6 @@
     <string name="font_size">Tekengrootte</string>
     <string name="line_height">Regelhoogte</string>
     <string name="letter_spacing">Tekenafstand</string>
-    <string name="vertical">Verticaal</string>
-    <string name="quote">Citaat</string>
-    <string name="messy">Slordig</string>
-    <string name="album_art">Alleen cover</string>
-    <string name="album_art_shape">Vorm van albumcover</string>
     <string name="blurred_art">Vervaagde cover</string>
     <string name="solid_color">Vast</string>
     <string name="lyrics_background">Songtekstachtergrond</string>
@@ -87,7 +74,6 @@
     <string name="looks">Uitzien</string>
     <string name="text">Tekst</string>
     <string name="others">Andere</string>
-    <string name="full_screen_share">Full screen delen</string>
     <string name="romanization">Romanisering</string>
     <string name="romanization_desc">Geromaniseerde songteksten voor Japans, Koreaans, Chinees, Hindi, Punjabi en cyrillische talen tonen</string>
     <string name="system_default">Systeemstandaard</string>
@@ -95,6 +81,4 @@
     <string name="hide_ui">Besturing verbergen</string>
     <string name="hide_ui_desc">Songtekstbesturing na 5 seconden verbergen</string>
     <string name="save">Opslaan</string>
-    <string name="couplet">Tweetal regels</string>
-    <string name="brat">Brat</string>
 </resources>

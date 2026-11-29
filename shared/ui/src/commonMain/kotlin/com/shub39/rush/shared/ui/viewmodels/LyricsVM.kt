@@ -128,9 +128,6 @@ class LyricsVM(
             is LyricsPageAction.OnFullscreenChange ->
                 viewModelScope.launch { lyricsPrefs.setFullScreen(action.pref) }
 
-            is LyricsPageAction.OnMaxLinesChange ->
-                viewModelScope.launch { lyricsPrefs.updateMaxLines(action.lines) }
-
             is LyricsPageAction.OnHideUIToggle ->
                 viewModelScope.launch { lyricsPrefs.updateHideUI(action.enabled) }
 

@@ -42,9 +42,9 @@ import org.koin.core.annotation.Single
 /**
  * The single owner of the song the app is currently showing.
  *
- * Every screen (lyrics, saved, share) reads [state] instead of keeping its own copy, so there is
- * exactly one place that decides what "the loaded song" means. Runs on an application scoped
- * coroutine scope so a load survives navigation.
+ * Every screen (lyrics, saved) reads [state] instead of keeping its own copy, so there is exactly
+ * one place that decides what "the loaded song" means. Runs on an application scoped coroutine
+ * scope so a load survives navigation.
  */
 @Single
 class SessionController(

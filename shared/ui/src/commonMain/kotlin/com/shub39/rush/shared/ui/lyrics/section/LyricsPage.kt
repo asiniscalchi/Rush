@@ -111,7 +111,6 @@ import rush.shared.ui.generated.resources.*
 fun LyricsPage(
     modifier: Modifier = Modifier,
     onNavigateToCustomisations: () -> Unit,
-    onShare: () -> Unit,
     action: (LyricsPageAction) -> Unit,
     state: LyricsPageState,
     isCustomisationsOpened: Boolean,
@@ -309,7 +308,6 @@ fun LyricsPage(
                                                         action = action,
                                                         cardBackground = cardBackground,
                                                         cardContent = cardContent,
-                                                        onShare = onShare,
                                                         onEdit = onNavigateToCustomisations,
                                                         isCustomisationsOpened =
                                                             isCustomisationsOpened,
@@ -393,7 +391,6 @@ fun LyricsPage(
                                                     action = action,
                                                     cardBackground = cardBackground,
                                                     cardContent = cardContent,
-                                                    onShare = onShare,
                                                     onEdit = onNavigateToCustomisations,
                                                     isCustomisationsOpened = isCustomisationsOpened,
                                                 )
@@ -506,7 +503,6 @@ fun LyricsPage(
 private fun LyricsPagePreview() {
     LyricsPage(
         onNavigateToCustomisations = {},
-        onShare = {},
         action = {},
         state =
             LyricsPageState(

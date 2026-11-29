@@ -71,7 +71,6 @@ kotlin {
             implementation(libs.kotlinx.serialization.json)
 
             implementation(libs.materialkolor)
-            implementation(libs.zoomable)
             implementation(libs.landscapist.coil)
             implementation(libs.landscapist.placeholder)
             implementation(libs.colorpicker.compose)

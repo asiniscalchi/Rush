@@ -34,7 +34,6 @@ data class LyricsPrefs(
     val alignment: LyricsAlignment = LyricsAlignment.START,
     val cardColors: CardColors = CardColors.VIBRANT,
     val lyricsBackground: LyricsBackground = LyricsBackground.SOLID_COLOR,
-    val maxLines: Int = 6,
     val cardBackground: Int = 0xFF000000.toInt(),
     val cardContent: Int = 0xFFFFFFFF.toInt(),
     val fullscreen: Boolean = false,

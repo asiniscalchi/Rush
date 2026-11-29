@@ -64,10 +64,6 @@ interface LyricsPagePreferences {
 
     suspend fun setFullScreen(pref: Boolean)
 
-    fun getMaxLinesFlow(): Flow<Int>
-
-    suspend fun updateMaxLines(newMaxLines: Int)
-
     fun getLyricsBackgroundFlow(): Flow<LyricsBackground>
 
     suspend fun updateLyricsBackground(background: LyricsBackground)

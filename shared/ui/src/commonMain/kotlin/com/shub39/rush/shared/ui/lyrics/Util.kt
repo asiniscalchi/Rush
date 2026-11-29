@@ -54,9 +54,8 @@ fun updateSelectedLines(
     selectedLines: Map<Int, String>,
     key: Int,
     value: String,
-    maxSelections: Int = 6,
 ): Map<Int, String> {
-    return if (!selectedLines.contains(key) && selectedLines.size < maxSelections) {
+    return if (!selectedLines.contains(key)) {
         selectedLines.plus(key to value)
     } else {
         selectedLines.minus(key)

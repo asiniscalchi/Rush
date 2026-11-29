@@ -20,13 +20,10 @@
     <string name="amoled">Amoled-palett</string>
     <string name="seed_color_desc">Välj färg som paletten ska utgå ifrån</string>
     <string name="source">Källa</string>
-    <string name="hypnotic">Hypnotisk</string>
-    <string name="default_">Standard</string>
     <string name="retry">Försök igen</string>
     <string name="system">Systemets</string>
     <string name="light">Ljust</string>
     <string name="dark">Mörkt</string>
-    <string name="album_art">Endast omslag</string>
     <string name="search">Sök efter låttexter</string>
     <string name="save">Spara</string>
     <string name="language">Språk</string>
@@ -57,7 +54,6 @@
     <string name="amoled_desc">Ger bäst upplevelse på AMOLED-skärmar</string>
     <string name="material_theme_desc">Tema baserat på din mobils bakgrund</string>
     <string name="font">Välj teckensnitt för appen</string>
-    <string name="album_art_shape">Skivomslagets form</string>
     <string name="lyrics_background">Låttextens bakgrund</string>
     <string name="looks">Utseende</string>
     <string name="hide_ui_desc">Dölj låttextkontroller efter 5 sekunder</string>
