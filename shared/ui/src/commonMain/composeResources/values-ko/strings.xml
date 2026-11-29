@@ -37,7 +37,6 @@
     <string name="amoled_desc">AMOLED 디스플레이에서 최적의 경험 제공</string>
     <string name="palette_style">팔레트 스타일</string>
     <string name="seed_color">시드 색상 선택</string>
-    <string name="source">소스</string>
     <string name="muted">음소거됨</string>
     <string name="vibrant">선명함</string>
     <string name="custom">사용자 지정</string>

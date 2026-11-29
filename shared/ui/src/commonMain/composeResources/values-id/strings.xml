@@ -38,7 +38,6 @@
     <string name="palette_style">Gaya Palet</string>
     <string name="seed_color">Pilih Warna Dasar</string>
     <string name="seed_color_desc">Pilih warna untuk menghasilkan palet</string>
-    <string name="source">Sumber</string>
     <string name="muted">Redup</string>
     <string name="vibrant">Cerah</string>
     <string name="custom">Kustom</string>

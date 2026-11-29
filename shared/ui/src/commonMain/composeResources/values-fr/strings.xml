@@ -34,7 +34,6 @@
     <string name="look_and_feel_info">Personnaliser l\'application de diverses manières</string>
     <string name="amoled_desc">Meilleur rendu sur les écrans AMOLED</string>
     <string name="seed_color">Sélectionner la couleur de base</string>
-    <string name="source">Source</string>
     <string name="muted">En sourdine</string>
     <string name="vibrant">Vif</string>
     <string name="custom">Personnalisé</string>

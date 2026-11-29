@@ -18,6 +18,7 @@
 package com.shub39.rush.shared.ui.lyrics
 
 import com.shub39.rush.shared.core.dataclasses.Song
+import com.shub39.rush.shared.core.interfaces.CorrectionSearchResult.LineSyncedLyricsSearchResult
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -73,5 +74,42 @@ class SongUiMappingTest {
                 mapped.lyrics.map { it.value },
             )
         }
+    }
+
+    @Test
+    fun readerLyricsUsesPlainLyricsWhenAvailable() {
+        val result =
+            LineSyncedLyricsSearchResult(
+                lineSyncedLyrics = requireNotNull(song.syncedLyrics),
+                plainLyrics = "First plain line\nSecond plain line",
+                title = song.title,
+                artist = song.artists,
+            )
+
+        assertEquals(listOf("First plain line", "Second plain line"), result.readerLyrics().lines())
+    }
+
+    @Test
+    fun readerLyricsConvertsTimestampedLyricsWhenPlainLyricsAreBlank() {
+        val result =
+            LineSyncedLyricsSearchResult(
+                lineSyncedLyrics = requireNotNull(song.syncedLyrics),
+                plainLyrics = "  \n ",
+                title = song.title,
+                artist = song.artists,
+            )
+
+        assertEquals(
+            listOf(
+                "First line",
+                "",
+                "Chorus [line]",
+                "Middle line",
+                "Enhanced line",
+                "Chorus [line]",
+                "Last line",
+            ),
+            result.readerLyrics().lines(),
+        )
     }
 }

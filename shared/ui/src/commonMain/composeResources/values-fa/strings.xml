@@ -38,7 +38,6 @@
     <string name="palette_style">سبک پالت</string>
     <string name="seed_color">انتخاب رنگ دانه</string>
     <string name="seed_color_desc">انتخاب رنگ برای تولید پالت از</string>
-    <string name="source">منبع</string>
     <string name="muted">بیصدا</string>
     <string name="vibrant">لرزش</string>
     <string name="custom">سفارشی</string>

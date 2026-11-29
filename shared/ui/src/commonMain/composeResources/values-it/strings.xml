@@ -40,7 +40,6 @@
     <string name="muted">Smorzato</string>
     <string name="vibrant">Vivace</string>
     <string name="custom">Personalizzato</string>
-    <string name="source">Origine</string>
     <string name="material_theme">Tema Material</string>
     <string name="material_theme_desc">Tema basato sullo sfondo del dispositivo</string>
     <string name="font">Imposta font</string>

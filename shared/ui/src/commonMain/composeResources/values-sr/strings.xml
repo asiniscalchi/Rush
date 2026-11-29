@@ -37,7 +37,6 @@
     <string name="palette_style">Izgled palete</string>
     <string name="seed_color">Izaberi osnovnu boju</string>
     <string name="seed_color_desc">Izaberi boju iz koje će se generisati paleta</string>
-    <string name="source">Izvor</string>
     <string name="muted">Utišano</string>
     <string name="vibrant">Jarko</string>
     <string name="custom">Prilagođeno</string>

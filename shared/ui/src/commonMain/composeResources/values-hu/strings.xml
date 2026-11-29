@@ -38,7 +38,6 @@
     <string name="palette_style">Paletta stílus</string>
     <string name="seed_color">Válassza ki a Mag színét</string>
     <string name="seed_color_desc">Válasszon színt a paletta létrehozásához</string>
-    <string name="source">Forrás</string>
     <string name="muted">Némítva</string>
     <string name="vibrant">Élénk</string>
     <string name="custom">Saját</string>

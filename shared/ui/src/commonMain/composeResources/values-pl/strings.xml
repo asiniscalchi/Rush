@@ -38,7 +38,6 @@
     <string name="palette_style">Style palety</string>
     <string name="seed_color">Wybierz ziarno koloru</string>
     <string name="seed_color_desc">Wybierz kolor do wygenerowania palety</string>
-    <string name="source">Źródło</string>
     <string name="muted">Wyciszony</string>
     <string name="vibrant">Żywy</string>
     <string name="custom">Niestandardowy</string>

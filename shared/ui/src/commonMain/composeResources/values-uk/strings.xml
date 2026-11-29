@@ -38,7 +38,6 @@
     <string name="palette_style">Стиль палітри</string>
     <string name="seed_color">Вибрати Seed колір</string>
     <string name="seed_color_desc">Вибрати колір для генерації палітри</string>
-    <string name="source">Джерело</string>
     <string name="muted">Приглушений</string>
     <string name="vibrant">Яскравий</string>
     <string name="custom">Користувацький</string>

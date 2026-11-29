@@ -62,7 +62,6 @@
     <string name="palette_style">Värvipaleti stiil</string>
     <string name="seed_color">Vali lähtevärv</string>
     <string name="seed_color_desc">Vali värv, millest palett koostatakse</string>
-    <string name="source">Allikas</string>
     <string name="muted">Summutatud</string>
     <string name="vibrant">Võnkuv</string>
     <string name="custom">Kohendatud</string>

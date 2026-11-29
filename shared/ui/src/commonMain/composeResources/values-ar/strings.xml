@@ -38,7 +38,6 @@
     <string name="palette_style">نمط اللوحة</string>
     <string name="seed_color">حدد لون البذرة</string>
     <string name="seed_color_desc">حدد اللون لإنشاء لوحة الألوان منه</string>
-    <string name="source">المصدر</string>
     <string name="muted">مكتوم</string>
     <string name="vibrant">نابض بالحياة</string>
     <string name="custom">مخصص</string>

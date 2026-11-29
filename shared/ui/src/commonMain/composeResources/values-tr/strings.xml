@@ -38,7 +38,6 @@
     <string name="palette_style">Renk Paleti Stili</string>
     <string name="seed_color">Temel Rengi Seç</string>
     <string name="seed_color_desc">Palet oluşturmak için bir renk seçin</string>
-    <string name="source">Kaynak</string>
     <string name="muted">Soluk</string>
     <string name="vibrant">Canlı</string>
     <string name="custom">Özel</string>

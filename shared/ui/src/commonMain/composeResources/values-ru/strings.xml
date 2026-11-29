@@ -37,7 +37,6 @@
     <string name="amoled_desc">Лучше всего работает с AMOLED-дисплеями</string>
     <string name="palette_style">Стиль палитры</string>
     <string name="seed_color">Выбрать цвет для основы</string>
-    <string name="source">Источник</string>
     <string name="muted">Заглушенный</string>
     <string name="vibrant">Яркий</string>
     <string name="custom">Собственный</string>

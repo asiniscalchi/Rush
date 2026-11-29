@@ -38,7 +38,6 @@
     <string name="palette_style">สไตล์สี</string>
     <string name="seed_color">เลือกสีต้นแบบ</string>
     <string name="seed_color_desc">เลือกสีเพื่อสร้างรูปแบบของสี</string>
-    <string name="source">แหล่งที่มา</string>
     <string name="muted">ปิด</string>
     <string name="vibrant">ความสดใส</string>
     <string name="custom">กำหนดเอง</string>

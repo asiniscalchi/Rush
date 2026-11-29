@@ -38,7 +38,6 @@
     <string name="palette_style">Paletstijl</string>
     <string name="seed_color">Seedkleur uitkiezen</string>
     <string name="seed_color_desc">Kies een kleur uit om een palet van de genereren</string>
-    <string name="source">Bron</string>
     <string name="muted">Gedempt</string>
     <string name="vibrant">Levendig</string>
     <string name="custom">Aangepast</string>

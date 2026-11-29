@@ -38,7 +38,6 @@
     <string name="palette_style">Estil de la paleta</string>
     <string name="seed_color">Selecciona el color base</string>
     <string name="seed_color_desc">Selecciona el color a partir del qual generar la paleta</string>
-    <string name="source">Font</string>
     <string name="muted">Apagat</string>
     <string name="vibrant">Viu</string>
     <string name="custom">Personalitzat</string>

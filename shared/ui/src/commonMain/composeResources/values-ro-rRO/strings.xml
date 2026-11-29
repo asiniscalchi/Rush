@@ -38,7 +38,6 @@
     <string name="palette_style">Stil paletă</string>
     <string name="seed_color">Selectează culoarea de bază</string>
     <string name="seed_color_desc">Selectează culoarea din care să se genereze paleta</string>
-    <string name="source">Sursă</string>
     <string name="muted">Pale</string>
     <string name="vibrant">Vibrant</string>
     <string name="custom">Personalizat</string>

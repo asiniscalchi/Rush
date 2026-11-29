@@ -38,7 +38,6 @@
     <string name="palette_style">Estilo de paleta</string>
     <string name="seed_color">Seleccionar color de semilla</string>
     <string name="seed_color_desc">Seleccione el color para generar la paleta</string>
-    <string name="source">Fuente</string>
     <string name="muted">Silenciado</string>
     <string name="vibrant">Vibrante</string>
     <string name="custom">Personalizado</string>
