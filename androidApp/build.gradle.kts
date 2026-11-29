@@ -102,32 +102,6 @@ android {
         }
     }
 
-    flavorDimensions += "version"
-
-    productFlavors {
-        create("play") {
-            val localProperties = Properties()
-            val localFile = rootProject.file("local.properties")
-
-            if (localFile.exists()) localProperties.load(localFile.inputStream())
-
-            val postHogApiKey = localProperties.getProperty("POSTHOG_API_KEY") ?: ""
-            val postHogHost = localProperties.getProperty("POSTHOG_HOST") ?: ""
-
-            if (postHogHost.isBlank() || postHogApiKey.isBlank()) {
-                println("WARNING: POSTHOG_API_KEY and POSTHOG_HOST must be set in local.properties")
-            }
-
-            dimension = "version"
-            applicationIdSuffix = ".play"
-            versionNameSuffix = "-play"
-
-            buildConfigField("String", "POSTHOG_API_KEY", "\"$postHogApiKey\"")
-            buildConfigField("String", "POSTHOG_HOST", "\"$postHogHost\"")
-        }
-        create("foss") { dimension = "version" }
-    }
-
     buildFeatures {
         compose = true
         buildConfig = true
@@ -181,10 +155,6 @@ dependencies {
     implementation(projects.shared.logic)
 
     implementation(projects.androidLibs.romanization)
-
-    "playImplementation"(libs.purchases.ui)
-    "playImplementation"(libs.purchases)
-    "playImplementation"(libs.posthog)
 
     implementation(libs.compose.material3)
     implementation(libs.compose.components.resources)

@@ -26,7 +26,6 @@
     <string name="system">Systemets</string>
     <string name="light">Ljust</string>
     <string name="dark">Mörkt</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="album_art">Endast omslag</string>
     <string name="search">Sök efter låttexter</string>
     <string name="save">Spara</string>
@@ -61,9 +60,7 @@
     <string name="album_art_shape">Skivomslagets form</string>
     <string name="lyrics_background">Låttextens bakgrund</string>
     <string name="looks">Utseende</string>
-    <string name="foss_desc">Alla funktioner är upplåsta. Den här varianten av appen stöder inte köp i appen. Om den här appen berikar ditt liv så stötta mig genom en donation på</string>
     <string name="hide_ui_desc">Dölj låttextkontroller efter 5 sekunder</string>
     <string name="hide_ui">Dölj kontroller</string>
     <string name="others">Andra</string>
-    <string name="foss">Du använder FOSS-varianten</string>
 </resources>

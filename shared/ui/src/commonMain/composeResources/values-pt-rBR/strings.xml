@@ -75,9 +75,6 @@
     <string name="quote">Citação</string>
     <string name="couplet">Par de versos</string>
     <string name="messy">Bagunçado</string>
-    <string name="foss">Você está usando la versão FOSS</string>
-    <string name="foss_desc">Todas as funções estão desbloqueadas. Essa versão do aplicativo não suporta compras no app. Se este app agregou valor em sua vida, me apoie com uma doação</string>
-    <string name="rush_pro">Funções Rush Pro</string>
     <string name="album_art">Apenas capa</string>
     <string name="album_art_shape">Formato da capa do álbum</string>
     <string name="blurred_art">Capa borrada</string>

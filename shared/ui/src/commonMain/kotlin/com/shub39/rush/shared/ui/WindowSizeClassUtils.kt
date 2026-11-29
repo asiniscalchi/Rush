@@ -80,14 +80,6 @@ enum class WindowSize {
                 EXPANDED -> 720.dp
             }
 
-        /** Height of card and lyrics previews shown inside sheets. */
-        fun WindowSizeClass.getPreviewHeight(): Dp =
-            when (getHeightSize()) {
-                COMPACT -> 200.dp
-                MEDIUM -> 260.dp
-                EXPANDED -> 320.dp
-            }
-
         /** Width of the sidebar in wide two pane pages. */
         fun WindowSizeClass.getSidebarWidth(): Dp =
             when (getWidthSize()) {

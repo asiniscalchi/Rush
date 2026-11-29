@@ -75,7 +75,4 @@
     <string name="quote">Idézet</string>
     <string name="couplet">Kuplé</string>
     <string name="messy">Rendetlen</string>
-    <string name="foss">A FOSS variánst használod</string>
-    <string name="foss_desc">Minden funkció feloldva. Az alkalmazásnak ez a változata nem támogatja az alkalmazáson belüli vásárlásokat. Ha ez az alkalmazás értéket képvisel az életedben, támogass adományoddal a következő oldalon</string>
-    <string name="rush_pro">Rush Pro</string>
 </resources>

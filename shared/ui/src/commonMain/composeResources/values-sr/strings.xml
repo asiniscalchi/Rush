@@ -74,9 +74,6 @@
     <string name="quote">Citat</string>
     <string name="couplet">Distih</string>
     <string name="messy">Neuredno</string>
-    <string name="foss">Koristiš FOSS varijantu</string>
-    <string name="foss_desc">Sve funkcije su otključane. Ova verzija aplikacije ne podržava kupovine u aplikaciji. Ako vam ova aplikacija znači u životu, podržite me donacijom</string>
-    <string name="rush_pro">Rush Pro‎</string>
     <string name="album_art">Samo omot</string>
     <string name="album_art_shape">Oblik omota albuma</string>
     <string name="blurred_art">Zamagljen omot</string>

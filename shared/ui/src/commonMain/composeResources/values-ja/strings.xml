@@ -75,9 +75,6 @@
     <string name="quote">引用</string>
     <string name="couplet">対句</string>
     <string name="messy">雑然</string>
-    <string name="foss">FOSSバージョンを使用中</string>
-    <string name="foss_desc">すべての機能がアンロックされています。このアプリバージョンはアプリ内購入をサポートしていません。このアプリがあなたの生活に価値を加えた場合は、以下で寄付をしてサポートしてください</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="copy_error">コピーエラー</string>
     <string name="text">テキスト</string>
     <string name="others">その他</string>

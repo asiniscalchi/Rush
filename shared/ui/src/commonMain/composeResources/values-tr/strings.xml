@@ -82,9 +82,6 @@
     <string name="solid_color">Katı</string>
     <string name="bmc_desc">Küçük bir bağışla beni destekle</string>
     <string name="translate_desc">Rush\'u kendi diline çevir</string>
-    <string name="foss">FOSS sürümü kullanıyorsunuz</string>
-    <string name="foss_desc">Tüm özellikler açık. Bu versiyon uygulama içi satın alıma ihtiyaç duymuyor. Eğer bu uygulama hayatına değer kattıysa, beni bağış atarak destekle</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="copy_error">Kopyalama hatası</string>
     <string name="changelog">Değişiklik günlüğü</string>
     <string name="whats_changed">Neler değişti</string>

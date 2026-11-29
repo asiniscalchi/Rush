@@ -74,9 +74,6 @@
     <string name="font">选择应用程序字体</string>
     <string name="bmc">赞助</string>
     <string name="translate">翻译</string>
-    <string name="foss">你正在使用FOSS版本</string>
-    <string name="foss_desc">全部功能均已解锁。此版本应用无需内购。如果此软件帮助了你，请考虑通过以下途径支持作者：</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="messy">杂乱</string>
     <string name="album_art">仅封面</string>
     <string name="album_art_shape">专辑封面样式</string>

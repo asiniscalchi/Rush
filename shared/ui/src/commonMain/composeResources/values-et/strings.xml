@@ -88,9 +88,6 @@
     <string name="fullscreen_desc">Peida laulusõnade lehel süsteemi ribad</string>
     <string name="customisations">Laulusõnade kohendamised</string>
     <string name="vertical">Püstloodis</string>
-    <string name="foss">Sa kasutad rakenduse avatud lähtekoodiga varianti</string>
-    <string name="foss_desc">Kogu funktsionaalsus on saadaval, aga see rakenduse variant ei toeta rakendusesiseseid oste. Kui rakendusest on sulle kasu, siis kaalu väikest toetust teenuses</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="album_art">Vaid kaanepilt</string>
     <string name="album_art_shape">Kaanepildi kuju</string>
     <string name="blurred_art">Hägustatud kaanepilt</string>

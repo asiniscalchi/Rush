@@ -24,8 +24,6 @@
     <string name="system">Hệ thống</string>
     <string name="light">Sáng</string>
     <string name="dark">Tối</string>
-    <string name="foss">Bạn đang sử dụng ứng dụng miễn phí và mã nguồn mở</string>
-    <string name="foss_desc">Tất cả tính năng đã được mở khóa. Ứng dụng này không hỗ trợ giao dịch mua trong ứng dụng. Nếu ứng dụng này hữu ích cho cuộc đời của bạn, hỗ trợ tôi bằng cách quyên góp cho tôi tại</string>
     <string name="amoled">Bảng màu Amoled</string>
     <string name="amoled_desc">Trải nghiệm tốt nhất cho các màn hình AMOLED</string>
     <string name="seed_color">Chọn màu gốc</string>

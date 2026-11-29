@@ -41,7 +41,6 @@ class MainActivity : ComponentActivity() {
 
         ComposeRuntimeFlags.isLinkBufferComposerEnabled = true
 
-
         setContent {
             val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
             val imageLoader = koinInject<ImageLoader>()
@@ -54,5 +53,4 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
-
 }

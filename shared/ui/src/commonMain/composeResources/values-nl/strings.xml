@@ -76,9 +76,6 @@
     <string name="vertical">Verticaal</string>
     <string name="quote">Citaat</string>
     <string name="messy">Slordig</string>
-    <string name="foss">Je gebruikt de FOSS-variant</string>
-    <string name="foss_desc">Alle functies zijn ontgrendeld. Deze variant ondersteunt in-app aankopen niet. Als deze app je leven heeft verrijkt, ondersteun me door de doneren via</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="album_art">Alleen cover</string>
     <string name="album_art_shape">Vorm van albumcover</string>
     <string name="blurred_art">Vervaagde cover</string>

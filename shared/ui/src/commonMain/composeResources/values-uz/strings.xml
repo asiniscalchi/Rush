@@ -78,9 +78,6 @@
     <string name="couplet">Ikki misrali band</string>
     <string name="messy">Tartibsiz</string>
     <string name="brat">Erkatoy</string>
-    <string name="foss">Siz FOSS variantidan foydalanmoqdasiz</string>
-    <string name="foss_desc">Barcha funksiyalar qulfdan chiqarilgan. Ilovaning ushbu versiyasi Ilova ichidagi xaridlarni qo\'llab-quvvatlamaydi. Agar ushbu ilova hayotingizga qiymat qo\'shgan bo\'lsa, xayriya qilib meni qo\'llab-quvvatlang</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="album_art">Faqat Art</string>
     <string name="album_art_shape">Albom arti shakli</string>
     <string name="blurred_art">Xiralashgan art</string>

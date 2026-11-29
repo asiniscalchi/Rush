@@ -17,14 +17,12 @@
  */
 package com.shub39.rush.shared.ui.session
 
-import com.shub39.rush.shared.core.AnalyticsEvent
 import com.shub39.rush.shared.core.Result
 import com.shub39.rush.shared.core.SourceError
 import com.shub39.rush.shared.core.dataclasses.ExtractedColors
 import com.shub39.rush.shared.core.dataclasses.SearchResult
 import com.shub39.rush.shared.core.dataclasses.Song
 import com.shub39.rush.shared.core.enums.Sources
-import com.shub39.rush.shared.core.interfaces.AnalyticsWrapper
 import com.shub39.rush.shared.core.interfaces.CorrectionSearchResult
 import com.shub39.rush.shared.core.interfaces.PaletteGenerator
 import com.shub39.rush.shared.core.interfaces.SongRepository
@@ -60,11 +58,6 @@ class SessionControllerTest {
             paletteGenerator =
                 object : PaletteGenerator {
                     override suspend fun generatePaletteFromUrl(url: String) = ExtractedColors()
-                },
-            analytics =
-                object : AnalyticsWrapper {
-                    override fun trackEvent(event: AnalyticsEvent, properties: Map<String, Any>) =
-                        Unit
                 },
             scope = scope,
         )

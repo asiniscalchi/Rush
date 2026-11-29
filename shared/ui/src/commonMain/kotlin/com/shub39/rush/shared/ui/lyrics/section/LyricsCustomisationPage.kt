@@ -72,9 +72,6 @@ import rush.shared.ui.generated.resources.*
 @Composable
 fun LyricsCustomisationsPage(
     modifier: Modifier = Modifier,
-    isProUser: Boolean,
-    onOpenPaywall: (source: String) -> Unit,
-    onProFeatureShown: (feature: String) -> Unit,
     onNavigateBack: () -> Unit,
     state: LyricsPageState,
     onAction: (LyricsPageAction) -> Unit,
@@ -191,9 +188,6 @@ fun LyricsCustomisationsPage(
                             verticalArrangement = Arrangement.spacedBy(16.dp),
                         ) {
                             lyricsCustomisationSettings(
-                                isProUser = isProUser,
-                                onOpenPaywall = onOpenPaywall,
-                                onProFeatureShown = onProFeatureShown,
                                 state = state,
                                 onAction = onAction,
                                 onShowColorPickerDialog = {
@@ -288,9 +282,6 @@ fun LyricsCustomisationsPage(
                         }
 
                         lyricsCustomisationSettings(
-                            isProUser = isProUser,
-                            onOpenPaywall = onOpenPaywall,
-                            onProFeatureShown = onProFeatureShown,
                             state = state,
                             onAction = onAction,
                             onShowColorPickerDialog = {

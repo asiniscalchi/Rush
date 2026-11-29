@@ -75,9 +75,6 @@
     <string name="quote">اقتباس</string>
     <string name="couplet">بيت شعري</string>
     <string name="messy">فوضوي</string>
-    <string name="foss">أنت تستخدم برنامج مجاني ومفتوح المصدر (FOSS)</string>
-    <string name="foss_desc">جميع الميزات متاحة. هذا الإصدار من التطبيق لا يدعم عمليات الشراء داخل التطبيق. إذا كان هذا التطبيق قد أضاف قيمة إلى حياتك، ادعمني بالتبرع على</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="album_art">فن الألبوم فقط</string>
     <string name="album_art_shape">شكل فن الألبوم</string>
     <string name="blurred_art">فن ضبابي</string>

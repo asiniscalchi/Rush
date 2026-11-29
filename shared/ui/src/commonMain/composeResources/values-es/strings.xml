@@ -75,9 +75,6 @@
     <string name="quote">Cita</string>
     <string name="couplet">Copla</string>
     <string name="messy">Desorganizado</string>
-    <string name="foss">Estás usando la variante FOSS</string>
-    <string name="foss_desc">Todas las características están desbloqueadas. Esta variante de la aplicación no soporta compras dentro de la app. Si esta aplicación le añadió valor a tu vida, ayúdame donando en</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="album_art">Solo Carátula</string>
     <string name="album_art_shape">Forma de la carátula</string>
     <string name="blurred_art">Carátula borrosa</string>

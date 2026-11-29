@@ -73,9 +73,6 @@
     <string name="default_">預設</string>
     <string name="text_alignment">對齊方式</string>
     <string name="translate">翻譯</string>
-    <string name="foss">你正在使用FOSS版本</string>
-    <string name="rush_pro">Rush Pro</string>
-    <string name="foss_desc">全部功能已解鎖。此版本應用程式無需內購。如果此軟體幫助了你，請考慮透過以下途徑支持作者：</string>
     <string name="bmc">請作者喝杯咖啡</string>
     <string name="messy">雜亂</string>
     <string name="album_art">僅封面</string>

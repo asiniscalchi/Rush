@@ -18,15 +18,9 @@
 package com.shub39.rush.app
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import com.shub39.rush.billing.PaywallPage
 import com.shub39.rush.shared.ui.navigation.RushNavDisplay
 
 @Composable
 fun App() {
-    RushNavDisplay(
-        paywall = { isProUser, onDismissRequest ->
-            PaywallPage(isProUser = isProUser, onDismissRequest = onDismissRequest)
-        }
-    )
+    RushNavDisplay()
 }

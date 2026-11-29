@@ -75,9 +75,6 @@
     <string name="quote">نقل قول</string>
     <string name="couplet">دوبیتی</string>
     <string name="messy">نامرتب</string>
-    <string name="foss">شما از نسخه نرم افزار آزاد (FOSS) استفاده می کنید</string>
-    <string name="foss_desc">تمام ویژگی ها باز هستند. این نسخه از اپلیکیشن از خریدهای درون برنامه ای پشتیبانی نمی کند. اگر این اپلیکیشن به زندگی شما ارزش افزوده است، با کمک مالی از من حمایت کنید</string>
-    <string name="rush_pro">Rush ویژه</string>
     <string name="album_art">فقط تصویر</string>
     <string name="album_art_shape">شکل جلد آلبوم</string>
     <string name="blurred_art">تصویر محو</string>

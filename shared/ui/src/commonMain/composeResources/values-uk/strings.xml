@@ -75,9 +75,6 @@
     <string name="quote">Цитата</string>
     <string name="couplet">Куплет</string>
     <string name="messy">Брудний</string>
-    <string name="foss">Ви використовуєте варіант FOSS</string>
-    <string name="foss_desc">Всі функції розблоковані. Ця версія програми не підтримує внутрішньопрограмні покупки. Якщо ця програма додала цінності у ваше життя, підтримайте мене, зробивши пожертву на</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="bmc_desc">Підтримайте мене пожертвою</string>
     <string name="translate_desc">Перекладіть Rush своєю мовою</string>
     <string name="album_art">Тільки обкладинки</string>

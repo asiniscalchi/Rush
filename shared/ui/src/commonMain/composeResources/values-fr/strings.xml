@@ -75,9 +75,6 @@
     <string name="messy">Désorganisé</string>
     <string name="bmc">Buy me a Coffee</string>
     <string name="translate">Traduire</string>
-    <string name="foss">Vous utilisez la variante FOSS</string>
-    <string name="foss_desc">Toutes les fonctionnalités sont débloquées. Cette variante de l\'application ne supporte pas les achats intégrés. Si cette application vous est utile, soutenez moi en faisant un don sur</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="album_art">Art seul</string>
     <string name="album_art_shape">Forme de l\'art</string>
     <string name="blurred_art">Art flouté</string>

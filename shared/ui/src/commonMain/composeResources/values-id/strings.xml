@@ -75,9 +75,6 @@
     <string name="messy">Berantakan</string>
     <string name="bmc">Belikan saya kopi</string>
     <string name="translate">Terjemahkan</string>
-    <string name="foss">Anda sedang menggunakan varian FOSS</string>
-    <string name="foss_desc">Semua fitur terkunci. Varian ini tidak mendukung pembelian dalam aplikasi. Jika aplikasi ini memberikan manfaat bagi hidup Anda, dukung saya dengan memberikan donasi di</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="others">Lainnya</string>
     <string name="lyrics_background">Latar Belakang Lirik</string>
     <string name="changelog">Perubahan</string>

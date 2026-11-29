@@ -71,7 +71,6 @@
     <string name="line_height">Wysokość wiersza</string>
     <string name="letter_spacing">Odstęp między literami</string>
     <string name="vertical">Pionowy</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="lyrics_background">Tło tekstu piosenki</string>
     <string name="whats_changed">Co się zmieniło</string>
     <string name="text">Tekst</string>
@@ -80,8 +79,6 @@
     <string name="quote">Cytat</string>
     <string name="couplet">Dwuwiersz</string>
     <string name="messy">Nieuporządkowany</string>
-    <string name="foss">Używasz wariantu FOSS</string>
-    <string name="foss_desc">Wszystkie funkcje są odblokowane. Ten wariant aplikacji nie obsługuje płatności. Jeżeli ta aplikacja przydała ci się, wspomóż mnie wysyłając dotację na</string>
     <string name="album_art">Tylko okładka</string>
     <string name="album_art_shape">Kształt okładki albumu</string>
     <string name="blurred_art">Rozmazana okładka</string>

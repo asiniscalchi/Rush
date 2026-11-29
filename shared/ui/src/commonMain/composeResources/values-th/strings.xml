@@ -75,9 +75,6 @@
     <string name="quote">คำ</string>
     <string name="couplet">บทกลอน</string>
     <string name="messy">ยุ่งเหยิง</string>
-    <string name="foss">คุณกำลังใช้ตัวแปร FOSS</string>
-    <string name="foss_desc">ทุกฟีเจอร์ถูกปลดล็อกแล้ว แอปพลิเคชันรุ่นนี้ไม่รองรับการซื้อในแอปพลิเคชัน หากแอปนี้ให้ความสะดวกกับชีวิตของคุณ โปรดสนับสนุนเราโดยการบริจาค</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="album_art">เพียงแค่ศิลปะ</string>
     <string name="album_art_shape">รูปทรงของภาพปกอัลบั้ม</string>
     <string name="blurred_art">เบลอรูปภาพ</string>

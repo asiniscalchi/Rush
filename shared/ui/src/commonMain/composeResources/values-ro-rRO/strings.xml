@@ -72,9 +72,6 @@
     <string name="line_height">Înălțimea liniei</string>
     <string name="letter_spacing">Spațierea literelor</string>
     <string name="messy">Dezordonat</string>
-    <string name="foss">Folosești varianta FOSS</string>
-    <string name="foss_desc">Toate caracteristicile sunt deblocate. Această variantă a aplicației nu suportă achiziții în aplicație. Dacă această aplicație ți-a adus valoare vieții, susține-mă donându-mi</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="album_art">Doar coperta albumului</string>
     <string name="album_art_shape">Forma copertei albumului</string>
     <string name="blurred_art">Copertă blurată</string>

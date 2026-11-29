@@ -75,15 +75,12 @@
     <string name="messy">Chaotisch</string>
     <string name="bmc">Kauf mir einen Kaffee</string>
     <string name="blurred_art">Verschwommmendes Cover</string>
-    <string name="foss">Sie benutzen die FOSS Variante</string>
-    <string name="foss_desc">Alle Funktionen sind freigeschaltet. Diese App-Variante unterstützt keine In-App-Käufe. Wenn diese App Ihr Leben bereichert hat, unterstützen Sie mich bitte mit einer Spende auf</string>
     <string name="album_art">Nur Cover</string>
     <string name="album_art_shape">Form des Albumcovers</string>
     <string name="solid_color">Solide</string>
     <string name="lyrics_background">Liedtext-Hintergrund</string>
     <string name="copy_error">Kopierfehler</string>
     <string name="translate">Übersetzen</string>
-    <string name="rush_pro">Rush Pro</string>
     <string name="changelog">Änderungsprotokoll</string>
     <string name="whats_changed">Änderungen</string>
     <string name="looks">Aussehen</string>

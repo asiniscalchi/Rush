@@ -36,7 +36,6 @@ import org.koin.plugin.module.dsl.startKoin
 fun main() {
     startKoin<RushModules>()
 
-
     singleWindowApplication(
         title = "Rush",
         state = WindowState(width = 1200.dp, height = 1000.dp),
